@@ -1,0 +1,258 @@
+# category: arithmetic
+2+2
+2 + 3 * 4
+(2 + 3) * 4
+10 / 4
+10 / 3
+7 - 10
+-5 + 2
+2^10
+2 ^ 3 ^ 2
+-2^2
+1/3
+0.1 + 0.2
+1e3
+1.5e-3 * 2
+1,000 + 1
+5 300
+5 300 in sci
+1234567 in sci
+123456789 * 1000
+1/0
+0/0
+10 mod 3
+-10 mod 3
+8 times 9
+6 (3)
+(2)(3)
+2(3+1)
+3 plus 4
+10 minus 4
+3 multiplied by 4
+12 divide by 4
+12 divide 4
+12 mul 2
+5 and 3
+5 with 3
+10 without 3
+10 subtract 3
+2 x 3
+12 & 10
+12 | 3
+12 xor 10
+1 << 4
+256 >> 2
+# category: numerals
+0b110111011
+0o1435343 in hex
+0x1F
+0xff + 1
+255 in hex
+255 in binary
+255 in octal
+10 in bin
+0b1010 + 0x10
+0x10 + 0b1010
+255 in oct
+# category: percent
+10% of 200
+20% of $10
+5% on $30
+6% off 40 EUR
+$10 - 40%
+100 + 10%
+100 - 10%
+100 * 10%
+50 as a % of 100
+$50 as a % of $100
+$70 as a % on $20
+$20 as a % off $70
+5% of what is 6 EUR
+5% on what is 6 EUR
+5% off what is 6 EUR
+20% off 50
+10%
+10% + 5%
+# category: scales
+$2k
+2M eur
+2 million
+3 billion
+5 thousand
+2k + 1
+1.5M
+# category: variables
+x = 5
+v = $20
+v2 = 5%
+# category: constants
+pi
+e
+pi * 2
+2 pi
+# category: functions
+sqrt 16
+sqrt(16)
+cbrt 8
+root 2 (8)
+root 3 (27)
+abs(-4)
+log 2 (10)
+log 100
+ln 3
+fact 5
+5!
+round 3.45
+round 3.5
+ceil 3.76
+floor 2.56
+sin 45°
+sin(30°)
+sin 30
+sin(pi/2)
+cos 3.45
+cos 60°
+tan 8
+tan 45°
+arcsin 30
+arcsin 0.5
+arccos 85
+arctan 9
+arctan 1
+sinh 3
+cosh 9
+tanh 11
+fromunix(1446587186)
+# category: units-length
+1 inch in cm
+1 meter 20 cm
+1 meter 20 cm in cm
+5 km in miles
+5 miles in km
+3 feet in m
+1 yard in feet
+1 mile in feet
+1 nautical mile in km
+1 league in km
+1 furlong in m
+1 hand in cm
+1 mil in mm
+10 cm + 1 m
+1 m + 10 cm
+2 picometers
+1 mm
+6 ft 2 in in cm
+# category: units-area
+20 sq cm
+30 square inches
+11 sqm
+1 hectare in acres
+1 acre in sqm
+1 are in sq m
+# category: units-volume
+20 cu cm
+30 cubic inches
+11 cbm
+1 gallon in liters
+1 liter in cups
+2 pints in quarts
+1 tablespoon in teaspoons
+1 cup in ml
+# category: units-weight
+5 kg in pounds
+1 pound in grams
+1 stone in kg
+1 ounce in grams
+1 carat in grams
+1 tonne in kg
+1 centner in kg
+# category: units-temperature
+0 °C in °F
+100 celsius in fahrenheit
+32 F in C
+0 K in C
+20 C + 5 C
+# category: units-angle
+180° in radians
+pi radians in degrees
+1 rad in deg
+# category: units-data
+5 GB in MB
+1 GiB in MiB
+1 GB in GiB
+8 bits in bytes
+1 MB in Mb
+1 KB in bytes
+1 kB in bytes
+3 GB
+# category: units-css
+12 pt in px
+1 inch in px
+1 cm in px
+1.2 em in px
+16 px in em
+# category: units-time
+1 hour in minutes
+90 minutes in hours
+round(1 month in days)
+1 year in days
+1 week in days
+2 days in hours
+3600 seconds in hours
+1 day + 3 hours
+# category: speed
+100 km/h in mph
+60 mph in km/h
+10 m/s in km/h
+# category: currency
+$30 in Euro
+$30 in EUR
+$30 CAD + 5 USD - 7EUR
+10 USD + 5 EUR
+5 EUR + 10 USD
+100 RUB in USD
+€10
+£5 in $
+10 roubles
+1 BTC in USD
+100 JPY in USD
+$10 * 3
+$10 / $2
+$10 / 2
+# category: datetime
+today
+now
+time
+today + 3 days
+today + 1 week
+tomorrow
+yesterday
+PST time
+New York time
+Time in Madrid
+2:30 pm HKT in Berlin
+3pm in UTC
+London time - New York time
+# category: format
+# This is header
+$275 for the "Model 227"
+// This is comment
+Price: $11 + $34.45
+Cost: $20 + 56 EUR
+Line 1: $10
+2 + 2 // comment
+# category: prev-sum
+prev
+sum
+total
+average
+avg
+# category: misc
+hello
+half of 30
+two plus two
+  2 + 2  
+2+
+(2+3
+2 + (3
+empty

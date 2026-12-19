@@ -1,0 +1,329 @@
+# Tallee spec: front end and engine
+
+Tallee is a notepad calculator inspired by [Numi](https://numi.app). This spec describes Tallee's behavior; it was written clean-room from Numi's public docs and observed behavior (see Summary). First written Dec 17, 2026; last synced from the planning doc Dec 19, 2026.
+
+## Summary
+
+We can rebuild Numi’s engine from its documented and observed behavior, but numi-cli 0.18 should not be the only source of truth: it disagrees with Numi’s own docs or plain maths on 548 of 3,125 test cases. Those are mostly trig in degrees, implicit multiplication, CSS and speed units, data units, time zones and `fromunix`.
+
+This spec describes what our engine should do. Where numi-cli matches the docs, it is the reference and the test harness compares against it line by line. Where it doesn’t, the spec’s expected answer wins, and those cases are marked in the test file.
+
+**How it was made (clean-room).** Everything here comes from outside behavior: running numi-cli on 280 inputs, the [Numi docs wiki](https://github.com/nikolaeu/numi/wiki), the MIT [plugins and changelog](https://github.com/nikolaeu/numi) and [numi.app](https://numi.app). Nothing was decompiled or extracted from the binary. That matters because Numi’s [EULA](https://numi.app/eula.txt) forbids disassembling or reverse engineering the app, so the REA tool is not used on Numi binaries.
+
+**Reference build.** numi-cli v0.18.0 for x86\_64 Linux, from files.numi.app/cli/latest. It is a Rust program using exact decimals. It evaluates one expression per call (only the first line of a multi-line input), so sheet features (variables across lines, `prev`, `sum`) can only be specified from the docs, not tested against it. With no network access to its rate server it uses built-in rates (1 BTC = $43,749.70), which makes currency output stable for tests.
+
+**Other official builds.** numi.app also lists an official Windows app ([numi-setup.exe](https://cdn.numi.app/electron/latest/numi-setup.exe), Electron) and a Linux app.
+
+## Front end
+
+The app is a plain-text sheet: you type on the left, and each line’s result appears on the same row in a right-hand column. The front end owns the text and layout; it hands the whole sheet to the engine and gets back one result per line.
+
+### Sheet model
+
+- A sheet is UTF-8 text split into lines. Every edit re-evaluates the sheet from the top, because later lines can depend on earlier ones (variables, `prev`, `sum`).
+- Sheets are stored as plain `.numi` text files. Import never changes a file until you export it.
+- Several notes (sheets) can exist. They are listed in the side panel’s Sheets tab (see Side panel below). Notes are saved automatically as you type (Numi 3.32 added shortcuts for “new note” and “notes list”).
+
+### Side panel: saved sheets and history
+
+One side panel holds two lists in tabs. On desktop it sits on the left and can be hidden; on the phone the Notes button in the top bar opens it as a full-height sheet.
+
+|  | Sheets | History |
+| --- | --- | --- |
+| What it lists | Every saved sheet | Single calculations from any sheet |
+| Each entry shows | Title (first line) and last result | Line text, result and time |
+| Order | Last edited first | Newest first, grouped by day |
+| Tap | Opens the sheet | Inserts the result at the cursor |
+| Other actions | New, rename, duplicate, delete | Insert the expression, open the source sheet, delete, clear all |
+| Kept | Until deleted | The last 1,000 entries, on the device only |
+
+- **When history records:** when you leave a line that has a result, by pressing Enter, moving to another line or switching sheets. Not on every keystroke.
+- **No duplicates:** editing a line that already has an entry replaces that line’s latest entry instead of adding another one.
+- **Search:** both lists have a filter box that matches text and results.
+
+### Line types
+
+| Line starts with or contains | Meaning | Result shown |
+| --- | --- | --- |
+| `#` at line start | Header | None; styled as a heading |
+| `//` at line start | Comment line | None; dimmed |
+| `"text"` anywhere | Inline comment, ignored by the engine | Result of the rest |
+| `Label:` before the expression | Label, not evaluated | Result of the text after the colon |
+| Empty line | Ends a block for `sum` and `average` | None |
+| Anything else | Expression | Result, or blank if it can’t be parsed |
+
+A line that can’t be parsed shows no result rather than an error message (numi-cli prints `error`; the app shows nothing).
+
+### Results column
+
+- Right-aligned, one per line, formatted by the engine with the precision setting (default 2 decimals).
+- Clicking a result copies it. Shortcuts: copy current line’s result, copy all, delete all, surround selection with parentheses.
+- Syntax colouring in the editor: numbers, units and currencies, operators and keywords, variables, comments and headers each get their own colour. The engine returns token spans for this.
+
+### Settings
+
+- Precision (decimal places), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, and font size.
+- Rates refresh: fiat rates several times a day from Open Exchange Rates, crypto hourly. The app must work offline with the last cached rates.
+
+### Platform shells (ours)
+
+- **Android:** one sheet screen with a custom keyboard row (digits, `+ − × ÷ ( ) %`, `in`) above the system keyboard, a notes list, and a home-screen widget later.
+- **Windows:** a small window with a global hotkey to show or hide it, and optionally a tray icon.
+- **Plugins:** Numi’s JavaScript extensions (`numi.addUnit`, `numi.addFunction`, `numi.setVariable`) are out of scope for the first version, but the engine keeps units and functions in tables so they can be added later.
+
+## Engine: syntax and operators
+
+Each line is tokenized, parsed into an expression tree and evaluated to a value with an optional unit. Words and symbols are interchangeable, and parsing is forgiving: unknown words are skipped when the rest still makes sense.
+
+### Tokens
+
+- Numbers: `12`, `1.5`, `1,000` (comma as thousands separator in English), `5 300` (a space inside a number joins digits), `0b1010`, `0o17`, `0x1f`, scientific `1.5e-3`.
+- Scales after a number: `k`/`thousand`, `M`/`million`, `billion`. One-letter scales are case-sensitive (`m` is metres, `K` is kelvin).
+- Units, currencies and SI prefixes (see Units). Prefixes are case-sensitive: `MB` is megabytes, `mB` is not.
+- Words for operators, functions, constants, keywords (`in`, `of`, `on`, `off`, `what is`, `prev`, `sum`, `today`) and variables.
+- `"..."` inline comments are dropped before parsing; text before a `:` is a label and dropped.
+
+### Operators
+
+| Operation | Spellings |
+| --- | --- |
+| Add | `+`, plus, and, with |
+| Subtract | `-`, minus, subtract, without |
+| Multiply | `*`, `x`, times, multiplied by, mul |
+| Divide | `/`, divide, divide by |
+| Power | `^` |
+| Modulo | mod |
+| Bitwise and, or, xor | `&`, `\|`, xor |
+| Shift left, right | `<<`, `>>` |
+| Convert | in, into, as, to |
+| Assign | `=` |
+
+### Precedence, lowest first
+
+1. Assignment `name = expr`.
+2. Conversion `expr in unit` (applies to the whole expression on its left).
+3. Percentage phrases: `X% of Y`, `X% on Y`, `X% off Y`, `X as a % of Y`, and so on (see Percentages).
+4. Bitwise `|`, xor, `&`, then shifts.
+5. Add and subtract.
+6. Multiply, divide, mod, and implicit multiplication with parentheses: `6 (3)` = 18, `2(3+1)` = 8. A number followed by a constant is not multiplied: `2 pi` is 2, as on the Mac.
+7. Unary minus. numi-cli gives `-2^2` = 4, so unary minus binds tighter than power.
+8. Power `^`. numi-cli is left-associative: `2^3^2` = 64.
+9. Unit attachment and unit sequences: `1 meter 20 cm` is 120 cm, `1 hour 30 minutes` is 90 min.
+
+### Results of mixed units
+
+Adding values with compatible units converts to the unit of the last operand (confirmed on the Mac): `10 USD + 5 EUR` gives euros, `1 m + 10 cm` gives 110 cm. Multiplying or dividing by a plain number keeps the unit (`$10 / 2` = $5). Incompatible units are an error.
+
+### Errors
+
+An unparseable line, an unknown word with nothing to evaluate, unbalanced parentheses and division by zero are all errors. A trailing operator is ignored, as on the Mac: 2+ is 2. The engine returns an error value and the front end shows nothing. numi-cli instead crashes on `1/0` and silently drops trailing junk (`2+` gives 2).
+
+### Planned additions (not in Numi)
+
+- `div` for integer division, rounding down like Python’s `//`: `7 div 2` is 3, `-7 div 2` is -4.
+- `%` as modulo when a value follows it: `10 % 3` is 1. When nothing follows or a percent keyword follows, `%` stays a percentage: `10%`, `5% of 20`, `$10 - 40%`.
+
+These come after the engine matches the current spec.
+
+## Engine: numbers, percentages and functions
+
+Arithmetic is exact decimal, not binary floating point: `0.1 + 0.2` is 0.3 and `2^64` prints all 20 digits. Functions that can’t be exact (roots, logs, trig) compute in high precision and return a decimal.
+
+### Number formatting
+
+- Display rounds half away from zero to the precision setting (default 2) and drops trailing zeros, as the Mac app does: `10% of 200` is 20, `sqrt 16` is 4, `2.5 + 2.5` is 5, `1/3` is 0.33, `0.005` is 0.01. (numi-cli pads to 20.00; the harness ignores trailing zeros.)
+- Results that would round to zero switch to scientific form with a capital E: `1.5e-3 * 2` is 3E-3. This rule is inferred from one Mac result and needs more checks.
+- The app groups thousands by locale: `1234567.891` shows as 1,234,567.89 and `1.5M` as 1,500,000. Grouping is a display setting; the test CLI prints without grouping.
+- Bases: `in hex`, `in binary`/`in bin`, `in octal`/`in oct` print `0x63ae3`, `0b1010`, `0o377` (lowercase). The result takes the base of the last operand that has one: `0xff + 1` is 0x100, `0b1010 + 0x10` is 0x1a.
+- `in sci` / `in scientific`: `5 300 in sci` is 5.3e3, `1234567 in sci` is 1.234567e6.
+- Units and currency: value then unit symbol with a space (`2.54 cm`, `11.02 lb`, `€ 28.13`), except `$` and `£` which go before with no space (`$45.45`).
+
+### Decimal separator (setting, from day one)
+
+The decimal mark is a setting, not tied to English or to the UI language. It defaults to the device locale, and the user can override it per app.
+
+| Setting | Decimal mark | Thousands grouping in input | Example input | Result |
+| --- | --- | --- | --- | --- |
+| Point | `.` | `,` or a space, groups of 3 only | `1,000.5 + 1` | 1001.5 |
+| Comma | `,` | `.` or a space, groups of 3 only | `1.000,5 + 1` | 1001,5 |
+
+- Output uses the same decimal mark and no grouping: `2,5 km in m` is 2500 m, `1/3` is 0,33.
+- A grouping mark that isn’t followed by exactly 3 digits is an error, so `1.5 + 1` in comma mode is an error rather than 15.
+- Function arguments are separated by `;` in both modes (as in Numi’s plugin API), so `,` never has to mean “next argument”.
+- The engine takes the setting in its context; the test CLI takes `--decimal ,` or `--decimal .`.
+
+### Percentages
+
+| Input | Meaning | numi-cli result |
+| --- | --- | --- |
+| `10% of 200` | part | 20.00 |
+| `5% on $30` | add percent | $31.50 |
+| `6% off 40 EUR` | subtract percent | € 37.60 |
+| `$10 - 40%`, `100 + 10%` | subtract or add percent of the left side | $6, 110 |
+| `100 * 10%` | multiply by the fraction | 10.00 |
+| `$50 as a % of $100` | ratio as percent | 50.00 % |
+| `$70 as a % on $20` | increase as percent | 250.00 % |
+| `$20 as a % off $70` | decrease as percent | 71.43 % |
+| `5% of what is 6 EUR` | whole from part | € 120 |
+| `5% on what is 6 EUR` | base before increase | € 5.71 |
+| `5% off what is 6 EUR` | base before decrease | € 6.32 |
+| `10% + 5%` | compound | 10.50 % |
+
+### Scales and constants
+
+`$2k` is $2000, `2M eur` is € 2000000, `3 billion` is 3000000000. `pi` is 3.1415926536 and `e` is 2.7182818285 to 10 places in the docs.
+
+### Functions
+
+Called with or without parentheses: `sqrt 16` or `sqrt(16)`. Multi-argument functions take the extra argument first: `root 3 (27)` is 3, `log 2 (10)` is log base 2 of 10.
+
+| Group | Functions |
+| --- | --- |
+| Roots and powers | sqrt, cbrt, root n (x) |
+| Logs | ln, log (base 10), log b (x) |
+| Rounding | round (half up: `round 3.5` is 4), ceil, floor, abs |
+| Factorial | fact n, `n!` |
+| Trig | sin, cos, tan, arcsin, arccos, arctan; sinh, cosh, tanh |
+| Dates | fromunix(seconds) |
+
+Trig takes degrees, with or without `°`: `sin 30` and `sin 30°` are both 0.5, and `sin(pi/2)` is 0.03 because pi/2 is read as 1.57 degrees. Use `rad` for radians. Inverse trig returns degrees (`arcsin 0.5` is 30 °), and out-of-range input such as `arcsin 30` is an error. Hyperbolic functions are not yet checked on the Mac.
+
+Two entries go beyond the Mac app, where it gives no result: `log 100` as base-10 log (2), and `5!` as factorial (120; the Mac app returns 5). `fact 5` and `log 2 (10)` work on the Mac.
+
+## Engine: units, currency, dates and sheet context
+
+All non-temperature units convert by ratio through a base unit per dimension, the same model Numi’s plugin API exposes (base units: m, second, percent, m2, m3, bit, byte, radian, gram, USD). Temperature uses offsets. The unit table is data, so adding a unit is a new row, not new code.
+
+### Unit dimensions
+
+| Dimension | Units (names, plurals and symbols all accepted) | Example and result |
+| --- | --- | --- |
+| Length | m with SI prefixes, mil, point, line, inch, hand, foot, yard, rod, chain, furlong, mile, cable, nautical mile, league | `5 km in miles` = 3.11 mi. |
+| Area | hectare, are, acre, and `sq`/`square` + any length; `sqm` | `1 acre in sqm` = 4046.86 m² |
+| Volume | litre with SI prefixes, pint, quart, gallon, teaspoon, tablespoon, cup, and `cu`/`cubic`/`cb` + any length | `1 gallon in liters` = 3.79 L |
+| Weight | gram with SI prefixes, tonne, carat, centner, pound, stone, ounce | `5 kg in pounds` = 11.02 lb |
+| Temperature | kelvin, celsius, fahrenheit, with or without `°` | `0 °C in °F` = 32.00 °F |
+| Angle | radian, degree, `°` | `180° in radians` = 3.14 rad |
+| Data | bit `b`, byte `B`, SI prefixes (×1000) and binary prefixes KiB, MiB, GiB (×1024) | `1 GiB in MiB` = 1024 MiB |
+| CSS | px, pt, em; `em` = 16 px and `ppi` = 96 by default, both assignable | `12 pt in px` = 16 px |
+| Time | second, minute, hour, day, week, month (1/12 year), year (365 days) | `90 minutes in hours` = 1.50 h |
+| Speed | km/h, mph, m/s, knots (our addition: the Mac app has no speed units) | `60 mph in km/h` = 96.56 km/h |
+
+`in` can’t mean inches because it is the conversion word; use `inch` or `″`. One-letter symbols are case-sensitive. Numi’s nautical mile is 6080 ft (1853.184 m), and a cable is a tenth of that, not the international 1852 m.
+
+### Data units, rates, frequency and compound units
+
+Every unit is a scale factor times a dimension vector (length, mass, time, data, temperature, angle, currency). Multiplying or dividing values multiplies or divides their units, so rates and other compound units fall out of one rule instead of a list of special cases. This goes beyond the Mac app, which has no speed or rate units.
+
+- **Data ladder:** bits `b`, `kb`, `Mb`, `Gb`, `Tb`, `Pb`; bytes `B`, `kB` (also `KB`), `MB`, `GB`, `TB`, `PB`, all ×1000; binary `Kib`…`Pib` and `KiB`, `MiB`, `GiB`, `TiB`, `PiB`, all ×1024. 1 B = 8 b. `Mbps` and `Gbps` mean Mb/s and Gb/s.
+- **Rates:** dividing by a time builds a rate in the operands’ own units: `10 GB / 2 s` is 5 GB/s, `10 GB / 2 min` is 5 GB/min. Rates convert like any unit: `100 Mb/s in MB/s` is 12.5 MB/s.
+- **Back to data or time:** `100 MB/s * 1 min` is 6000 MB, and `1 GB / 100 MB/s` is 10 s.
+- **Frequency:** `Hz` is 1/s, with `kHz`, `MHz`, `GHz` and `rpm`. A plain number divided by a time shows in Hz (`1 / 1 ms` is 1000 Hz), and `1 / 50 Hz` is 0.02 s.
+- **Cancelling:** same-dimension division gives a plain number (`1 GB / 1 MB` is 1000), and `2 m * 3 m` is 6 m².
+- **Mixed sums:** adding compatible compound units uses the last operand’s unit (`5 GB/s + 500 MB/s` is 5500 MB/s). Incompatible sums like `1 GB + 1 s` are errors.
+
+All 72 cases for this are in cases\_compound.tsv.
+
+### Currency
+
+- ISO 4217 codes (`USD`, `CAD`), symbols (`$`, `€`, `£`, `¥`, `₽`) and common names (`dollars`, `euro`, `roubles`, `yen`), plus cryptocurrencies (`BTC`).
+- Rates come from a provider fed by Open Exchange Rates, refreshed several times a day, crypto hourly. The engine takes a rates table as input so it never fetches anything itself; the app fetches and caches.
+- Mixed currencies convert to the last operand’s currency: `$30 CAD + 5 USD - 7EUR` is in euros.
+
+### Dates and time
+
+- `today`, `tomorrow`, `yesterday` give dates (`2026-12-17`); `now` and `time` give date and time (`2026-12-17 07:38:43`).
+- Dates plus or minus durations: `today + 3 days`. Date minus date gives a duration.
+- Time zones: a place or zone before or after `time` (`PST time`, `New York time`, `Time in Madrid`), and conversions like `2:30 pm HKT in Berlin`. The engine takes the current time and a time-zone database as inputs.
+- `fromunix(1446587186)` gives a date and time in UTC. The app formats dates by locale (the Mac shows 3. 11. 2015., 21:46); the test CLI prints 2015-11-03 21:46.
+
+### Sheet context (multi-line)
+
+- Variables: `v = $20` then `v times 7`. Names have no spaces, don’t start with a digit, and can’t shadow units (`K`).
+- `prev` is the previous line’s result. `sum`/`total` and `average`/`avg` cover the lines above, back to the last empty line.
+- `em` and `ppi` are ordinary assignable variables that the CSS units read.
+
+`sum` adds the lines above as if joined with `+`, so a percent line applies to the running total. Checked on the Mac:
+
+| Line | Result |
+| --- | --- |
+| `v = $20` | $20 |
+| `v2 = 5%` | 5 % |
+| `v times 7 - v2` | $133 |
+| `prev - 5%` | $126.35 |
+| `sum` | $280.35 ($20 + 5% = $21, then + $133 + $126.35) |
+
+numi-cli can’t test this part because it only reads one line, so these cases are written as expected results from the docs.
+
+## Engine API
+
+The engine is a pure library with no I/O, so the same code runs inside the Android app, the Windows app and a test CLI. Everything that changes over time (clock, rates, time zones) is passed in.
+
+```
+evaluate_sheet(text, context) -> [LineResult]
+  context:  now (UTC instant + local zone), rates table + timestamp,
+            precision, locale, user settings (em, ppi)
+  LineResult: kind (header | comment | empty | value | error),
+              display string, raw value + unit, token spans for colouring
+
+evaluate_line(text, context) -> LineResult   // what the test CLI calls
+```
+
+- **Test CLI:** a small `tallee` (crates/tallee-cli) program with the same arguments as numi-cli (`-p`, `-l`, one expression) so the harness can run both side by side.
+- **Determinism:** with the same inputs, the same output, always. The harness pins `now` and the rates table so date and currency cases stop being flaky.
+- **Performance target:** a 200-line sheet re-evaluates in under 5 ms on a mid-range phone, so every keystroke can re-run the whole sheet.
+
+## Testing and known numi-cli deviations
+
+The suite has 3,125 point-mode cases, plus a comma-mode copy of each one and 24 cases written in comma form, about 6,000 runs in all. A full run takes about 50 seconds on 16 threads.
+
+Most cases are generated with an independent reference answer, worked out from public unit definitions, percent formulas and plain maths rather than from numi-cli. Answers checked on Marko’s Mac override both. Where numi-cli agrees with the reference (2,577 cases), it is the expected answer. Where it doesn’t (548 cases, tagged `cli-bug`), the reference wins. Run against itself, numi-cli fails exactly those 548. Cases for behavior the Mac app lacks (speed units, log x, n!) are tagged addition.
+
+| Category | Cases | numi-cli bugs |
+| --- | --- | --- |
+| Arithmetic, precedence, powers, mod, word operators, bitwise | 901 | 6 |
+| Number bases and scales | 248 | 34 |
+| Percentages | 222 | 0 |
+| Functions, including degrees | 259 | 114 |
+| Units (length, area, volume, mass, temperature, data, time, angle, speed, CSS) | 1,056 | 353 |
+| Currency and dates (rates and clock; format checked only) | 239 | 1 |
+| Labels, comments, variables, constants, errors | 200 | 40 |
+
+Comparison ignores trailing zeros (20.00 matches 20); `--strict` turns that off.
+
+Examples of numi-cli bugs:
+
+| Area | Input | numi-cli 0.18 | Spec expects |
+| --- | --- | --- | --- |
+| Division by zero | `1/0` | crashes | error |
+| Scientific input | `1.5e-3 * 2` | 2.72 (reads `e` as the constant) | 3E-3 |
+| Implicit multiply | `6 (3)`, `2 pi` | 6, 2 | 18, 2 (as on the Mac) |
+| Hex input | `0x1F` | 0 °F | 0x1f |
+| Logs, factorial | `log 100`, `fact 5` | error, 5 | 2, 120 |
+| Trig in degrees | `sin(30°)` | -0.99 ° | 0.5 |
+| Inverse trig | `arctan 1` | 1 | 45 ° |
+| Dates | `fromunix(1446587186)` | 1446587186 | 2015-11-03 21:46:26 |
+| Data units | `5 GB in MB` | 5 | 5000 MB |
+| CSS units | `12 pt in px` | 12 pt | 16 px |
+| Speed | `60 mph in km/h` | 60 km | 96.56 km/h |
+| Time units | `1 year in days` | 2555 day | 365 day |
+| SI prefix case | `2 picometers` | 2 Pm | 2 pm |
+| Time zones | `New York time` | local time, zone ignored | New York time |
+| Trailing junk | `2+` | 2 | 2 (the Mac does the same, so not a bug) |
+
+The full list is in the cases file.
+
+### Files (in this repo)
+
+- `spec/cases/cases_*.tsv`: the source cases. `cases_core.tsv` (hand-written from the docs and Mac checks), `cases_generated.tsv` (generated), `cases_comma.tsv` (comma mode), `cases_compound.tsv` (data ladder, rates, Hz, compound units).
+- `spec/cases/golden.tsv`: every case with its expected answer resolved (numi-cli 0.18 output, or the spec override), comma variants expanded. CI runs the engine against this file, so it needs no numi-cli. Regenerate with `tools/harness/resolve_golden.py`.
+- `spec/cases/passing.txt`: the ratchet. Cases listed here must pass in CI.
+- `tools/harness/numi_diff.py`: side-by-side harness, `python3 -I tools/harness/numi_diff.py --oracle numi-cli --candidate target/release/tallee spec/cases/cases_*.tsv --comma`
+- `tools/harness/gen_cases.py` and `build_cases.py`: regenerate the cases (fixed seed) and recheck numi-cli against the reference.
+
+## Open questions for Marko
+
+- [ ] Target: decided, the Mac app. numi-cli is the reference only where it agrees with the Mac app and the docs.
+- [ ] Mac test sheet: done on 2026-12-19 and folded into this spec. Still open: time zones gave no result on the Mac, and units the Mac lacks but its docs list (hand) follow the docs.
+- [ ] Engine language and app stack: decided, a Rust engine and a Tauri 2 app, one codebase for every OS.
+- [ ] Are Numi’s JavaScript plugins needed in the first version?

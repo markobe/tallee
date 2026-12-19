@@ -1,0 +1,20 @@
+name: App feature
+description: A front-end or app idea (editor, keyboard, sheets, history, settings).
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms
+      multiple: true
+      options: [Android, Windows, macOS, iOS, All]

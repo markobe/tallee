@@ -1,0 +1,2949 @@
+# Generated cases (gen_cases.py + build_cases.py). Blank spec = numi-cli agrees with the independent reference.
+# cli-bug = numi-cli disagrees; spec_expected is the reference answer, rounded to 2 decimals. Trig takes degrees (Mac Numi).
+
+# --- arith-random (generated) ---
+arith-random	10 / 765
+arith-random	(549 / 815)
+arith-random	(585 - 1.644) * 3.915
+arith-random	674
+arith-random	((839.5 / 503) * (969.5 * 414)) + (509 + 487)
+arith-random	(603 - 19)
+arith-random	(177 - 4.462) * (65.46 / 295)
+arith-random	84.29 + 650
+arith-random	18
+arith-random	((9.1 * 94) * (61.66 - 182)) + (7.055 + 3.54)
+arith-random	((127 + 8) - (473 - 129))
+arith-random	1
+arith-random	((696 * 498.6) * 800)
+arith-random	857
+arith-random	551
+arith-random	(88.78 + (634 * 640.2)) * (675 + (90.58 - 3.67))
+arith-random	((17 - 895) - (485 * 6)) + ((52.11 / 2.507) + (3 / 2.609))
+arith-random	(12 / 86.86) + (423 - 11)
+arith-random	419 * 3
+arith-random	156
+arith-random	(445 * 824.8) / (3.525 / 493)
+arith-random	(74.02 + 13)
+arith-random	485 + (903 - 691)
+arith-random	((30.37 - 157) - 0) + 25
+arith-random	719
+arith-random	177 - 532
+arith-random	206
+arith-random	842
+arith-random	(410 - 892) / 10
+arith-random	(208 - 795)
+arith-random	86.54 + 3
+arith-random	(877 / 12)
+arith-random	(811 - 294) - (434 * 4.811)
+arith-random	129 + 257
+arith-random	516 + 15
+arith-random	3.331
+arith-random	(586.4 / 3.466)
+arith-random	0.996 - 2.922
+arith-random	852 * 66.21
+arith-random	(799.2 - 679.6)
+arith-random	((791.3 - 413) / (108.9 * 12)) - 617
+arith-random	(513 - (176 * 531))
+arith-random	3.418 / ((449 * 397) * (663 + 740))
+arith-random	(760 * (481 - 870)) * ((385 - 642) + (583 / 812))
+arith-random	107.7 - ((164 * 281) - 356)
+arith-random	((129 - 16) * 7.131)
+arith-random	1
+arith-random	98.89
+arith-random	(32 - 951)
+arith-random	721
+arith-random	346
+arith-random	656
+arith-random	327
+arith-random	(489.2 - 627) * (2 * 45.95)
+arith-random	677
+arith-random	960 + (689 - (763 + 702))
+arith-random	((928.8 + 811) - 72)
+arith-random	329
+arith-random	15
+arith-random	949 + 48.65
+arith-random	505
+arith-random	651
+arith-random	535 * (102.1 + (1.238 + 976.9))
+arith-random	197 + 635
+arith-random	((142 + (981 - 919)) + (8.98 + 472))
+arith-random	590.6 / 34
+arith-random	105
+arith-random	(115 / 807)
+arith-random	16 * 464
+arith-random	(618 * 951)
+arith-random	(14 + 366)
+arith-random	12
+arith-random	(83.06 + (872 + 400)) + ((293 * 15) / (3.548 * 492))
+arith-random	(674 - 30.91) - (55 / 6.545)
+arith-random	((675 + 493) / (654.2 * 5.082))
+arith-random	9.316
+arith-random	9.558 * 10
+arith-random	6
+arith-random	853
+arith-random	((12 - 6.275) - (842.6 + 397)) / ((368 * 855.1) + (3 / 677))
+arith-random	525 + 332
+arith-random	(59.06 + 327) * 204
+arith-random	(4.824 - 529.7) * (870 * 730)
+arith-random	(((9.685 - 7) + (28.7 * 410)) * ((384 - 5) * (78 - 14)))
+arith-random	(888 * 567) / 113
+arith-random	123.3
+arith-random	924
+arith-random	(39.61 + 15)
+arith-random	(899 * 723) * 1
+arith-random	564.7 + (47 - 331.2)
+arith-random	(40.78 * 493)
+arith-random	(366 * 1.582)
+arith-random	614
+arith-random	667 * 607
+arith-random	753 / 2.076
+arith-random	((305 + 558) + (218 / 10))
+arith-random	16 * 2
+arith-random	(616 - (76.1 + 446))
+arith-random	(830 - 9)
+arith-random	(799 * 12)
+arith-random	(147 - ((4.086 / 887) + (703 * 3.729)))
+arith-random	626 - 6.648
+arith-random	((8 * 20.71) + 2.549)
+arith-random	381.2
+arith-random	(12 * 78.93)
+arith-random	((731.5 / 218) + (202.8 * 58.76))
+arith-random	1.142 / 19
+arith-random	(287 * 174)
+arith-random	220 - 501.6
+arith-random	(203 + 6) + (6.912 - 56.86)
+arith-random	255 + ((937 * 468.3) + (777.6 + 6))
+arith-random	94.55 - (49.91 * 266)
+arith-random	(478 - 38) * (712 / 828)
+arith-random	(2 / 14) + (315 + 983)
+arith-random	17
+arith-random	(376 / 225) / 524
+arith-random	845 * 145
+arith-random	(852 - 2.565)
+arith-random	((137.8 - 629) - (67.16 - 4.877)) * ((419 * 358) + (428 - 22.18))
+arith-random	(660 - 759.1) + (421 / 8.1)
+arith-random	491
+arith-random	405
+arith-random	((237 * 990) * (378 * 32.01)) / 5.03
+arith-random	428
+arith-random	965 - 869
+arith-random	((678 / 562) + (146 * 727))
+arith-random	(179 - 592)
+arith-random	5.931 - 799
+arith-random	(8 * ((251 / 20.42) - (14.86 * 380)))
+arith-random	(10 * 605.1) + 557
+arith-random	972
+arith-random	(717 / 40.6) / 419
+arith-random	15 * 984
+arith-random	((38 + 110) + (605 * 23.39)) - (606 - (12 + 685))
+arith-random	533
+arith-random	(13 - 111) - (7 - 34.92)
+arith-random	6.873
+arith-random	(7 / 138)
+arith-random	552.3
+arith-random	76.49
+arith-random	266.3 * 1.854
+arith-random	18
+arith-random	(0.583 - 951) - (89 / 74)
+arith-random	(722.3 / 20) * 93.69
+arith-random	94.46
+arith-random	233
+arith-random	1 - 970
+arith-random	267 * ((659 - 7) + (612 - 3))
+arith-random	((745 - 466.1) * 345) + ((548 * 769) + 4.821)
+arith-random	996.8 - 81.55
+arith-random	((426 * 7) * (22 - 792)) + ((264.2 - 914.7) + (195 - 19))
+arith-random	849.8
+arith-random	4.38 + 527
+arith-random	(593 / 224)
+arith-random	(466.9 * 5)
+arith-random	3
+arith-random	((86.3 + 978) + 16)
+arith-random	88
+arith-random	19
+arith-random	(712 * 9.059)
+arith-random	6.114 * 2.89
+arith-random	(3.613 / ((16 - 590) / (380 - 5)))
+arith-random	(240 + (38.34 * 834)) * ((8.832 * 5) - (236.7 + 7.623))
+arith-random	441 * (576 - 19)
+arith-random	7.611 + (6.085 * 342)
+arith-random	(32.91 + 702) + 878
+arith-random	628 * 10
+arith-random	137 + 14
+arith-random	795
+arith-random	((345 * 14) * (330 + 12))
+arith-random	(((991 - 837) + (62.78 + 560)) * ((661 + 7.782) * 3.253))
+arith-random	((12 - 19) * (103 - 823))
+arith-random	453
+arith-random	438 * 0.207
+arith-random	((200 + 768.8) / 40.04) - 678
+arith-random	32.8 + 20
+arith-random	17 + 412
+arith-random	((876.4 * 502) - (3.26 / 11)) + ((25.73 - 295) * (321 / 11))
+arith-random	(10 + 4.94) + (217 * 555)
+arith-random	1 - 645
+arith-random	(51 / 258) / (973 * 373)
+arith-random	235
+arith-random	(866 / 713)
+arith-random	((4 / 473) * 909)
+arith-random	3.158 * (914 * (139 * 4.666))
+arith-random	(5.47 * 677)
+arith-random	(5 * 823)
+arith-random	842
+arith-random	(695 * 446) - (980 + 585.4)
+arith-random	17
+arith-random	872 * 800
+arith-random	889 * 695
+arith-random	21
+arith-random	857 + 588.3
+arith-random	8.931 + (577 * 707)
+arith-random	158
+arith-random	(5 - 904) - (3.038 * 940)
+arith-random	587 + (263 * 609)
+arith-random	(342 * 527) - (176 + 445)
+arith-random	926 * 65
+arith-random	6 * 0
+arith-random	433 - (5.229 * 852)
+arith-random	(22 - 4) + (108 * 835)
+arith-random	17
+arith-random	5.035
+arith-random	140
+arith-random	(2.331 * (3 * 57.07)) + 1.048
+arith-random	(154 + 247) - 1.755
+arith-random	7 * 562
+arith-random	78
+arith-random	865 + 66.56
+arith-random	8.501 - 246
+arith-random	20.24 + 1.966
+arith-random	((17 + 958) - (243 + 5)) / (15 * 10)
+arith-random	703
+arith-random	668
+arith-random	359
+arith-random	(98.88 * 183) - (130.6 + 14)
+arith-random	487 + 52.16
+arith-random	(330 / 588) * (173 - 42.2)
+arith-random	557
+arith-random	16
+arith-random	(430 + ((8.693 + 581.1) + (6.188 + 341)))
+arith-random	738
+arith-random	13 * 495
+arith-random	9.295
+arith-random	(306 + 772) / 624
+arith-random	((58 + (9 - 46.36)) + ((34.88 - 309) - (693 + 355)))
+arith-random	723
+arith-random	((16 - 96.75) + (92.31 + 56.96)) + ((527 * 683) + 985.9)
+arith-random	(569 * ((53.39 / 730) * 82))
+arith-random	(3.641 - 505) - 291
+arith-random	497
+arith-random	9 * (53 - 47.8)
+arith-random	10.12
+arith-random	995
+arith-random	(9.755 + 69.41) - (164.7 - 475)
+arith-random	(3 + 912) / (818.2 / 484)
+arith-random	815
+arith-random	43 + 466
+arith-random	1.39
+arith-random	(529 + 898) + (194 / 978)
+arith-random	361 - 979
+arith-random	41.85
+arith-random	(8.757 + 430) * 37.36
+arith-random	463 + 16
+arith-random	525 / 583
+arith-random	(728 / 400) - 540
+arith-random	927.9 * (170 * 973)
+arith-random	((120 / 253) + (471 * 310))
+arith-random	55.12 - (7 + 198)
+arith-random	892
+arith-random	((439.8 + 70.33) * (2.161 + 9)) - 524
+arith-random	((74.19 / 99) + (86 + 82)) - 693
+arith-random	((325 - 556) * (694 - 75.96)) + ((526 + 15.39) / (557 - 463.5))
+arith-random	297 * ((986 - 270) * (136 * 700))
+arith-random	(6 / 214) + (597 - 432)
+arith-random	683
+arith-random	((369 - 719) / (660.5 * 482)) * (553.7 * (563 - 12))
+arith-random	852
+arith-random	8
+arith-random	694 - 761
+arith-random	183 * (846 / (625 * 29))
+arith-random	956.2
+arith-random	12.29
+arith-random	208 - 316.8
+arith-random	259
+arith-random	703
+arith-random	((468 - 8) * (667 - 3)) + (7 - (12 * 127))
+arith-random	(777 - 814) / (825 / 13)
+arith-random	514
+arith-random	(543 * 141) + 576
+arith-random	9.886
+arith-random	73
+arith-random	15 * ((472 * 741) + (61.71 / 108))
+arith-random	22 + 19
+arith-random	((153 * 324) - 5.32) - (378 - (522 * 250.4))
+arith-random	70 - 0.933
+arith-random	(311 + 7.024)
+arith-random	158
+arith-random	376 * 962
+arith-random	10 * 5.557
+arith-random	901.6
+arith-random	8.478
+arith-random	211
+arith-random	(714 * ((864 - 117) * 0.344))
+arith-random	728 / 4.483
+arith-random	((640 + 454) - 319) + ((2 / 722) * (58.05 * 751))
+arith-random	((40 * 64.51) + (9.044 - 59.57)) / ((3 * 838) + (552 * 1.344))
+arith-random	7.94
+arith-random	12
+arith-random	(284 * 497) - 481
+arith-random	87.23 / ((170 / 8.16) - 19)
+arith-random	(966.5 * 231) / (9 * 10)
+arith-random	(13 * 767) - (826 / 307)
+arith-random	((11 + 2.858) * 328)
+arith-random	((637 + 84) - (884 - 112)) - 300
+arith-random	3.793 - 620
+arith-random	249
+arith-random	4.195 + 43.81
+arith-random	(440 * ((27 + 17) * (12 + 419)))
+arith-random	(968 + 138)
+arith-random	11 * ((762 + 717) - (46 * 29.63))
+arith-random	(106 + (246.9 + (0.607 * 990)))
+arith-random	625 + 198.3
+arith-random	(901 + (154.1 / 17))
+arith-random	4.05
+arith-random	(178 + 66.65) - 1.633
+arith-random	6.85 * 9.88
+arith-random	(7 - (5.188 / 918.2))
+arith-random	15
+arith-random	(619.8 / 20) - (904.6 - 576)
+arith-random	377
+arith-random	718 - 14
+arith-random	4.768 + ((98.66 * 767) + (610 * 92.35))
+arith-random	547 - ((861 - 14) - 749)
+arith-random	(12.31 / 324.9) + ((555 + 12) * (535 + 7.35))
+arith-random	350 - 590
+arith-random	158 + (276 + 9)
+arith-random	222.3
+arith-random	((615.8 - 3.254) / (6.691 - 82)) * 6.25
+arith-random	6.012
+arith-random	204 * 683
+arith-random	11
+arith-random	296 + 10
+arith-random	607
+arith-random	(31 * 0.977) * 832
+arith-random	107
+arith-random	52.93
+arith-random	74.48
+arith-random	509
+arith-random	(299.3 + (8.261 + 1.661))
+arith-random	(63 - (924 - 9.105)) + ((366 / 18) + 26)
+arith-random	((19.63 + 925) + (780 / 298)) + 5.64
+arith-random	254
+arith-random	646
+arith-random	9 + ((101 / 174) + 135)
+arith-random	(((23.88 - 646.6) + (243 * 451)) + 1.847)
+arith-random	(549 + 660) + (15 * 13)
+arith-random	64
+arith-random	391.5 + 15
+arith-random	((259 + 528.6) + (455 + 364))
+arith-random	671 + 907
+arith-random	8.637 / (35 - 41)
+arith-random	9.764
+arith-random	6.689 + 20
+arith-random	(186 / 20)
+arith-random	273 - 213
+arith-random	579
+arith-random	5.86
+arith-random	673
+arith-random	579
+arith-random	(911 * (7 + 4)) + ((5.588 + 59.25) / (119 - 924.6))
+arith-random	((15 - 550) * 594)
+arith-random	691
+arith-random	(1.795 + 691) * 953
+arith-random	20
+arith-random	((541 - 58) * (76.94 + 56.25))
+arith-random	(20 - 0.324) - (8 - 6)
+arith-random	((9.381 - 771) + (237 + 635)) / 355
+arith-random	(923 + 389)
+arith-random	41.35
+arith-random	(5.02 + 541) - 918.4
+arith-random	98.6
+arith-random	7 + 367
+arith-random	(383 - 27.87)
+arith-random	((604 - (14 - 879)) * ((770 * 483) - 121))
+arith-random	(4.273 / 0.286)
+arith-random	3.838
+arith-random	((2.54 / (520 - 408)) - 703.9)
+arith-random	(349 * 926.1) * (650 * 920)
+arith-random	7
+arith-random	(9.013 + ((163 * 20) + (773 * 557)))
+arith-random	348 - 883
+arith-random	44.78
+arith-random	((69.6 + 921.6) / (170 * 346)) / 7.36
+arith-random	85.24 * 205
+arith-random	166.6 + 17
+arith-random	(164 - 27)
+arith-random	755.1
+arith-random	292
+arith-random	239.6 + 435
+arith-random	580 + (451 / 5.976)
+arith-random	(((512 / 798) + (8 + 315)) + (766 * (107 + 2.734)))
+arith-random	87.55
+arith-random	932
+arith-random	(10 + (1.838 * 4.59)) - ((141 + 387) + (8.425 + 840.3))
+arith-random	3
+arith-random	(17 + 744) * 8
+arith-random	(174 - (637 * 379)) - ((807 - 9.413) / (834 / 269.1))
+arith-random	(65.5 + 332) * (237 - 45.53)
+arith-random	2.272
+arith-random	243 - ((15.62 + 903) + (927 / 390))
+arith-random	521.8
+arith-random	455 + (60.71 + 430)
+arith-random	799 - 678
+arith-random	703
+arith-random	677
+arith-random	5.858 + (10 / 790)
+arith-random	(7.148 + 373) + (19 - 602.9)
+arith-random	982 * 399
+arith-random	802
+arith-random	((0 * 77.77) - (461 - 3)) + ((7.198 - 4.78) + (36.89 + 9.373))
+arith-random	427.4 * 329
+arith-random	13.69 + (162 / 353)
+arith-random	579 * 136
+arith-random	(366.3 + 6.976) + (827 / 894.4)
+arith-random	((69.91 - 892) - (55.43 + 271)) * 43.94
+arith-random	((9 * 907) - (813 + 99.42))
+arith-random	((49.23 / 6) + (0.717 * 645)) + ((58 + 925) * (12 * 532))
+arith-random	354
+arith-random	(662 * 4)
+arith-random	10
+arith-random	379
+arith-random	728
+arith-random	13 - (459.8 - 684)
+arith-random	915
+arith-random	349 - 35.9
+arith-random	((13 - 307.5) / 98) - (100 / (3.93 * 48.3))
+arith-random	302
+arith-random	7 - 846
+arith-random	5.085 - 284
+arith-random	13
+arith-random	(2 - 177)
+arith-random	79.89
+arith-random	5.973
+arith-random	((3 * 779) / (750 * 414)) + (813 / (6.244 / 967))
+arith-random	(814.7 - 32) * (617 - 47.7)
+arith-random	45 + 35.25
+arith-random	499 / 632
+arith-random	((657 * 366) - (61 + 9.298)) * 214
+arith-random	511 - 577
+arith-random	122
+arith-random	645 + 601
+arith-random	534
+arith-random	11
+arith-random	728 / 679
+arith-random	56 * 560
+arith-random	15 + 77.33
+arith-random	(32.18 - 372)
+arith-random	1
+arith-random	812
+arith-random	356 / (707 - 9.638)
+arith-random	(14 * 2) * 34
+arith-random	351
+arith-random	45.07 + 412
+arith-random	848 + 708.5
+arith-random	(((689 + 346) + (703 - 879)) * (86.99 / (794 * 615)))
+arith-random	((85.59 * 778) + (892 + 65)) + ((277 + 680) + (16 + 300))
+arith-random	376
+
+# --- arith-precedence (generated) ---
+arith-precedence	33 * 24 + 32
+arith-precedence	28 + 35 * 29
+arith-precedence	17 - 3 / 27
+arith-precedence	39 * 34 * 48
+arith-precedence	14 + 32 / 32
+arith-precedence	44 - 28 / 17
+arith-precedence	17 / 5 + 5
+arith-precedence	8 - 44 + 33
+arith-precedence	20 + 27 * 30
+arith-precedence	46 + 49 + 15
+arith-precedence	25 * 46 - 40
+arith-precedence	34 + 40 * 16
+arith-precedence	28 + 3 / 7
+arith-precedence	28 / 15 / 35
+arith-precedence	37 * 15 * 13
+arith-precedence	42 / 4 / 40
+arith-precedence	21 - 33 + 5
+arith-precedence	7 / 24 - 20
+arith-precedence	3 * 22 - 9
+arith-precedence	48 + 45 / 19
+arith-precedence	45 * 19 - 35
+arith-precedence	47 * 24 / 16
+arith-precedence	47 / 23 + 34
+arith-precedence	4 / 22 + 17
+arith-precedence	26 + 4 * 14
+arith-precedence	28 / 24 / 10
+arith-precedence	47 - 6 - 27
+arith-precedence	28 + 37 * 37
+arith-precedence	34 + 19 / 38
+arith-precedence	22 / 25 * 33
+arith-precedence	36 - 18 * 35
+arith-precedence	37 + 46 * 29
+arith-precedence	48 / 30 / 35
+arith-precedence	31 + 26 + 1
+arith-precedence	50 * 16 - 3
+arith-precedence	12 / 48 - 1
+arith-precedence	36 * 12 / 26
+arith-precedence	14 * 29 * 50
+arith-precedence	3 * 40 + 4
+arith-precedence	16 * 48 + 28
+arith-precedence	34 / 42 / 12
+arith-precedence	27 + 29 * 3
+arith-precedence	18 - 41 - 13
+arith-precedence	2 * 47 + 32
+arith-precedence	22 * 44 - 22
+arith-precedence	17 * 47 / 39
+arith-precedence	47 - 12 * 40
+arith-precedence	48 - 19 / 49
+arith-precedence	35 + 16 - 32
+arith-precedence	16 + 2 / 26
+arith-precedence	14 * 5 / 27
+arith-precedence	12 - 46 / 32
+arith-precedence	33 * 36 + 42
+arith-precedence	41 - 32 - 32
+arith-precedence	40 / 34 * 33
+arith-precedence	24 * 45 * 43
+arith-precedence	5 / 34 + 31
+arith-precedence	37 / 44 * 27
+arith-precedence	17 / 2 / 49
+arith-precedence	38 / 39 - 3
+arith-precedence	18 / 2 * 45
+arith-precedence	27 / 5 + 37
+arith-precedence	6 - 1 * 22
+arith-precedence	14 - 19 - 45
+arith-precedence	31 - 16 - 49
+arith-precedence	33 / 17 - 1
+arith-precedence	30 / 27 * 36
+arith-precedence	44 * 33 - 14
+arith-precedence	11 - 25 * 39
+arith-precedence	7 / 6 * 33
+arith-precedence	16 + 49 / 9
+arith-precedence	46 + 27 + 20
+arith-precedence	24 * 13 / 40
+arith-precedence	45 * 30 - 39
+arith-precedence	27 - 35 - 28
+arith-precedence	10 / 39 + 48
+arith-precedence	7 * 44 * 49
+arith-precedence	35 / 22 - 16
+arith-precedence	15 * 39 - 39
+arith-precedence	36 + 47 - 41
+arith-precedence	41 - 5 * 3
+arith-precedence	35 - 47 / 2
+arith-precedence	46 * 16 + 47
+arith-precedence	8 - 31 / 33
+arith-precedence	33 * 33 * 2
+arith-precedence	8 + 45 / 25
+arith-precedence	34 / 8 * 46
+arith-precedence	47 + 42 + 41
+arith-precedence	18 * 18 * 13
+arith-precedence	19 / 43 + 46
+arith-precedence	30 - 28 + 32
+arith-precedence	30 - 50 / 3
+arith-precedence	23 / 37 * 33
+arith-precedence	32 - 17 + 11
+arith-precedence	10 * 45 + 17
+arith-precedence	18 - 14 - 25
+arith-precedence	29 - 18 + 48
+arith-precedence	44 / 2 * 50
+arith-precedence	40 / 14 - 8
+arith-precedence	30 + 1 - 29
+arith-precedence	26 - 39 * 40
+arith-precedence	29 / 22 + 22
+arith-precedence	40 + 45 / 16
+arith-precedence	19 * 5 * 21
+arith-precedence	12 / 14 * 14
+arith-precedence	48 + 21 / 6
+arith-precedence	15 * 4 / 7
+arith-precedence	29 - 38 - 1
+arith-precedence	22 / 42 / 7
+arith-precedence	14 * 29 + 14
+arith-precedence	30 - 12 / 14
+arith-precedence	31 + 32 * 38
+arith-precedence	7 / 10 * 32
+arith-precedence	43 / 31 + 46
+arith-precedence	40 / 15 * 28
+arith-precedence	18 * 28 - 12
+arith-precedence	11 * 18 + 27
+arith-precedence	5 - 15 + 28
+arith-precedence	16 + 11 + 9
+arith-precedence	41 / 46 - 19
+
+# --- arith-power (generated) ---
+arith-power	1^1
+arith-power	2^1
+arith-power	10^6
+arith-power	7^6
+arith-power	2^2
+arith-power	9^0
+arith-power	2^5
+arith-power	10^3
+arith-power	4^4
+arith-power	6^5
+arith-power	7^2
+arith-power	10^5
+arith-power	8^1
+arith-power	8^2
+arith-power	11^0
+arith-power	6^5
+arith-power	10^3
+arith-power	9^1
+arith-power	9^4
+arith-power	3^2
+arith-power	9^1
+arith-power	12^4
+arith-power	5^5
+arith-power	11^6
+arith-power	7^6
+arith-power	6^5
+arith-power	12^1
+arith-power	2^5
+arith-power	10^4
+arith-power	4^5
+arith-power	6^6
+arith-power	11^0
+arith-power	11^0
+arith-power	10^5
+arith-power	1^0
+arith-power	4^6
+arith-power	7^3
+arith-power	5^1
+arith-power	5^5
+arith-power	2^1
+arith-power	6^1
+arith-power	8^6
+arith-power	4^3
+arith-power	8^5
+arith-power	7^5
+arith-power	7^4
+arith-power	7^2
+arith-power	11^1
+arith-power	7^6
+arith-power	6^5
+arith-power	4^3
+arith-power	11^3
+arith-power	7^5
+arith-power	9^0
+arith-power	3^3
+arith-power	2^6
+arith-power	1^3
+arith-power	5^4
+arith-power	12^0
+arith-power	2^5
+
+# --- arith-mod (generated) ---
+arith-mod	191 mod 9
+arith-mod	101 mod 4
+arith-mod	168 mod 4
+arith-mod	-30 mod 7
+arith-mod	180 mod 12
+arith-mod	195 mod 9
+arith-mod	146 mod 2
+arith-mod	117 mod 4
+arith-mod	103 mod 7
+arith-mod	-20 mod 6
+arith-mod	114 mod 9
+arith-mod	100 mod 7
+arith-mod	192 mod 8
+arith-mod	70 mod 5
+arith-mod	-50 mod 8
+arith-mod	126 mod 4
+arith-mod	135 mod 8
+arith-mod	0 mod 1
+arith-mod	43 mod 2
+arith-mod	54 mod 9
+arith-mod	27 mod 11
+arith-mod	30 mod 6
+arith-mod	66 mod 9
+arith-mod	54 mod 2
+arith-mod	35 mod 12
+arith-mod	60 mod 6
+arith-mod	173 mod 4
+arith-mod	77 mod 5
+arith-mod	-39 mod 6
+arith-mod	88 mod 2
+arith-mod	102 mod 10
+arith-mod	71 mod 5
+arith-mod	140 mod 7
+arith-mod	132 mod 11
+arith-mod	-13 mod 7
+arith-mod	-4 mod 12
+arith-mod	44 mod 4
+arith-mod	149 mod 10
+arith-mod	12 mod 5
+arith-mod	113 mod 8
+
+# --- word-operators (generated) ---
+word-operators	146 plus 26
+word-operators	96 plus 5
+word-operators	450 plus 18
+word-operators	273 plus 24
+word-operators	397 plus 11
+word-operators	202 plus 20
+word-operators	171 plus 40
+word-operators	140 plus 25
+word-operators	434 plus 30
+word-operators	447 and 38
+word-operators	275 and 11
+word-operators	396 and 18
+word-operators	62 and 29
+word-operators	33 and 32
+word-operators	80 and 33
+word-operators	239 and 14
+word-operators	392 and 39
+word-operators	168 and 7
+word-operators	188 with 37
+word-operators	491 with 37
+word-operators	279 with 37
+word-operators	292 with 31
+word-operators	293 with 3
+word-operators	400 with 1
+word-operators	93 with 7
+word-operators	256 with 26
+word-operators	491 with 40
+word-operators	193 minus 20
+word-operators	386 minus 21
+word-operators	77 minus 31
+word-operators	495 minus 23
+word-operators	315 minus 33
+word-operators	124 minus 38
+word-operators	261 minus 10
+word-operators	480 minus 26
+word-operators	240 minus 34
+word-operators	120 subtract 9
+word-operators	14 subtract 28
+word-operators	273 subtract 16
+word-operators	385 subtract 2
+word-operators	126 subtract 5
+word-operators	42 subtract 31
+word-operators	20 subtract 5
+word-operators	298 subtract 35
+word-operators	34 subtract 27
+word-operators	31 without 17
+word-operators	285 without 12
+word-operators	41 without 36
+word-operators	238 without 34
+word-operators	473 without 7
+word-operators	99 without 26
+word-operators	55 without 11
+word-operators	42 without 8
+word-operators	478 without 38
+word-operators	53 times 17
+word-operators	182 times 8
+word-operators	311 times 25
+word-operators	36 times 5
+word-operators	281 times 4
+word-operators	320 times 27
+word-operators	110 times 14
+word-operators	461 times 1
+word-operators	396 times 36
+word-operators	20 multiplied by 33
+word-operators	410 multiplied by 38
+word-operators	340 multiplied by 32
+word-operators	130 multiplied by 35
+word-operators	464 multiplied by 32
+word-operators	72 multiplied by 27
+word-operators	301 multiplied by 31
+word-operators	4 multiplied by 5
+word-operators	13 multiplied by 36
+word-operators	280 mul 33
+word-operators	27 mul 29
+word-operators	165 mul 39
+word-operators	221 mul 22
+word-operators	252 mul 3
+word-operators	183 mul 32
+word-operators	395 mul 32
+word-operators	397 mul 9
+word-operators	83 mul 37
+word-operators	437 x 39
+word-operators	395 x 40
+word-operators	436 x 3
+word-operators	193 x 21
+word-operators	247 x 36
+word-operators	45 x 4
+word-operators	455 x 23
+word-operators	45 x 35
+word-operators	405 x 22
+word-operators	237 divide by 1
+word-operators	355 divide by 1
+word-operators	335 divide by 19
+word-operators	128 divide by 23
+word-operators	105 divide by 15
+word-operators	315 divide by 35
+word-operators	145 divide by 29
+word-operators	396 divide by 9
+word-operators	253 divide by 8
+word-operators	245 divide 27
+word-operators	59 divide 14
+word-operators	39 divide 39
+word-operators	340 divide 21
+word-operators	482 divide 8
+word-operators	402 divide 15
+word-operators	65 divide 35
+word-operators	286 divide 10
+word-operators	129 divide 16
+
+# --- bitwise (generated) ---
+bitwise	194 & 48
+bitwise	201 >> 4
+bitwise	202 | 205
+bitwise	167 >> 2
+bitwise	84 & 152
+bitwise	123 << 4
+bitwise	29 xor 215
+bitwise	155 >> 3
+bitwise	118 | 174
+bitwise	14 << 4
+bitwise	153 << 0
+bitwise	116 & 80
+bitwise	183 << 1
+bitwise	62 >> 5
+bitwise	237 << 4
+bitwise	100 | 157
+bitwise	168 xor 99
+bitwise	232 | 160
+bitwise	195 << 5
+bitwise	99 & 83
+bitwise	88 << 4
+bitwise	101 >> 3
+bitwise	23 | 204
+bitwise	90 & 67
+bitwise	122 >> 4
+bitwise	60 >> 7
+bitwise	165 & 26
+bitwise	235 | 56
+bitwise	207 << 5
+bitwise	120 xor 147
+bitwise	33 << 0
+bitwise	89 xor 110
+bitwise	18 & 56
+bitwise	18 & 204
+bitwise	119 >> 8
+bitwise	40 >> 4
+bitwise	9 xor 43
+bitwise	68 | 41
+bitwise	41 << 1
+bitwise	41 & 39
+bitwise	122 | 195
+bitwise	191 & 95
+bitwise	20 | 216
+bitwise	159 >> 3
+bitwise	230 xor 108
+bitwise	23 & 97
+bitwise	170 << 6
+bitwise	182 << 3
+bitwise	119 xor 247
+bitwise	58 & 27
+bitwise	201 & 26
+bitwise	72 & 215
+bitwise	60 >> 6
+bitwise	59 >> 5
+bitwise	118 << 0
+bitwise	58 >> 3
+bitwise	164 << 2
+bitwise	189 << 0
+bitwise	146 >> 1
+bitwise	188 << 8
+bitwise	210 xor 183
+bitwise	216 >> 0
+bitwise	238 & 39
+bitwise	130 xor 70
+bitwise	234 xor 89
+bitwise	204 & 73
+bitwise	70 << 8
+bitwise	250 xor 63
+bitwise	106 | 66
+bitwise	99 & 136
+bitwise	54 >> 2
+bitwise	98 << 3
+bitwise	58 >> 6
+bitwise	97 xor 82
+bitwise	38 >> 0
+bitwise	139 >> 2
+bitwise	63 xor 195
+bitwise	160 & 66
+bitwise	185 >> 5
+bitwise	88 | 124
+
+# --- numerals (generated) ---
+numerals	0xf99 in binary	0b111110011001	cli-bug
+numerals	86943 in binary
+numerals	35088 in octal
+numerals	74262 in octal
+numerals	46275 in hex
+numerals	0o113673 in hex
+numerals	91687 in hex
+numerals	0x15a05 + 48
+numerals	0o250155 in hex
+numerals	0o225504 in hex
+numerals	2678 in hex
+numerals	0x1554b in octal	0o252513	cli-bug
+numerals	54895 in hex
+numerals	0xb04a in octal	0o130112	cli-bug
+numerals	5438 in hex
+numerals	0o102037 in hex
+numerals	0o62277 in hex
+numerals	0xfb7d in octal	0o175575	cli-bug
+numerals	80281 in octal
+numerals	86693 in binary
+numerals	18651 in binary
+numerals	80724 in hex
+numerals	0x501f + 65
+numerals	72669 in hex
+numerals	0x109bf in octal	0o204677	cli-bug
+numerals	92317 in hex
+numerals	44702 in hex
+numerals	0o274030 in hex
+numerals	17634 in binary
+numerals	0b1100010011 in hex
+numerals	0o12101 in hex
+numerals	49857 in octal
+numerals	595 in binary
+numerals	17891 in binary
+numerals	38150 in binary
+numerals	832 in binary
+numerals	49152 in binary
+numerals	0o231747 in hex
+numerals	62434 in hex
+numerals	0x158c in octal	0o12614	cli-bug
+numerals	81175 in hex
+numerals	83092 in octal
+numerals	0x8c67 in octal	0o106147	cli-bug
+numerals	87735 in binary
+numerals	0x14084 + 67
+numerals	0xa556 + 90
+numerals	67819 in hex
+numerals	0x4ece in octal	0o47316	cli-bug
+numerals	17761 in hex
+numerals	23181 in hex
+numerals	95583 in binary
+numerals	0x56d0 + 49
+numerals	96161 in octal
+numerals	74729 in binary
+numerals	45088 in binary
+numerals	2733 in binary
+numerals	37391 in binary
+numerals	0x107ef + 82
+numerals	37360 in octal
+numerals	3431 in octal
+numerals	0x17148 in octal	0o270510	cli-bug
+numerals	60276 in octal
+numerals	0x2a8f + 46
+numerals	0xb92e in octal	0o134456	cli-bug
+numerals	13653 in binary
+numerals	0x17b89 + 24
+numerals	27451 in hex
+numerals	74038 in binary
+numerals	0b110001000101 in hex
+numerals	41550 in octal
+numerals	0xd6bf + 83
+numerals	79769 in binary
+numerals	428 in octal
+numerals	0x16bed in octal	0o265755	cli-bug
+numerals	18219 in hex
+numerals	0o137642 in hex
+numerals	65313 in binary
+numerals	56661 in octal
+numerals	0o34654 in hex
+numerals	0o44605 in hex
+numerals	0o274336 in hex
+numerals	4681 in octal
+numerals	0xa35 + 95
+numerals	0o126774 in hex
+numerals	87182 in binary
+numerals	0x90ec in octal	0o110354	cli-bug
+numerals	68181 in octal
+numerals	0x167b7 in octal	0o263667	cli-bug
+numerals	0xb24e in octal	0o131116	cli-bug
+numerals	87713 in binary
+numerals	4336 in octal
+numerals	50643 in octal
+numerals	0o235376 in hex
+numerals	0x15dd1 + 38
+numerals	99469 in hex
+numerals	30385 in binary
+numerals	0x61f2 + 66
+numerals	61593 in octal
+numerals	91377 in octal
+numerals	0x10772 in octal	0o203562	cli-bug
+numerals	0xc9f6 in octal	0o144766	cli-bug
+numerals	22510 in octal
+numerals	0x5e0d + 61
+numerals	0x78c3 in octal	0o74303	cli-bug
+numerals	24953 in octal
+numerals	82115 in octal
+numerals	0x133cf in octal	0o231717	cli-bug
+numerals	29351 in hex
+numerals	57243 in binary
+numerals	0x4435 in octal	0o42065	cli-bug
+numerals	62137 in octal
+numerals	0b110000001111 in hex
+numerals	36437 in binary
+numerals	19415 in binary
+numerals	0xeb39 in octal	0o165471	cli-bug
+numerals	1747 in octal
+numerals	79078 in octal
+numerals	0o74004 in hex
+numerals	90486 in hex
+numerals	0o33260 in hex
+numerals	0x6162 in octal	0o60542	cli-bug
+numerals	0xfe62 in octal	0o177142	cli-bug
+numerals	0o161660 in hex
+numerals	0o102436 in hex
+numerals	0o124320 in hex
+numerals	0x9570 + 8
+numerals	0o221775 in hex
+numerals	67073 in octal
+numerals	0o215055 in hex
+numerals	70572 in binary
+numerals	41612 in binary
+numerals	0o115135 in hex
+numerals	0x9b03 in octal	0o115403	cli-bug
+numerals	0x1425a in octal	0o241132	cli-bug
+numerals	0x1299e + 40
+numerals	0x140aa in octal	0o240252	cli-bug
+numerals	0o223107 in hex
+numerals	80341 in binary
+numerals	0x2398 + 45
+numerals	0x2601 in octal	0o23001	cli-bug
+numerals	23902 in binary
+numerals	42592 in hex
+numerals	63059 in octal
+numerals	0x1aab in octal	0o15253	cli-bug
+numerals	0xd7f6 + 43
+numerals	31632 in octal
+numerals	0x998a in octal	0o114612	cli-bug
+numerals	8153 in octal
+numerals	0xfd8a in octal	0o176612	cli-bug
+numerals	1162 in octal
+numerals	52427 in hex
+numerals	17003 in hex
+numerals	0xeda7 in octal	0o166647	cli-bug
+numerals	12556 in binary
+numerals	57363 in hex
+numerals	0o264556 in hex
+numerals	19099 in binary
+numerals	83508 in hex
+numerals	23564 in binary
+numerals	0o30670 in hex
+
+# --- scales (generated) ---
+scales	5.0 million EUR
+scales	$8 thousand
+scales	24k EUR
+scales	$4.5 million
+scales	22.5k EUR
+scales	7.5 billion
+scales	$4.5M
+scales	$8 million
+scales	20 billion
+scales	3 million EUR
+scales	1125.0M EUR
+scales	625.0 billion
+scales	42.0k
+scales	125.0k EUR
+scales	30.0M
+scales	2.5M
+scales	48M
+scales	9.0k EUR
+scales	2 thousand
+scales	2M
+scales	$1000 thousand
+scales	$4.5k
+scales	6M EUR
+scales	$12.5 thousand
+scales	9k EUR
+scales	$3 million
+scales	9 thousand EUR
+scales	15 thousand
+scales	22.5M
+scales	5 billion EUR
+scales	750k EUR
+scales	18.0 million
+scales	$750 thousand
+scales	4 million
+scales	4.5M
+scales	500 billion EUR
+scales	36 billion
+scales	$1.0 billion
+scales	$1.0 thousand
+scales	$7.5M
+scales	$1000 million
+scales	17.5M EUR
+scales	375.0 thousand
+scales	1.5 billion EUR
+scales	3.0 million EUR
+scales	1.0k
+scales	$7.5 thousand
+scales	$1.5 million
+scales	$6.0 million
+scales	8 billion EUR
+scales	$2M
+scales	$1 billion
+scales	$20M
+scales	3 thousand
+scales	1000 thousand EUR
+scales	$7.5k
+scales	1125.0 billion EUR
+scales	3.5 thousand EUR
+scales	$500 billion
+scales	3.0M EUR
+scales	36 million EUR
+scales	10.5 thousand EUR
+scales	5.0 thousand
+scales	2M
+scales	500 billion
+scales	4.5 billion
+scales	500 billion
+scales	$42.0 million
+scales	15 thousand EUR
+scales	250M EUR
+
+# --- percent (generated) ---
+percent	25% of 664 EUR
+percent	25% on 664 EUR
+percent	25% off 664 EUR
+percent	664 EUR + 25%
+percent	664 EUR - 25%
+percent	664 EUR as a % of 498 EUR
+percent	664 EUR as a % on 498 EUR
+percent	498 EUR as a % off 664 EUR
+percent	25% of what is 664 EUR
+percent	25% on what is 664 EUR
+percent	25% off what is 664 EUR
+percent	664 * 25%
+percent	75% of 640 EUR
+percent	75% on 640 EUR
+percent	75% off 640 EUR
+percent	640 EUR + 75%
+percent	640 EUR - 75%
+percent	640 EUR as a % of 856 EUR
+percent	640 EUR as a % on 856 EUR
+percent	856 EUR as a % off 640 EUR
+percent	75% of what is 640 EUR
+percent	75% on what is 640 EUR
+percent	75% off what is 640 EUR
+percent	640 * 75%
+percent	75% of 68 EUR
+percent	75% on 68 EUR
+percent	75% off 68 EUR
+percent	68 EUR + 75%
+percent	68 EUR - 75%
+percent	68 EUR as a % of 44 EUR
+percent	68 EUR as a % on 44 EUR
+percent	44 EUR as a % off 68 EUR
+percent	75% of what is 68 EUR
+percent	75% on what is 68 EUR
+percent	75% off what is 68 EUR
+percent	68 * 75%
+percent	110% of 550
+percent	110% on 550
+percent	110% off 550
+percent	550 + 110%
+percent	550 - 110%
+percent	550 as a % of 147
+percent	550 as a % on 147
+percent	147 as a % off 550
+percent	110% of what is 550
+percent	110% on what is 550
+percent	110% off what is 550
+percent	550 * 110%
+percent	75% of 737
+percent	75% on 737
+percent	75% off 737
+percent	737 + 75%
+percent	737 - 75%
+percent	737 as a % of 444
+percent	737 as a % on 444
+percent	444 as a % off 737
+percent	75% of what is 737
+percent	75% on what is 737
+percent	75% off what is 737
+percent	737 * 75%
+percent	50% of 751
+percent	50% on 751
+percent	50% off 751
+percent	751 + 50%
+percent	751 - 50%
+percent	751 as a % of 361
+percent	751 as a % on 361
+percent	361 as a % off 751
+percent	50% of what is 751
+percent	50% on what is 751
+percent	50% off what is 751
+percent	751 * 50%
+percent	10% of 793 EUR
+percent	10% on 793 EUR
+percent	10% off 793 EUR
+percent	793 EUR + 10%
+percent	793 EUR - 10%
+percent	793 EUR as a % of 97 EUR
+percent	793 EUR as a % on 97 EUR
+percent	97 EUR as a % off 793 EUR
+percent	10% of what is 793 EUR
+percent	10% on what is 793 EUR
+percent	10% off what is 793 EUR
+percent	793 * 10%
+percent	33% of $226
+percent	33% on $226
+percent	33% off $226
+percent	$226 + 33%
+percent	$226 - 33%
+percent	$226 as a % of $178
+percent	$226 as a % on $178
+percent	$178 as a % off $226
+percent	33% of what is $226
+percent	33% on what is $226
+percent	33% off what is $226
+percent	226 * 33%
+percent	5% of 809
+percent	5% on 809
+percent	5% off 809
+percent	809 + 5%
+percent	809 - 5%
+percent	809 as a % of 533
+percent	809 as a % on 533
+percent	533 as a % off 809
+percent	5% of what is 809
+percent	5% on what is 809
+percent	5% off what is 809
+percent	809 * 5%
+percent	5% of 5
+percent	5% on 5
+percent	5% off 5
+percent	5 + 5%
+percent	5 - 5%
+percent	5 as a % of 825
+percent	5 as a % on 825
+percent	825 as a % off 5
+percent	5% of what is 5
+percent	5% on what is 5
+percent	5% off what is 5
+percent	5 * 5%
+percent	25% of 764
+percent	25% on 764
+percent	25% off 764
+percent	764 + 25%
+percent	764 - 25%
+percent	764 as a % of 606
+percent	764 as a % on 606
+percent	606 as a % off 764
+percent	25% of what is 764
+percent	25% on what is 764
+percent	25% off what is 764
+percent	764 * 25%
+percent	12.5% of $232
+percent	12.5% on $232
+percent	12.5% off $232
+percent	$232 + 12.5%
+percent	$232 - 12.5%
+percent	$232 as a % of $659
+percent	$232 as a % on $659
+percent	$659 as a % off $232
+percent	12.5% of what is $232
+percent	12.5% on what is $232
+percent	12.5% off what is $232
+percent	232 * 12.5%
+percent	50% of 722 EUR
+percent	50% on 722 EUR
+percent	50% off 722 EUR
+percent	722 EUR + 50%
+percent	722 EUR - 50%
+percent	722 EUR as a % of 16 EUR
+percent	722 EUR as a % on 16 EUR
+percent	16 EUR as a % off 722 EUR
+percent	50% of what is 722 EUR
+percent	50% on what is 722 EUR
+percent	50% off what is 722 EUR
+percent	722 * 50%
+percent	5% of 408
+percent	5% on 408
+percent	5% off 408
+percent	408 + 5%
+percent	408 - 5%
+percent	408 as a % of 246
+percent	408 as a % on 246
+percent	246 as a % off 408
+percent	5% of what is 408
+percent	5% on what is 408
+percent	5% off what is 408
+percent	408 * 5%
+percent	25% of 262
+percent	25% on 262
+percent	25% off 262
+percent	262 + 25%
+percent	262 - 25%
+percent	262 as a % of 588
+percent	262 as a % on 588
+percent	588 as a % off 262
+percent	25% of what is 262
+percent	25% on what is 262
+percent	25% off what is 262
+percent	262 * 25%
+percent	50% of $133
+percent	50% on $133
+percent	50% off $133
+percent	$133 + 50%
+percent	$133 - 50%
+percent	$133 as a % of $154
+percent	$133 as a % on $154
+percent	$154 as a % off $133
+percent	50% of what is $133
+percent	50% on what is $133
+percent	50% off what is $133
+percent	133 * 50%
+percent	75% of 303 EUR
+percent	75% on 303 EUR
+percent	75% off 303 EUR
+percent	303 EUR + 75%
+percent	303 EUR - 75%
+percent	303 EUR as a % of 425 EUR
+percent	303 EUR as a % on 425 EUR
+percent	425 EUR as a % off 303 EUR
+percent	75% of what is 303 EUR
+percent	75% on what is 303 EUR
+percent	75% off what is 303 EUR
+percent	303 * 75%
+
+# --- functions (generated) ---
+functions	sqrt 1148
+functions	sqrt(276)
+functions	sqrt 1569
+functions	sqrt(2)
+functions	sqrt 129
+functions	sqrt(1834)
+functions	sqrt 1893
+functions	sqrt(998)
+functions	sqrt 1291
+functions	sqrt(1953)
+functions	sqrt 1809
+functions	sqrt(265)
+functions	sqrt 1262
+functions	cbrt 1138
+functions	cbrt(2489)
+functions	cbrt 585
+functions	cbrt(616)
+functions	cbrt 1808
+functions	cbrt(2667)
+functions	cbrt 1493
+functions	cbrt(1233)
+functions	cbrt 1158
+functions	cbrt(1782)
+functions	cbrt 2140
+functions	cbrt(584)
+functions	cbrt 781
+functions	abs -416
+functions	abs(176)
+functions	abs -19
+functions	abs(246)
+functions	abs 459
+functions	abs(67)
+functions	abs -20
+functions	abs(-291)
+functions	abs -120
+functions	abs(404)
+functions	abs 163
+functions	abs(-285)
+functions	abs -219
+functions	ln 509
+functions	ln(545)
+functions	ln 835
+functions	ln(669)
+functions	ln 251
+functions	ln(52)
+functions	ln 200
+functions	ln(968)
+functions	ln 374
+functions	ln(525)
+functions	ln 3
+functions	ln(788)
+functions	ln 847
+functions	round 54.1
+functions	round(65.87)
+functions	round 78.54
+functions	round(44.04)
+functions	round 37.85
+functions	round(11.16)
+functions	round 82.91
+functions	round(51.91)
+functions	round 93.33
+functions	round(26.54)
+functions	round 51.11
+functions	round(76.45)
+functions	round 3.87
+functions	ceil 17.66
+functions	ceil(8.46)
+functions	ceil 11.22
+functions	ceil(74.58)
+functions	ceil 9.67
+functions	ceil(45.07)
+functions	ceil 28.49
+functions	ceil(40.48)
+functions	ceil 18.38
+functions	ceil(52.94)
+functions	ceil 6.84
+functions	ceil(60.81)
+functions	ceil 94.8
+functions	floor 13.51
+functions	floor(12.99)
+functions	floor 15.24
+functions	floor(5.71)
+functions	floor 34.35
+functions	floor(87.81)
+functions	floor 96.24
+functions	floor(99.01)
+functions	floor 36.55
+functions	floor(78.43)
+functions	floor 9.32
+functions	floor(86.5)
+functions	floor 79.99
+functions	sin 158	0.37	cli-bug
+functions	sin(274)	-1	cli-bug
+functions	sin 211	-0.52	cli-bug
+functions	sin(303)	-0.84	cli-bug
+functions	sin 246	-0.91	cli-bug
+functions	sin(259)	-0.98	cli-bug
+functions	sin 284	-0.97	cli-bug
+functions	sin(39)	0.63	cli-bug
+functions	sin 5	0.09	cli-bug
+functions	sin(341)	-0.33	cli-bug
+functions	sin 98	0.99	cli-bug
+functions	sin(323)	-0.6	cli-bug
+functions	sin 91	1	cli-bug
+functions	cos 274	0.07	cli-bug
+functions	cos(87)	0.05	cli-bug
+functions	cos 23	0.92	cli-bug
+functions	cos(254)	-0.28	cli-bug
+functions	cos 202	-0.93	cli-bug
+functions	cos(106)	-0.28	cli-bug
+functions	cos 24	0.91	cli-bug
+functions	cos(72)	0.31	cli-bug
+functions	cos 39	0.78	cli-bug
+functions	cos(321)	0.78	cli-bug
+functions	cos 87	0.05	cli-bug
+functions	cos(57)	0.54	cli-bug
+functions	cos 159	-0.93	cli-bug
+functions	tan 259	5.14	cli-bug
+functions	tan(28)	0.53	cli-bug
+functions	tan 147	-0.65	cli-bug
+functions	tan(182)	0.03	cli-bug
+functions	tan 79	5.14	cli-bug
+functions	tan(337)	-0.42	cli-bug
+functions	tan 115	-2.14	cli-bug
+functions	tan(233)	1.33	cli-bug
+functions	tan 188	0.14	cli-bug
+functions	tan(260)	5.67	cli-bug
+functions	tan 203	0.42	cli-bug
+functions	tan(294)	-2.25	cli-bug
+functions	tan 104	-4.01	cli-bug
+functions	sinh 3.82
+functions	sinh(2.58)
+functions	sinh 1.41
+functions	sinh(0.58)
+functions	sinh 4.27
+functions	sinh(2.77)
+functions	sinh 4.93
+functions	sinh(0.74)
+functions	sinh 1.33
+functions	sinh(1.03)
+functions	sinh 4.75
+functions	sinh(1.1)
+functions	sinh 1.71
+functions	cosh 3.36
+functions	cosh(0.38)
+functions	cosh 3.25
+functions	cosh(4.85)
+functions	cosh 3.26
+functions	cosh(2.46)
+functions	cosh 2.43
+functions	cosh(4.36)
+functions	cosh 3.35
+functions	cosh(1.38)
+functions	cosh 2.16
+functions	cosh(4.91)
+functions	cosh 1.23
+functions	tanh 0.65
+functions	tanh(0.55)
+functions	tanh 4.7
+functions	tanh(3.76)
+functions	tanh 1.74
+functions	tanh(3.26)
+functions	tanh 2.5
+functions	tanh(2.95)
+functions	tanh 2.15
+functions	tanh(3.96)
+functions	tanh 3.87
+functions	tanh(1.25)
+functions	tanh 0.05
+functions	fact 6	720	cli-bug
+functions	fact(0)	1	cli-bug
+functions	fact 10	3628800	cli-bug
+functions	fact(3)	6	cli-bug
+functions	fact 7	5040	cli-bug
+functions	fact(7)	5040	cli-bug
+functions	fact 2
+functions	fact(9)	362880	cli-bug
+functions	fact 3	6	cli-bug
+functions	fact(5)	120	cli-bug
+functions	fact 10	3628800	cli-bug
+functions	fact(4)	24	cli-bug
+functions	fact 4	24	cli-bug
+functions	log 13208	4.12	cli-bug
+functions	log(68267)	4.83	cli-bug
+functions	log 214	2.33	cli-bug
+functions	log(57750)	4.76	cli-bug
+functions	log 72199	4.86	cli-bug
+functions	log(82671)	4.92	cli-bug
+functions	log 37298	4.57	cli-bug
+functions	log(69071)	4.84	cli-bug
+functions	log 68709	4.84	cli-bug
+functions	log(11643)	4.07	cli-bug
+functions	log 35865	4.55	cli-bug
+functions	log(62790)	4.8	cli-bug
+functions	log 36241	4.56	cli-bug
+
+# --- functions-degrees (generated) ---
+functions-degrees	tan 60°	1.73	cli-bug
+functions-degrees	cos 270°	0	cli-bug
+functions-degrees	sin 0°	0	cli-bug
+functions-degrees	tan 45°	1	cli-bug
+functions-degrees	cos 90°	0	cli-bug
+functions-degrees	sin 120°	0.87	cli-bug
+functions-degrees	cos 0°	1	cli-bug
+functions-degrees	cos 270°	0	cli-bug
+functions-degrees	sin 180°	0	cli-bug
+functions-degrees	sin 30°	0.5	cli-bug
+functions-degrees	tan 45°	1	cli-bug
+functions-degrees	tan 0°	0	cli-bug
+
+# --- functions (generated) ---
+functions	root 5 (1809)	4.48	cli-bug
+functions	log 5 (1809)	4.66	cli-bug
+functions	root 2 (2440)	49.4	cli-bug
+functions	log 2 (2440)	11.25	cli-bug
+functions	root 4 (2554)	7.11	cli-bug
+functions	log 4 (2554)	5.66	cli-bug
+functions	root 2 (1395)	37.35	cli-bug
+functions	log 2 (1395)	10.45	cli-bug
+functions	root 3 (3032)	14.47	cli-bug
+functions	log 3 (3032)	7.3	cli-bug
+functions	root 5 (2264)	4.69	cli-bug
+functions	log 5 (2264)	4.8	cli-bug
+functions	root 5 (577)	3.57	cli-bug
+functions	log 5 (577)	3.95	cli-bug
+functions	root 3 (3543)	15.24	cli-bug
+functions	log 3 (3543)	7.44	cli-bug
+functions	root 4 (3611)	7.75	cli-bug
+functions	log 4 (3611)	5.91	cli-bug
+functions	root 4 (2093)	6.76	cli-bug
+functions	log 4 (2093)	5.52	cli-bug
+
+# --- units-length (generated) ---
+units-length	7 point in meters
+units-length	1234.5 cm in chain
+units-length	12 mil in cable	0 cable	cli-bug
+units-length	0.25 chain in feet
+units-length	10 km in cm
+units-length	100 chain in yards
+units-length	3 furlong in rod	120 rod	cli-bug
+units-length	12 cm in ft
+units-length	100 mil in league	0 league	cli-bug
+units-length	2.5 point in yards
+units-length	12 inches in micrometer
+units-length	3 mm in m
+units-length	60 ft in hand	180 hand	cli-bug
+units-length	2.5 m in cm
+units-length	42 km in m
+units-length	42 ft in inch
+units-length	12 rod in chain	3 chain	cli-bug
+units-length	7 mm in feet
+units-length	42 rod in miles	0.13 mi.	cli-bug
+units-length	7 cm in m
+units-length	42 furlong in miles
+units-length	0.25 hand in cable	0 cable	cli-bug
+units-length	1234.5 cable in rod	45489.45 rod	cli-bug
+units-length	1234.5 miles in furlong
+units-length	0.25 m in point
+units-length	3 micrometer in meters
+units-length	10 micrometer in nm
+units-length	2.5 ft in point
+units-length	100 hand in m	10.16 m	cli-bug
+units-length	12 nm in cable
+units-length	12 miles in ft
+units-length	12 micrometer in m
+units-length	12 nautical mile in furlong
+units-length	1234.5 hand in ft	411.5 ft	cli-bug
+units-length	1234.5 inches in ft
+units-length	7 rod in mm	35204.4 mm	cli-bug
+units-length	100 cm in nm
+units-length	7 inch in nautical mile	0 n.m.	cli-bug
+units-length	0.5 mil in miles	0 mi.	cli-bug
+units-length	7 km in mil	275590551.18 mil	cli-bug
+units-length	2.5 hand in mm	254 mm	cli-bug
+units-length	1234.5 hand in league	0.03 league	cli-bug
+units-length	60 inches in hand	15 hand	cli-bug
+units-length	3 feet in cable
+units-length	7 yards in nm
+units-length	42 m in chain
+units-length	100 feet in nm
+units-length	0.5 nm in cm
+units-length	2.5 rod in ft	41.25 ft	cli-bug
+units-length	2.5 miles in nm
+units-length	12 league in yards
+units-length	0.5 cable in miles
+units-length	12 yards in mm
+units-length	10 nautical mile in micrometer
+units-length	0.25 miles in cable
+units-length	42 m in rod	8.35 rod	cli-bug
+units-length	60 chain in m
+units-length	1 micrometer in mm
+units-length	0.25 point in chain
+units-length	3 cable in m
+units-length	100 nautical mile in yards
+units-length	0.25 ft in meters
+units-length	0.5 km in inch
+units-length	12 hand in furlong	0.01 furlong	cli-bug
+units-length	3 yards in point
+units-length	1234.5 feet in rod	74.82 rod	cli-bug
+units-length	0.25 league in furlong
+units-length	2.5 yards in inches
+units-length	2.5 meters in nautical mile	0 n.m.	cli-bug
+units-length	10 miles in km
+units-length	1234.5 point in nautical mile	0 n.m.	cli-bug
+units-length	12 nm in chain
+units-length	0.25 mil in yards	0 yd	cli-bug
+units-length	12 rod in km	0.06 km	cli-bug
+units-length	0.5 m in hand	4.92 hand	cli-bug
+units-length	2.5 ft in rod	0.15 rod	cli-bug
+units-length	0.5 chain in cable
+units-length	0.25 m in cable
+units-length	100 hand in rod	2.02 rod	cli-bug
+units-length	100 chain in inches
+units-length	1 league in m
+units-length	10 km in meters
+units-length	100 inches in nautical mile	0 n.m.	cli-bug
+units-length	0.25 inch in chain
+units-length	7 feet in nautical mile	0 n.m.	cli-bug
+units-length	1 hand in miles	0 mi.	cli-bug
+units-length	0.5 cm in point
+units-length	0.5 cm in hand	0.05 hand	cli-bug
+units-length	3 ft in cable
+units-length	100 rod in inch	19800 ″	cli-bug
+units-length	42 nm in km
+units-length	0.25 chain in meters
+units-length	0.25 nautical mile in point	1313280 pt	cli-bug
+units-length	10 chain in league
+units-length	1 furlong in cable
+units-length	2.5 rod in meters	12.57 m	cli-bug
+units-length	0.5 mm in inches
+units-length	7 point in hand	0.02 hand	cli-bug
+units-length	60 yards in inch
+units-length	60 nautical mile in inches
+units-length	10 inches in chain
+units-length	42 ft in inches
+units-length	2.5 mm in rod	0 rod	cli-bug
+units-length	2.5 league in nautical mile	6.51 n.m.	cli-bug
+units-length	12 nautical mile in miles
+units-length	1 nm in furlong
+units-length	1234.5 m in mm
+units-length	60 rod in inches	11880 ″	cli-bug
+units-length	60 km in feet
+units-length	1234.5 rod in m	6208.55 m	cli-bug
+units-length	100 micrometer in hand	0 hand	cli-bug
+units-length	12 furlong in micrometer
+units-length	100 hand in cm	1016 cm	cli-bug
+units-length	100 nautical mile in chain
+units-length	1 cable in hand	1824 hand	cli-bug
+units-length	42 point in feet
+units-length	60 cable in feet
+units-length	7 nm in micrometer
+units-length	0.25 miles in meters
+units-length	42 miles in point	191600640 pt	cli-bug
+units-length	42 mm in furlong
+units-length	60 cm in league
+units-length	1234.5 furlong in league
+units-length	7 mil in m	0 m	cli-bug
+units-length	60 ft in km
+units-length	10 league in mm
+units-length	7 hand in chain	0.04 chain	cli-bug
+units-length	7 mil in nautical mile	0 n.m.	cli-bug
+units-length	1234.5 furlong in feet
+units-length	2.5 rod in micrometer	12573000 µm	cli-bug
+units-length	100 hand in inch	400 ″	cli-bug
+units-length	0.5 inches in furlong
+units-length	1 nautical mile in league
+units-length	100 yards in feet
+units-length	7 furlong in nm
+units-length	12 feet in micrometer
+units-length	0.25 feet in meters
+units-length	10 nm in hand	0 hand	cli-bug
+units-length	0.25 league in inches
+units-length	1 yards in miles
+units-length	2.5 ft in yards
+units-length	2.5 yards in cable
+units-length	10 cm in meters
+units-length	7 inch in cm
+units-length	7 cm in feet
+units-length	10 km in micrometer
+units-length	1 km in point	2834645.67 pt	cli-bug
+units-length	2.5 league in miles
+units-length	0.5 rod in furlong	0.01 furlong	cli-bug
+units-length	1234.5 inch in league
+units-length	60 rod in nm	301752000000 nm	cli-bug
+units-length	0.25 furlong in km
+units-length	7 meters in hand	68.9 hand	cli-bug
+units-length	0.25 inches in km
+units-length	3 inch in m
+units-length	1 mm in point
+units-length	1234.5 inch in micrometer
+units-length	10 feet in chain
+units-length	42 mil in inch	0.04 ″	cli-bug
+units-length	42 inches in league
+units-length	2.5 nm in rod	0 rod	cli-bug
+units-length	7 yards in furlong
+units-length	0.25 furlong in m
+units-length	0.5 micrometer in inch
+units-length	3 mil in furlong	0 furlong	cli-bug
+units-length	2.5 m in mil	98425.2 mil	cli-bug
+units-length	0.25 cable in yards
+units-length	60 league in cable
+units-length	3 micrometer in chain
+units-length	3 micrometer in cm
+units-length	12 miles in micrometer
+units-length	100 m in furlong
+units-length	60 yards in nautical mile	0.03 n.m.	cli-bug
+units-length	0.25 cable in inches
+units-length	1 km in chain
+units-length	0.5 cable in furlong
+units-length	10 chain in inch
+units-length	7 miles in nautical mile	6.08 n.m.	cli-bug
+units-length	0.5 league in point	6842880 pt	cli-bug
+units-length	100 meters in cable
+units-length	12 rod in league	0.01 league	cli-bug
+units-length	0.25 league in km
+units-length	10 mil in chain	0 chain	cli-bug
+units-length	60 yards in chain
+units-length	100 nm in inch
+units-length	1234.5 miles in m
+units-length	100 chain in rod	400 rod	cli-bug
+units-length	1234.5 nm in feet
+units-length	7 micrometer in mil	0.28 mil	cli-bug
+units-length	2.5 point in micrometer
+units-length	42 nm in nautical mile	0 n.m.	cli-bug
+units-length	3 meters in ft
+units-length	0.5 miles in feet
+units-length	12 km in rod	2386.07 rod	cli-bug
+units-length	42 furlong in nautical mile	4.56 n.m.	cli-bug
+units-length	7 rod in yards	38.5 yd	cli-bug
+units-length	0.5 meters in league
+units-length	7 miles in chain
+units-length	60 cable in meters
+units-length	12 mil in cm	0.03 cm	cli-bug
+units-length	0.5 nm in inches
+units-length	1 miles in yards
+units-length	7 meters in point
+units-length	7 ft in m
+units-length	12 point in km
+units-length	1234.5 miles in hand	19554480 hand	cli-bug
+units-length	7 furlong in yards
+units-length	2.5 km in yards
+units-length	1 yards in cm
+units-length	1 mil in feet	0 ft	cli-bug
+units-length	100 m in nautical mile	0.05 n.m.	cli-bug
+units-length	2.5 nm in mil	0 mil	cli-bug
+units-length	42 m in nm
+units-length	2.5 cable in mm
+units-length	0.25 micrometer in rod	0 rod	cli-bug
+units-length	0.25 inches in rod	0 rod	cli-bug
+units-length	3 cable in chain
+units-length	10 yards in rod	1.82 rod	cli-bug
+units-length	1234.5 m in league
+units-length	0.25 mil in point	0.02 pt	cli-bug
+units-length	10 league in feet
+units-length	100 rod in nautical mile	0.27 n.m.	cli-bug
+units-length	7 mm in inch
+units-length	0.5 cm in miles
+units-length	10 cm in furlong
+units-length	60 league in rod	57600 rod	cli-bug
+units-length	3 inches in cm
+units-length	12 point in miles
+units-length	1234.5 mil in mm	31.36 mm	cli-bug
+units-length	100 meters in miles
+units-length	7 cable + 0.5 league
+units-length	42 mm + 1 km
+units-length	60 cm + 3 yards
+units-length	2.5 inch + 60 miles
+units-length	0.25 inch + 1234.5 meters
+units-length	3 cable + 2.5 cm
+units-length	2.5 yards + 1234.5 micrometer
+units-length	3 cm + 1234.5 rod	1234.51 rod	cli-bug
+units-length	42 inches + 60 miles
+units-length	0.5 inch + 0.5 rod	0.5 rod	cli-bug
+units-length	100 micrometer + 60 league
+units-length	42 inch + 10 km
+units-length	10 furlong + 12 meters
+units-length	12 point + 2.5 m
+units-length	1234.5 league + 60 cm
+units-length	10 mm + 2.5 yards
+units-length	1234.5 point + 0.5 mil	17146.33 mil	cli-bug
+units-length	60 league + 7 nm
+units-length	3 hand + 42 km	42 km	cli-bug
+units-length	12 mil + 0.25 ft	0.25 ft	cli-bug
+units-length	42 hand + 10 point	12106 pt	cli-bug
+units-length	60 nautical mile + 42 ft
+units-length	10 inches + 2.5 feet
+units-length	3 hand + 10 meters	10.3 m	cli-bug
+units-length	7 km + 12 furlong
+units-length	60 hand + 1 yards	7.67 yd	cli-bug
+units-length	3 micrometer + 0.25 miles
+units-length	60 meters + 100 nm
+units-length	10 m + 7 yards
+units-length	7 mm + 100 micrometer
+units-length	2.5 m + 7 miles
+units-length	100 feet + 1234.5 point
+units-length	1 mm + 60 mil	99.37 mil	cli-bug
+units-length	10 cable + 7 mil	72960007 mil	cli-bug
+units-length	1 feet + 42 hand	45 hand	cli-bug
+units-length	0.5 chain + 3 miles
+units-length	1234.5 miles + 1 cm
+units-length	60 mil + 2.5 hand	2.52 hand	cli-bug
+units-length	0.5 inch + 60 yards
+units-length	1 cable + 0.5 micrometer
+units-length	100 m
+units-length	1 meters
+units-length	100 km
+units-length	1234.5 cm
+units-length	60 mm
+units-length	0.25 micrometer
+units-length	1 nm
+units-length	100 inch
+units-length	2.5 inches
+units-length	1 ft
+units-length	0.25 feet
+units-length	1234.5 yards
+units-length	42 miles
+units-length	1 nautical mile
+units-length	60 league
+units-length	12 furlong
+units-length	2.5 chain
+units-length	42 cable
+units-length	12 rod	12 rod	cli-bug
+units-length	3 hand	3 hand	cli-bug
+units-length	0.5 mil	0.5 mil	cli-bug
+units-length	10 point
+
+# --- units-area (generated) ---
+units-area	1 sq cm in sq km
+units-area	7 sq in in acres	0 acre	cli-bug
+units-area	12 square feet in acres
+units-area	7 sq ft in sq km
+units-area	42 sq ft in sqm
+units-area	100 sq cm in acres
+units-area	0.25 sqm in sq in	387.5 ″²	cli-bug
+units-area	2.5 sq cm in sq in	0.39 ″²	cli-bug
+units-area	7 acres in are
+units-area	1234.5 sqm in hectare
+units-area	100 are in sq in	15500031 ″²	cli-bug
+units-area	100 sq in in sq ft	0.69 ft²	cli-bug
+units-area	1234.5 acres in sq cm	49958442534.53 cm²	cli-bug
+units-area	60 sqm in are
+units-area	1234.5 are in acres
+units-area	42 square feet in sqm
+units-area	1234.5 are in sq ft	1328804.74 ft²	cli-bug
+units-area	60 are in hectare
+units-area	60 sq ft in acres
+units-area	1 sq km in square feet
+units-area	7 sq cm in sq ft
+units-area	0.5 hectare in are
+units-area	7 acres in hectare
+units-area	12 sq ft in sq in	1728 ″²	cli-bug
+units-area	0.5 square feet in sq in	72 ″²	cli-bug
+units-area	12 sq cm in hectare
+units-area	3 are in sq km	0 km²	cli-bug
+units-area	42 sq ft in are
+units-area	0.5 are in sqm
+units-area	0.25 sq km in sq ft
+units-area	60 sqm in sq cm	600000 cm²	cli-bug
+units-area	10 sq cm in square feet
+units-area	60 sq ft in sq cm
+units-area	0.5 hectare in sqm
+units-area	7 sq ft in hectare
+units-area	100 sq in in square feet	0.69 ft²	cli-bug
+units-area	10 sq km in are
+units-area	3 hectare in sq km	0.03 km²	cli-bug
+units-area	0.25 square feet in are
+units-area	10 sq km in acres
+units-area	42 sq in in hectare	0 ha	cli-bug
+units-area	10 sq km in sq in	15500031000.06 ″²	cli-bug
+units-area	42 hectare in sq in	651001302 ″²	cli-bug
+units-area	7 square feet in sq km
+units-area	12 acres in sq km	0.05 km²	cli-bug
+units-area	1 hectare in sq ft	107639.1 ft²	cli-bug
+units-area	7 sq in in sq cm	45.16 cm²	cli-bug
+units-area	0.25 hectare in acres
+units-area	7 are in square feet	7534.74 ft²	cli-bug
+units-area	60 sq km in sq cm
+units-area	10 sq km in sqm
+units-area	42 acres in sq in	263450880 ″²	cli-bug
+units-area	42 hectare in square feet	4520842.38 ft²	cli-bug
+units-area	60 acres in square feet	2613600 ft²	cli-bug
+units-area	0.5 sqm in sq km	0 km²	cli-bug
+units-area	1 square feet in hectare
+units-area	100 sq in in sqm	0.06 m²	cli-bug
+units-area	0.25 sq cm in sqm
+units-area	0.5 sq km in hectare
+units-area	7 hectare in sq cm	700000000 cm²	cli-bug
+units-area	1234.5 sqm + 10 sq ft	13298.05 ft²	cli-bug
+units-area	7 sq cm + 7 are
+units-area	7 acres + 7 sq ft	304927 ft²	cli-bug
+units-area	60 sq in + 0.25 are	0.25 a	cli-bug
+units-area	1234.5 sq in + 12 sq km	12 km²	cli-bug
+units-area	60 are + 100 sq cm	60000100 cm²	cli-bug
+units-area	0.5 sqm + 1 square feet	6.38 ft²	cli-bug
+units-area	0.5 acres + 10 sqm
+units-area	100 square feet + 3 sq cm
+units-area	12 sqm + 12 acres
+units-area	7 sqm
+units-area	100 sq km
+units-area	1 sq ft
+units-area	1234.5 square feet
+units-area	2.5 sq cm
+units-area	3 hectare
+units-area	60 are
+units-area	12 acres
+units-area	2.5 sq in	2.5 ″²	cli-bug
+
+# --- units-volume (generated) ---
+units-volume	2.5 ml in tsp	0.51 tsp.	cli-bug
+units-volume	42 L in mL	42000 ml	cli-bug
+units-volume	1 ml in cu m	0 m³	cli-bug
+units-volume	12 ml in dl	0.12 dL	cli-bug
+units-volume	1234.5 tbsp in tsp
+units-volume	1 dl in cu ft	0 ft³	cli-bug
+units-volume	12 ml in pints	0.03 pint	cli-bug
+units-volume	100 pints in ml	47317.65 ml	cli-bug
+units-volume	0.25 cl in quart	0 qt.	cli-bug
+units-volume	1 cu m in cl	100000 cL	cli-bug
+units-volume	3 cu cm in pints
+units-volume	60 cu cm in dl	0.6 dL	cli-bug
+units-volume	0.5 quart in liters
+units-volume	7 cl in cu ft	0 ft³	cli-bug
+units-volume	1234.5 quart in cu ft	41.26 ft³	cli-bug
+units-volume	2.5 tsp in quart
+units-volume	0.25 ml in gallons	0 gal.	cli-bug
+units-volume	1234.5 gallons in cups
+units-volume	3 mL in cups
+units-volume	10 pints in gallons
+units-volume	0.25 tbsp in ml	3.7 ml	cli-bug
+units-volume	12 quart in mL	11356.24 ml	cli-bug
+units-volume	0.25 mL in cu ft	0 ft³	cli-bug
+units-volume	12 tsp in cl	5.91 cL	cli-bug
+units-volume	1234.5 tsp in dl	60.85 dL	cli-bug
+units-volume	3 cu ft in cl	8495.05 cL	cli-bug
+units-volume	42 cubic inches in pints
+units-volume	42 gallons in cubic inches	9702 ″³	cli-bug
+units-volume	3 cups in quart
+units-volume	3 cu m in mL	3000000 ml	cli-bug
+units-volume	10 tbsp in gallons
+units-volume	3 quart in cups
+units-volume	1234.5 cubic inches in tbsp
+units-volume	100 quart in gallons
+units-volume	10 quart in L
+units-volume	2.5 dl in ml	250 ml	cli-bug
+units-volume	2.5 cu cm in L
+units-volume	0.5 gallons in cu cm	1892.71 cm³	cli-bug
+units-volume	0.5 liters in quart
+units-volume	1234.5 mL in tbsp
+units-volume	10 dl in tbsp	67.63 tbsp.	cli-bug
+units-volume	100 liters in tsp
+units-volume	10 L in tsp
+units-volume	7 gallons in tsp
+units-volume	1 gallons in cu m	0 m³	cli-bug
+units-volume	0.25 cubic inches in cu m
+units-volume	2.5 cu cm in tbsp
+units-volume	1 ml in tbsp	0.07 tbsp.	cli-bug
+units-volume	60 cl in gallons	0.16 gal.	cli-bug
+units-volume	12 mL in tsp
+units-volume	1234.5 cu ft in tsp
+units-volume	100 cu ft in ml	2831684.66 ml	cli-bug
+units-volume	60 cups in tsp
+units-volume	2.5 cu m in liters
+units-volume	12 tbsp in liters
+units-volume	2.5 tsp in pints
+units-volume	1 cl in cu m	0 m³	cli-bug
+units-volume	1 cu ft in cu m
+units-volume	1 L in cu m	0 m³	cli-bug
+units-volume	10 cl in cubic inches	6.1 ″³	cli-bug
+units-volume	42 mL in pints
+units-volume	100 tsp in ml	492.89 ml	cli-bug
+units-volume	10 cubic inches in tsp
+units-volume	10 gallons in L
+units-volume	0.25 pints in mL	118.29 ml	cli-bug
+units-volume	1234.5 tbsp in cu cm	18254.26 cm³	cli-bug
+units-volume	60 cl in cups	2.54 cup	cli-bug
+units-volume	7 tbsp in dl	1.04 dL	cli-bug
+units-volume	10 cu m in gallons
+units-volume	2.5 mL in gallons
+units-volume	1 cubic inches in cu ft
+units-volume	0.5 tbsp in pints
+units-volume	100 ml in cl	10 cL	cli-bug
+units-volume	1 cups in cl	23.66 cL	cli-bug
+units-volume	60 quart in cubic inches	3465 ″³	cli-bug
+units-volume	60 cu ft in dl	16990.11 dL	cli-bug
+units-volume	1 cl in ml	10 ml	cli-bug
+units-volume	0.5 L in cubic inches	30.51 ″³	cli-bug
+units-volume	12 dl in cups	5.07 cup	cli-bug
+units-volume	2.5 ml in cu cm
+units-volume	60 mL in dl	0.6 dL	cli-bug
+units-volume	60 tsp in cups
+units-volume	0.25 quart in tsp
+units-volume	0.25 cu cm in gallons
+units-volume	100 pints in cups
+units-volume	60 liters in cu ft	2.12 ft³	cli-bug
+units-volume	1234.5 tsp in L
+units-volume	1234.5 cu cm in cu ft
+units-volume	0.25 dl in liters	0.03 L	cli-bug
+units-volume	0.25 tsp in cu ft	0 ft³	cli-bug
+units-volume	1 mL in liters
+units-volume	3 tsp in cubic inches	0.9 ″³	cli-bug
+units-volume	10 gallons in dl	378.54 dL	cli-bug
+units-volume	60 cu ft in pints
+units-volume	100 cups in mL	23658.82 ml	cli-bug
+units-volume	12 quart in cu cm	11356.24 cm³	cli-bug
+units-volume	12 cubic inches in cl	19.66 cL	cli-bug
+units-volume	0.5 tbsp in cu ft	0 ft³	cli-bug
+units-volume	2.5 gallons in cu ft	0.33 ft³	cli-bug
+units-volume	0.5 ml in L	0 L	cli-bug
+units-volume	42 pints in cu m	0.02 m³	cli-bug
+units-volume	3 tbsp in mL	44.36 ml	cli-bug
+units-volume	12 pints in L
+units-volume	1 cl in dl	0.1 dL	cli-bug
+units-volume	1 liters in ml	1000 ml	cli-bug
+units-volume	10 quart in ml	9463.53 ml	cli-bug
+units-volume	42 cu m in tbsp	2840377.91 tbsp.	cli-bug
+units-volume	1234.5 pints in cu cm	584136.36 cm³	cli-bug
+units-volume	0.25 cu m in tsp
+units-volume	12 tsp in cu cm	59.15 cm³	cli-bug
+units-volume	60 gallons in liters
+units-volume	0.25 L in pints
+units-volume	1234.5 mL in cl	123.45 cL	cli-bug
+units-volume	3 cu cm in tsp
+units-volume	1234.5 tbsp in cups
+units-volume	7 cubic inches in cups
+units-volume	60 cu cm in liters
+units-volume	12 dl in tsp	243.46 tsp.	cli-bug
+units-volume	60 tbsp in cubic inches	54.14 ″³	cli-bug
+units-volume	1 cu m in pints
+units-volume	10 cu ft + 0.25 mL	283168.72 ml	cli-bug
+units-volume	60 ml + 3 cubic inches	6.66 ″³	cli-bug
+units-volume	12 cups + 0.5 cu ft	0.6 ft³	cli-bug
+units-volume	0.5 pints + 42 tbsp
+units-volume	60 L + 42 cups
+units-volume	0.5 ml + 0.5 liters	0.5 L	cli-bug
+units-volume	100 cl + 10 pints	12.11 pint	cli-bug
+units-volume	100 liters + 2.5 cl	10002.5 cL	cli-bug
+units-volume	12 gallons + 12 cl	4554.49 cL	cli-bug
+units-volume	100 cu cm + 0.25 quart
+units-volume	12 cu m + 2.5 cu ft
+units-volume	42 gallons + 3 quart
+units-volume	10 dl + 60 cl	160 cL	cli-bug
+units-volume	0.5 cups + 10 ml	128.29 ml	cli-bug
+units-volume	1234.5 L + 0.25 cu ft	43.85 ft³	cli-bug
+units-volume	3 pints + 0.25 cubic inches	86.88 ″³	cli-bug
+units-volume	3 dl + 10 L	10.3 L	cli-bug
+units-volume	7 cups + 42 pints
+units-volume	7 L + 0.25 cu cm	7000.25 cm³	cli-bug
+units-volume	3 dl + 12 pints	12.63 pint	cli-bug
+units-volume	12 L
+units-volume	7 liters
+units-volume	0.25 mL	0.25 ml	cli-bug
+units-volume	0.5 ml	0.5 ml	cli-bug
+units-volume	60 cu m
+units-volume	1 cu cm
+units-volume	7 cu ft
+units-volume	1 cubic inches
+units-volume	60 gallons
+units-volume	7 pints
+units-volume	60 quart
+units-volume	42 cups
+units-volume	1234.5 tsp
+units-volume	2.5 tbsp
+units-volume	0.5 dl	0.5 dL	cli-bug
+units-volume	12 cl	12 cL	cli-bug
+
+# --- units-mass (generated) ---
+units-mass	3 oz in stone
+units-mass	100 lbs in kg	45.36 kg	cli-bug
+units-mass	10 mg in grams
+units-mass	1 mg in tonne
+units-mass	12 carat in g
+units-mass	0.25 centner in carat
+units-mass	100 centner in kg
+units-mass	0.25 centner in mg
+units-mass	10 carat in mg
+units-mass	7 stone in kg
+units-mass	100 carat in lbs	0.04 lb	cli-bug
+units-mass	60 oz in lb
+units-mass	42 pounds in g
+units-mass	10 oz in carat
+units-mass	3 stone in g
+units-mass	42 lbs in stone	3 st	cli-bug
+units-mass	2.5 mg in carat
+units-mass	60 lbs in tonne	0.03 t	cli-bug
+units-mass	100 kg in lb
+units-mass	60 centner in stone
+units-mass	10 oz in mg
+units-mass	3 g in lbs	0.01 lb	cli-bug
+units-mass	3 lb in centner
+units-mass	42 grams in mg
+units-mass	42 g in tonne
+units-mass	3 g in stone
+units-mass	60 tonne in g
+units-mass	12 stone in oz
+units-mass	100 lbs in mg	45359237 mg	cli-bug
+units-mass	100 oz in pounds
+units-mass	0.5 centner in g
+units-mass	10 kg in centner
+units-mass	3 tonne in lb
+units-mass	60 stone in lb
+units-mass	7 grams in lbs	0.02 lb	cli-bug
+units-mass	10 tonne in pounds
+units-mass	0.25 g in lb
+units-mass	0.25 stone in pounds
+units-mass	1 grams in oz
+units-mass	10 lb in oz
+units-mass	60 centner in lb
+units-mass	2.5 kg in lbs	5.51 lb	cli-bug
+units-mass	42 centner in oz
+units-mass	1 tonne in grams
+units-mass	42 g in oz
+units-mass	12 mg in pounds
+units-mass	1 carat in pounds
+units-mass	100 lb in kg
+units-mass	10 stone in tonne
+units-mass	0.25 stone in grams
+units-mass	0.5 pounds in oz
+units-mass	1234.5 carat in centner
+units-mass	42 tonne in stone
+units-mass	100 kg in tonne
+units-mass	1 lb in tonne
+units-mass	1234.5 carat in kg
+units-mass	60 lbs in centner	0.27 centner	cli-bug
+units-mass	0.5 stone in mg
+units-mass	0.25 kg in pounds
+units-mass	0.25 tonne in carat
+units-mass	0.25 grams in carat
+units-mass	42 pounds in grams
+units-mass	1 grams in kg
+units-mass	2.5 pounds in stone
+units-mass	2.5 carat in stone
+units-mass	100 centner in grams
+units-mass	12 carat in grams
+units-mass	10 carat in lb
+units-mass	12 carat in oz
+units-mass	12 lb in mg
+units-mass	1 g in kg
+units-mass	12 mg in lbs	0 lb	cli-bug
+units-mass	10 mg in stone
+units-mass	2.5 tonne in lbs	5511.56 lb	cli-bug
+units-mass	10 grams in stone
+units-mass	10 centner in lbs	2204.62 lb	cli-bug
+units-mass	100 lbs in g	45359.24 g	cli-bug
+units-mass	2.5 tonne in centner
+units-mass	1234.5 g in mg
+units-mass	2.5 pounds in tonne
+units-mass	0.25 lbs in grams	113.4 g	cli-bug
+units-mass	1 kg in stone
+units-mass	0.5 stone in lbs	7 lb	cli-bug
+units-mass	10 carat in tonne
+units-mass	1 oz in lbs	0.06 lb	cli-bug
+units-mass	10 centner in tonne
+units-mass	1234.5 grams in lb
+units-mass	0.5 g in centner
+units-mass	7 grams in tonne
+units-mass	42 oz in kg
+units-mass	3 lb + 60 carat
+units-mass	0.5 kg + 100 grams
+units-mass	7 g + 2.5 pounds
+units-mass	1 kg + 3 carat
+units-mass	12 mg + 10 kg
+units-mass	100 lbs + 1234.5 carat	228030.69 ct	cli-bug
+units-mass	100 tonne + 0.5 oz
+units-mass	0.25 mg + 100 lb
+units-mass	2.5 kg + 42 mg
+units-mass	0.5 lb + 2.5 stone
+units-mass	12 tonne + 0.25 mg
+units-mass	7 g + 42 carat
+units-mass	0.25 oz + 60 centner
+units-mass	10 pounds + 60 kg
+units-mass	0.25 kg + 3 g
+units-mass	42 stone + 100 centner
+units-mass	60 kg + 60 oz
+units-mass	3 pounds + 0.5 carat
+units-mass	12 stone + 10 carat
+units-mass	12 oz + 60 tonne
+units-mass	1 g
+units-mass	3 grams
+units-mass	12 kg
+units-mass	2.5 mg
+units-mass	3 tonne
+units-mass	60 carat
+units-mass	0.25 centner
+units-mass	100 pounds
+units-mass	10 lb
+units-mass	60 oz
+units-mass	1234.5 stone
+units-mass	1234.5 lbs	1234.5 lb	cli-bug
+
+# --- units-data (generated) ---
+units-data	2.5 TB in Gb
+units-data	60 TiB in KiB
+units-data	12 GiB in bytes
+units-data	42 bits in GB	0 GB	cli-bug
+units-data	10 Mb in kB
+units-data	7 GiB in bits
+units-data	10 GB in B	10000000000 B	cli-bug
+units-data	7 kB in KiB
+units-data	3 MiB in bits
+units-data	7 bytes in GB	0 GB	cli-bug
+units-data	2.5 GB in kB	2500000 kB	cli-bug
+units-data	1234.5 MB in kB
+units-data	12 TiB in kB
+units-data	60 KiB in Gb
+units-data	12 TiB in MB
+units-data	10 MiB in B
+units-data	7 kB in Mb
+units-data	100 B in kB
+units-data	1234.5 Mb in bytes
+units-data	1234.5 Mb in Gb
+units-data	100 b in MB
+units-data	1234.5 B in GiB
+units-data	12 MiB in kB
+units-data	7 GB in Gb	56 Gb	cli-bug
+units-data	42 bits in TiB
+units-data	0.25 B in MB
+units-data	3 MB in bytes
+units-data	10 TiB in MiB
+units-data	12 kB in bytes
+units-data	7 GB in GiB	6.52 GiB	cli-bug
+units-data	42 KiB in bits
+units-data	42 TB in GiB
+units-data	12 TiB in Mb
+units-data	60 b in KiB
+units-data	0.5 GB in b	4000000000 b	cli-bug
+units-data	1234.5 bits in TB
+units-data	7 kB in B
+units-data	10 KiB in b
+units-data	0.25 bytes in Gb
+units-data	0.25 KiB in Mb
+units-data	0.25 Mb in TiB
+units-data	100 bits in GiB
+units-data	3 MiB in bytes
+units-data	12 MiB in Gb
+units-data	0.5 TB in KiB
+units-data	12 Gb in MB
+units-data	1 bits in B
+units-data	0.25 b in MiB
+units-data	60 Gb in bytes
+units-data	3 bits in Mb
+units-data	100 GiB in TiB
+units-data	1 Gb in KiB
+units-data	1 GB in MiB	953.67 MiB	cli-bug
+units-data	42 bytes in TiB
+units-data	60 GiB in b
+units-data	1234.5 GiB in MB
+units-data	10 b in Gb
+units-data	10 GB in TB	0.01 TB	cli-bug
+units-data	100 MB in KiB
+units-data	7 TB in bits
+units-data	42 B in GB	0 GB	cli-bug
+units-data	0.5 bits in KiB
+units-data	0.25 GB in MB	250 MB	cli-bug
+units-data	10 kB in MiB
+units-data	12 bytes in GiB
+units-data	0.25 KiB in MiB
+units-data	100 KiB in bytes
+units-data	1234.5 GiB in B
+units-data	100 bits in MB
+units-data	42 GiB in Gb
+units-data	0.5 KiB in TB
+units-data	100 bytes in MiB
+units-data	2.5 TiB in Gb
+units-data	60 Mb in KiB
+units-data	100 Mb in B
+units-data	100 KiB in MB
+units-data	10 B in Gb
+units-data	12 KiB in B
+units-data	0.25 MB in GiB
+units-data	1 Gb in TB
+units-data	3 TiB in B
+units-data	1234.5 TiB in bits
+units-data	1234.5 MB in TB
+units-data	0.5 TiB in b
+units-data	2.5 Gb in B
+units-data	7 KiB in TiB
+units-data	7 TB in TiB
+units-data	2.5 GB in bytes	2500000000 B	cli-bug
+units-data	7 Gb in TiB
+units-data	100 MB in MiB
+units-data	10 GiB + 2.5 TB
+units-data	1234.5 Mb + 3 b
+units-data	100 Mb + 0.5 MiB
+units-data	1234.5 bytes + 42 kB
+units-data	42 GiB + 42 MiB
+units-data	10 KiB + 2.5 GB	2.5 GB	cli-bug
+units-data	100 kB + 12 TB
+units-data	2.5 TB + 42 MiB
+units-data	60 Gb + 3 Mb
+units-data	7 Gb + 42 kB
+units-data	12 MB + 1 bits
+units-data	60 Gb + 100 GiB
+units-data	100 GiB + 60 KiB
+units-data	100 TiB + 100 GB	110051.16 GB	cli-bug
+units-data	2.5 MB + 0.25 Mb
+units-data	12 b
+units-data	12 bits
+units-data	60 B
+units-data	7 bytes
+units-data	3 kB
+units-data	1234.5 MB
+units-data	0.5 GB	0.5 GB	cli-bug
+units-data	3 TB
+units-data	12 Mb
+units-data	1234.5 Gb
+units-data	1 KiB
+units-data	100 MiB
+units-data	10 GiB
+units-data	100 TiB
+
+# --- units-time (generated) ---
+units-time	7 ms in years
+units-time	100 months in s	262800000 s	cli-bug
+units-time	1234.5 seconds in wk	0 w	cli-bug
+units-time	12 hours in s
+units-time	10 s in minutes
+units-time	7 days in ms
+units-time	0.25 ms in min
+units-time	10 min in weeks
+units-time	12 wk in s	7257600 s	cli-bug
+units-time	3 minutes in months
+units-time	12 minutes in seconds
+units-time	1 months in minutes	43800 min	cli-bug
+units-time	100 h in weeks
+units-time	60 months in wk	260.71 w	cli-bug
+units-time	42 months in min	1839600 min	cli-bug
+units-time	1234.5 s in ms
+units-time	10 seconds in hours
+units-time	1234.5 months in h	901185 h	cli-bug
+units-time	1 years in wk	52.14 w	cli-bug
+units-time	3 h in minutes
+units-time	0.5 weeks in minutes
+units-time	60 s in wk	0 w	cli-bug
+units-time	1234.5 ms in hours
+units-time	42 s in h
+units-time	60 days in years	0.16 yr	cli-bug
+units-time	0.5 months in hours	365 h	cli-bug
+units-time	12 wk in days	84 day	cli-bug
+units-time	0.25 minutes in ms
+units-time	3 years in minutes	1576800 min	cli-bug
+units-time	7 minutes in hours
+units-time	100 minutes in years
+units-time	100 years in weeks	5214.29 w	cli-bug
+units-time	2.5 min in ms
+units-time	12 months in seconds	31536000 s	cli-bug
+units-time	3 min in h
+units-time	12 h in s
+units-time	1 seconds in min
+units-time	100 minutes in s
+units-time	7 months in years
+units-time	1 years in months	12 mon.	cli-bug
+units-time	100 days in months	3.29 mon.	cli-bug
+units-time	7 s in hours
+units-time	1 hours in years
+units-time	7 hours in days
+units-time	12 weeks in years	0.23 yr	cli-bug
+units-time	2.5 s in min
+units-time	0.5 ms in seconds
+units-time	0.25 seconds in h
+units-time	42 weeks in s
+units-time	100 hours in months	0.14 mon.	cli-bug
+units-time	3 years in seconds	94608000 s	cli-bug
+units-time	1 h in wk	0.01 w	cli-bug
+units-time	12 days in minutes
+units-time	10 minutes in weeks
+units-time	10 min in years
+units-time	2.5 wk in years	0.05 yr	cli-bug
+units-time	1234.5 weeks in h
+units-time	1234.5 months in ms	3244266000000 ms	cli-bug
+units-time	2.5 min in days
+units-time	0.5 seconds in months
+units-time	7 seconds in years
+units-time	0.5 wk in ms	302400000 ms	cli-bug
+units-time	2.5 ms in wk	0 w	cli-bug
+units-time	1234.5 min in hours
+units-time	12 weeks in seconds
+units-time	0.25 days in weeks
+units-time	0.5 months in days	15.21 day	cli-bug
+units-time	0.25 days in wk	0.04 w	cli-bug
+units-time	1234.5 minutes in days
+units-time	100 seconds in days
+units-time	7 s in weeks
+units-time	12 h in ms
+units-time	12 seconds in ms
+units-time	0.25 hours in ms
+units-time	10 months in weeks	43.45 w	cli-bug
+units-time	42 s in months
+units-time	0.5 s in days
+units-time	10 wk in min	100800 min	cli-bug
+units-time	3 years in hours	26280 h	cli-bug
+units-time	10 wk in seconds	6048000 s	cli-bug
+units-time	1 hours + 60 weeks
+units-time	7 hours + 100 wk	100.04 w	cli-bug
+units-time	12 years + 7 ms	378432000007 ms	cli-bug
+units-time	1234.5 h + 1 years	1.14 yr	cli-bug
+units-time	1 wk + 1234.5 minutes	11314.5 min	cli-bug
+units-time	60 days + 1 min
+units-time	0.5 seconds + 10 weeks
+units-time	100 hours + 7 minutes
+units-time	0.25 min + 60 seconds
+units-time	60 seconds + 1234.5 minutes
+units-time	60 minutes + 42 wk	42.01 w	cli-bug
+units-time	42 ms + 1234.5 h
+units-time	100 days + 60 seconds
+units-time	1 days + 12 s
+units-time	2.5 years + 0.5 h	21900.5 h	cli-bug
+units-time	1 h + 10 days
+units-time	0.25 days + 2.5 h
+units-time	100 wk + 42 hours	16842 h	cli-bug
+units-time	0.5 h + 12 months
+units-time	12 ms + 0.25 s
+units-time	3 s
+units-time	7 seconds
+units-time	2.5 ms
+units-time	1234.5 min
+units-time	42 minutes
+units-time	12 h
+units-time	1 hours
+units-time	2.5 days
+units-time	1 weeks
+units-time	1234.5 months
+units-time	42 years
+units-time	0.25 wk	0.25 w	cli-bug
+
+# --- units-angle (generated) ---
+units-angle	42 deg in radians	0.73 rad	cli-bug
+units-angle	42 deg in rad	0.73 rad	cli-bug
+units-angle	1234.5 rad in degrees
+units-angle	3 degrees in radians
+units-angle	3 degrees + 0.5 rad
+units-angle	0.5 rad + 7 deg	35.65 °	cli-bug
+units-angle	100 rad
+units-angle	0.5 radians
+units-angle	12 degrees
+units-angle	100 deg	100 °	cli-bug
+
+# --- units-speed (generated) ---
+units-speed	2.5 knots in mph	2.88 mph	addition,cli-bug
+units-speed	7 mph in knots	6.08 kn	addition,cli-bug
+units-speed	12 knots in km/h	22.22 km/h	addition,cli-bug
+units-speed	12 kph in knots	6.48 kn	addition,cli-bug
+units-speed	1234.5 m/s in knots	2399.68 kn	addition,cli-bug
+units-speed	60 knots in m/s	30.87 m/s	addition,cli-bug
+units-speed	0.25 knots in kph	0.46 km/h	addition,cli-bug
+units-speed	10 km/h in mph	6.21 mph	addition,cli-bug
+units-speed	3 kph in m/s	0.83 m/s	addition,cli-bug
+units-speed	1234.5 mph in km/h	1986.74 km/h	addition,cli-bug
+units-speed	100 m/s in km/h	360 km/h	addition,cli-bug
+units-speed	2.5 mph in kph	4.02 km/h	addition,cli-bug
+units-speed	1234.5 m/s in mph	2761.5 mph	addition,cli-bug
+units-speed	7 km/h in knots	3.78 kn	addition,cli-bug
+units-speed	10 kph in mph	6.21 mph	addition,cli-bug
+units-speed	12 km/h in m/s	3.33 m/s	addition,cli-bug
+units-speed	2.5 m/s + 0.25 kph	9.25 km/h	addition,cli-bug
+units-speed	42 mph + 1234.5 m/s	1253.28 m/s	addition,cli-bug
+units-speed	2.5 km/h	2.5 km/h	addition,cli-bug
+units-speed	0.5 mph	0.5 mph	addition,cli-bug
+units-speed	12 m/s	12 m/s	addition,cli-bug
+units-speed	1 knots	1 kn	addition,cli-bug
+units-speed	7 kph	7 km/h	addition,cli-bug
+
+# --- units-css (generated) ---
+units-css	12 mm in em	2.83 em	cli-bug
+units-css	1 px in inch	0.01 ″	cli-bug
+units-css	60 inch in cm
+units-css	7 inch in pt
+units-css	2.5 em in pt	30 pt	cli-bug
+units-css	3 px in pt	2.25 pt	cli-bug
+units-css	60 px in em	3.75 em	cli-bug
+units-css	0.5 px in cm	0.01 cm	cli-bug
+units-css	12 inch in mm
+units-css	60 mm in inch
+units-css	7 pt in inch
+units-css	1 inch in px	96 px	cli-bug
+units-css	0.5 em in cm	0.21 cm	cli-bug
+units-css	2.5 mm in cm
+units-css	60 inch in em	360 em	cli-bug
+units-css	1 px in mm	0.26 mm	cli-bug
+units-css	3 cm in px	113.39 px	cli-bug
+units-css	60 mm in pt
+units-css	1234.5 em in px	19752 px	cli-bug
+units-css	60 pt in mm
+units-css	60 pt in cm
+units-css	1 em in inch	0.17 ″	cli-bug
+units-css	0.5 cm in pt
+units-css	60 cm in inch
+units-css	10 mm in px	37.8 px	cli-bug
+units-css	7 cm + 100 em	116.54 em	cli-bug
+units-css	60 cm + 3 mm
+units-css	12 pt + 60 px	76 px	cli-bug
+units-css	12 em + 0.25 mm	51.05 mm	cli-bug
+units-css	1 pt + 60 em	60.08 em	cli-bug
+units-css	42 px	42 px	cli-bug
+units-css	1 pt
+units-css	10 em	10 em	cli-bug
+units-css	3 inch
+units-css	42 cm
+units-css	12 mm
+
+# --- units-temperature (generated) ---
+units-temperature	-40 K in fahrenheit
+units-temperature	100 fahrenheit in C
+units-temperature	72 celsius in F
+units-temperature	20 fahrenheit in celsius
+units-temperature	300 celsius in kelvin
+units-temperature	37 kelvin in fahrenheit
+units-temperature	451 fahrenheit in celsius
+units-temperature	37 C in K
+units-temperature	451 kelvin in fahrenheit
+units-temperature	72 K in celsius
+units-temperature	0 C in fahrenheit
+units-temperature	100 fahrenheit in C
+units-temperature	100 C in kelvin
+units-temperature	300 K in C
+units-temperature	451 C in kelvin
+units-temperature	-40 F in K
+units-temperature	72 fahrenheit in C
+units-temperature	72 K in F
+units-temperature	-40 kelvin in fahrenheit
+units-temperature	100 K in F
+units-temperature	37 K in F
+units-temperature	-40 C in F
+units-temperature	300 C in kelvin
+units-temperature	-40 K in fahrenheit
+units-temperature	451 celsius in kelvin
+units-temperature	300 C in K
+units-temperature	451 K in celsius
+units-temperature	37 F in celsius
+units-temperature	-40 C in F
+units-temperature	37 fahrenheit in K
+units-temperature	100 fahrenheit in celsius
+units-temperature	72 C in kelvin
+units-temperature	37 K in C
+units-temperature	451 kelvin in celsius
+units-temperature	100 celsius in F
+units-temperature	-40 kelvin in C
+
+# --- currency (generated) ---
+currency	7 GBP in USD		volatile
+currency	2.5 euro in €		volatile
+currency	3 RUB in EUR		volatile
+currency	12 AUD in €		volatile
+currency	2.5 RSD + 2.5 BTC		volatile
+currency	3 BTC + $3		volatile
+currency	1 BTC in dollars		volatile
+currency	100 CHF + 100 GBP		volatile
+currency	€3 in EUR		volatile
+currency	0.25 RUB in CAD		volatile
+currency	1 CAD in CHF		volatile
+currency	€2.5 + 2.5 CAD		volatile
+currency	12 CNY + 12 BTC		volatile
+currency	12 CNY + 12 CHF		volatile
+currency	0.5 euro in GBP		volatile
+currency	$1 + €1		volatile
+currency	12 AUD + 12 BTC		volatile
+currency	1234.5 euro in €		volatile
+currency	1 CAD in RUB		volatile
+currency	100 CNY in AUD		volatile
+currency	£100 in $		volatile
+currency	£2.5 in EUR		volatile
+currency	3 JPY in AUD		volatile
+currency	100 JPY + 100 CNY		volatile
+currency	0.5 AUD in EUR		volatile
+currency	7 euro in RUB		volatile
+currency	10 dollars + 10 RUB		volatile
+currency	0.25 EUR + 0.25 euro		volatile
+currency	£0.5 in CAD		volatile
+currency	0.5 GBP in €		volatile
+currency	$60 + 60 RUB		volatile
+currency	10 GBP + £10		volatile
+currency	60 euro in dollars		volatile
+currency	100 CNY in AUD		volatile
+currency	€10 in AUD		volatile
+currency	7 AUD in JPY		volatile
+currency	3 GBP in euro		volatile
+currency	60 RSD in €		volatile
+currency	2.5 JPY in CAD		volatile
+currency	3 CHF in EUR		volatile
+currency	7 RUB in dollars		volatile
+currency	€60 in GBP		volatile
+currency	0.5 AUD in $		volatile
+currency	€1234.5 + £1234.5		volatile
+currency	100 RSD + 100 EUR		volatile
+currency	£7 in EUR		volatile
+currency	42 GBP + €42		volatile
+currency	1 BTC + £1		volatile
+currency	1234.5 RUB in £		volatile
+currency	£12 + 12 RUB		volatile
+currency	3 BTC in CAD		volatile
+currency	1234.5 USD + 1234.5 CAD		volatile
+currency	0.25 CAD + 0.25 CHF		volatile
+currency	1234.5 dollars in GBP		volatile
+currency	$0.25 in RUB		volatile
+currency	60 RSD + 60 GBP		volatile
+currency	60 CHF in CAD		volatile
+currency	1234.5 dollars in €		volatile
+currency	0.5 RUB in €		volatile
+currency	1234.5 BTC + 1234.5 USD		volatile
+currency	£0.25 in euro		volatile
+currency	3 RUB in £		volatile
+currency	60 BTC in CAD		volatile
+currency	£7 in AUD		volatile
+currency	3 JPY in $		volatile
+currency	100 BTC in €		volatile
+currency	12 RSD in CAD		volatile
+currency	12 RUB in CNY		volatile
+currency	10 USD in CHF		volatile
+currency	42 CAD in RSD		volatile
+currency	1 CAD in JPY		volatile
+currency	42 dollars in £		volatile
+currency	42 EUR + 42 JPY		volatile
+currency	£42 in GBP		volatile
+currency	60 CHF in BTC		volatile
+currency	0.25 CHF in CAD		volatile
+currency	1 RSD in €		volatile
+currency	12 CHF in AUD		volatile
+currency	£60 in AUD		volatile
+currency	0.25 RSD in CHF		volatile
+currency	0.25 EUR in €		volatile
+currency	1234.5 AUD in euro		volatile
+currency	100 CHF in JPY		volatile
+currency	0.5 RUB + 0.5 CNY		volatile
+currency	$7 in CNY		volatile
+currency	12 AUD + 12 dollars		volatile
+currency	0.25 JPY in RSD		volatile
+currency	€0.25 in RUB		volatile
+currency	12 BTC in CNY		volatile
+currency	42 GBP in CHF		volatile
+currency	0.5 euro in CAD		volatile
+currency	12 euro in USD		volatile
+currency	12 GBP in $		volatile
+currency	7 EUR in JPY		volatile
+currency	3 EUR in JPY		volatile
+currency	42 CHF in €		volatile
+currency	€12 in CAD		volatile
+currency	42 EUR in £		volatile
+currency	2.5 BTC in USD		volatile
+currency	10 CHF in BTC		volatile
+currency	1 JPY + $1		volatile
+currency	1 GBP + $1		volatile
+currency	3 AUD in $		volatile
+currency	0.25 dollars in €		volatile
+currency	3 RSD in AUD		volatile
+currency	1234.5 CAD in £		volatile
+currency	3 EUR in GBP		volatile
+currency	1234.5 RSD in USD		volatile
+currency	0.25 euro + $0.25		volatile
+currency	1 GBP + 1 dollars		volatile
+currency	7 RUB in EUR		volatile
+currency	€7 in EUR		volatile
+currency	1234.5 USD in CHF		volatile
+currency	100 CHF in dollars		volatile
+currency	2.5 JPY in GBP		volatile
+currency	€12 in £		volatile
+currency	£100 + 100 dollars		volatile
+currency	0.25 USD + 0.25 EUR		volatile
+currency	12 JPY in €		volatile
+currency	€0.5 in AUD		volatile
+currency	1234.5 EUR in CAD		volatile
+currency	2.5 dollars in $		volatile
+currency	3 euro in EUR		volatile
+currency	$1 + 1 CHF		volatile
+currency	£1 in RSD		volatile
+currency	1234.5 CHF in CAD		volatile
+currency	€100 + £100		volatile
+currency	7 EUR in £		volatile
+currency	2.5 dollars + 2.5 USD		volatile
+currency	60 EUR in CNY		volatile
+currency	0.5 AUD in euro		volatile
+currency	12 CAD in CHF		volatile
+currency	42 BTC in CAD		volatile
+currency	0.5 RSD in €		volatile
+currency	1234.5 JPY in USD		volatile
+currency	12 RUB in RSD		volatile
+currency	12 USD + 12 euro		volatile
+currency	1 euro + $1		volatile
+currency	1234.5 BTC + $1234.5		volatile
+currency	42 BTC in €		volatile
+currency	£42 + 42 CNY		volatile
+currency	1234.5 JPY in CAD		volatile
+currency	12 CAD in euro		volatile
+currency	60 EUR in RSD		volatile
+currency	1 EUR in dollars		volatile
+currency	42 GBP in USD		volatile
+currency	£1 in GBP		volatile
+currency	100 CAD in £		volatile
+currency	£42 + 42 RUB		volatile
+currency	€1 + 1 BTC		volatile
+
+# --- datetime (generated) ---
+datetime	yesterday + 124 days		volatile
+datetime	tomorrow - 322 days		volatile
+datetime	today - 81 week		volatile
+datetime	today - 342 weeks		volatile
+datetime	tomorrow + 259 day		volatile
+datetime	yesterday - 240 days		volatile
+datetime	today + 74 days		volatile
+datetime	today + 26 week		volatile
+datetime	tomorrow - 13 week		volatile
+datetime	tomorrow - 196 days		volatile
+datetime	yesterday - 223 week		volatile
+datetime	tomorrow + 152 day		volatile
+datetime	yesterday - 305 days		volatile
+datetime	today - 148 weeks		volatile
+datetime	yesterday + 285 week		volatile
+datetime	yesterday + 213 weeks		volatile
+datetime	yesterday + 311 days		volatile
+datetime	tomorrow + 136 weeks		volatile
+datetime	yesterday - 181 week		volatile
+datetime	yesterday - 235 weeks		volatile
+datetime	today + 28 week		volatile
+datetime	yesterday - 275 weeks		volatile
+datetime	tomorrow - 108 weeks		volatile
+datetime	today + 371 day		volatile
+datetime	tomorrow - 301 week		volatile
+datetime	yesterday - 357 days		volatile
+datetime	today + 353 week		volatile
+datetime	today + 220 week		volatile
+datetime	tomorrow - 371 day		volatile
+datetime	today - 183 day		volatile
+datetime	yesterday - 227 days		volatile
+datetime	tomorrow + 123 days		volatile
+datetime	tomorrow + 168 days		volatile
+datetime	yesterday + 353 week		volatile
+datetime	yesterday + 270 days		volatile
+datetime	tomorrow - 114 day		volatile
+datetime	tomorrow - 273 weeks		volatile
+datetime	tomorrow + 321 weeks		volatile
+datetime	today - 76 week		volatile
+datetime	tomorrow + 350 week		volatile
+datetime	yesterday + 383 day		volatile
+datetime	tomorrow - 172 days		volatile
+datetime	yesterday + 290 day		volatile
+datetime	today - 288 weeks		volatile
+datetime	today + 204 week		volatile
+datetime	yesterday + 113 days		volatile
+datetime	tomorrow + 195 day		volatile
+datetime	tomorrow - 48 day		volatile
+datetime	yesterday + 132 week		volatile
+datetime	yesterday + 233 week		volatile
+datetime	PST time		volatile
+datetime	time in PST		volatile
+datetime	New York time		volatile
+datetime	time in New York		volatile
+datetime	London time		volatile
+datetime	time in London		volatile
+datetime	Tokyo time		volatile
+datetime	time in Tokyo		volatile
+datetime	Belgrade time		volatile
+datetime	time in Belgrade		volatile
+datetime	UTC time		volatile
+datetime	time in UTC		volatile
+
+# --- format (generated) ---
+format	274 * 6 // note
+format	Total cost: $83 + $229
+format	Item 8: 200 + 203	403	cli-bug
+format	Item 5: 238 + 6	244	cli-bug
+format	Item 9: 52 + 220	272	cli-bug
+format	Total cost: $82 + $76
+format	167 + 85 "for the rent"	252	cli-bug
+format	Total cost: $123 + $270
+format	13 * 271 // note
+format	Total cost: $139 + $102
+format	157 * 287 // note
+format	261 * 194 // note
+format	Total cost: $228 + $299
+format	Item 7: 205 + 170	375	cli-bug
+format	Item 9: 227 + 89	316	cli-bug
+format	173 + 93 "for the rent"	266	cli-bug
+format	Item 6: 233 + 34	267	cli-bug
+format	Item 1: 240 + 98	338	cli-bug
+format	Item 3: 104 + 205	309	cli-bug
+format	Total cost: $79 + $275
+format	Total cost: $267 + $46
+format	188 * 47 // note
+format	Total cost: $88 + $83
+format	171 * 241 // note
+format	292 + 65 "for the rent"	357	cli-bug
+format	Total cost: $107 + $60
+format	277 + 261 "for the rent"	538	cli-bug
+format	Total cost: $203 + $66
+format	143 * 195 // note
+format	199 * 199 // note
+format	Total cost: $139 + $207
+format	Total cost: $23 + $25
+format	75 * 189 // note
+format	263 + 27 "for the rent"	290	cli-bug
+format	Item 5: 23 + 275	298	cli-bug
+format	Item 8: 185 + 83	268	cli-bug
+format	241 + 44 "for the rent"	285	cli-bug
+format	Total cost: $144 + $78
+format	Total cost: $298 + $5
+format	27 * 238 // note
+format	300 + 92 "for the rent"	392	cli-bug
+format	Item 2: 220 + 215	435	cli-bug
+format	Item 9: 253 + 214	467	cli-bug
+format	19 + 235 "for the rent"	254	cli-bug
+format	Item 9: 150 + 285	435	cli-bug
+format	139 + 67 "for the rent"	206	cli-bug
+format	Total cost: $244 + $107
+format	Item 9: 43 + 290	333	cli-bug
+format	Total cost: $75 + $73
+format	143 * 220 // note
+format	Total cost: $71 + $57
+format	259 + 278 "for the rent"	537	cli-bug
+format	147 * 155 // note
+format	Total cost: $275 + $60
+format	Total cost: $292 + $259
+format	Item 9: 50 + 146	196	cli-bug
+format	173 + 228 "for the rent"	401	cli-bug
+format	Total cost: $15 + $39
+format	Item 6: 153 + 246	399	cli-bug
+format	222 + 22 "for the rent"	244	cli-bug
+format	109 + 123 "for the rent"	232	cli-bug
+format	Total cost: $6 + $45
+format	Total cost: $122 + $257
+format	Item 4: 168 + 199	367	cli-bug
+format	269 * 257 // note
+format	Total cost: $24 + $1
+format	Total cost: $203 + $42
+format	243 * 37 // note
+format	92 * 38 // note
+format	276 + 129 "for the rent"	405	cli-bug
+
+# --- variables (generated) ---
+variables	total_cost = 4
+variables	rent = 661
+variables	total_cost = 631
+variables	total_cost = 313
+variables	x = 52
+variables	v2 = 813
+variables	rent = 172
+variables	x = 884
+variables	total_cost = 717
+variables	v2 = 809
+variables	rent = 470
+variables	a = 426
+variables	v2 = 269
+variables	rent = 253
+variables	a = 528
+variables	a = 603
+variables	rent = 800
+variables	a = 622
+variables	total_cost = 878
+variables	v2 = 81
+variables	rent = 836
+variables	a = 734
+variables	v2 = 34
+variables	a = 630
+variables	v2 = 149
+variables	rent = 610
+variables	v2 = 145
+variables	v2 = 566
+variables	total_cost = 117
+variables	rent = 386
+variables	a = 157
+variables	v2 = 447
+variables	a = 141
+variables	x = 820
+variables	rent = 516
+variables	x = 886
+variables	a = 420
+variables	v2 = 514
+variables	a = 111
+variables	a = 542
+
+# --- constants (generated) ---
+constants	pi * 1
+constants	e * 1
+constants	pi * 4
+constants	e * 4
+constants	pi * 8
+constants	e * 8
+constants	pi * 5
+constants	e * 5
+constants	pi * 6
+constants	e * 6
+constants	pi * 4
+constants	e * 4
+constants	pi * 3
+constants	e * 3
+constants	pi * 9
+constants	e * 9
+constants	pi * 1
+constants	e * 1
+constants	pi * 9
+constants	e * 9
+constants	pi * 6
+constants	e * 6
+constants	pi * 2
+constants	e * 2
+constants	pi * 4
+constants	e * 4
+constants	pi * 7
+constants	e * 7
+constants	pi * 2
+constants	e * 2
+constants	pi * 3
+constants	e * 3
+constants	pi * 5
+constants	e * 5
+constants	pi * 4
+constants	e * 4
+constants	pi * 3
+constants	e * 3
+constants	pi * 6
+constants	e * 6
+
+# --- errors (generated) ---
+errors	hello
+errors	foo bar
+errors	(2 + 3
+errors	2 + (3	error	cli-bug
+errors	2 +	error	cli-bug
+errors	* 3
+errors	1/0	error	cli-bug
+errors	0/0	error	cli-bug
+errors	5 / 0	error	cli-bug
+errors	abc + 1
+errors	))
+errors	in
+errors	of
+errors	+
+errors	=
+errors	2 in	error	cli-bug
+errors	$
+errors	€
+errors	cm
+errors	kg in
+errors	1 kg in m
+errors	1 m in kg
+errors	5 USD in kg
+errors	3 h in m
+errors	today in kg	error	cli-bug

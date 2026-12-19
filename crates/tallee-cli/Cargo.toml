@@ -1,0 +1,18 @@
+[package]
+name = "tallee-cli"
+description = "Test CLI for the Tallee engine, argument-compatible with the reference CLI used by the spec harness."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "tallee"
+path = "src/main.rs"
+
+[dependencies]
+tallee-engine = { path = "../tallee-engine" }
+
+[lints]
+workspace = true

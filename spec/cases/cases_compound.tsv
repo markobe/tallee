@@ -1,0 +1,73 @@
+# Data units, rates, frequency and compound units (Marko, 2026-12-19). Our additions: the spec's answers, not numi-cli's.
+# Units are dimension vectors, so / and * build compound units (GB/s, km/h, m²) and Hz is 1/s.
+compound	16 b in B	2 B	addition
+compound	3 B in b	24 b	addition
+compound	2 kB in B	2000 B	addition
+compound	2 KB in B	2000 B	addition
+compound	2 KiB in B	2048 B	addition
+compound	1.5 MB in kB	1500 kB	addition
+compound	3 MiB in KiB	3072 KiB	addition
+compound	4 GB in MB	4000 MB	addition
+compound	2 GiB in MiB	2048 MiB	addition
+compound	1 TB in GB	1000 GB	addition
+compound	1 TiB in GiB	1024 GiB	addition
+compound	2 PB in TB	2000 TB	addition
+compound	1 PiB in TiB	1024 TiB	addition
+compound	1 GB in GiB	0.93 GiB	addition
+compound	1 TB in TiB	0.91 TiB	addition
+compound	1 GiB in GB	1.07 GB	addition
+compound	1 MB in Mb	8 Mb	addition
+compound	1 Gb in MB	125 MB	addition
+compound	1 Kib in b	1024 b	addition
+compound	1 Mib in kB	131.07 kB	addition
+compound	8 Gib in GiB	1 GiB	addition
+compound	1 PB in PiB	0.89 PiB	addition
+compound	8 Tb in TB	1 TB	addition
+compound	1024 KiB in MiB	1 MiB	addition
+compound	10 GB / 2 s	5 GB/s	addition
+compound	10 GB / 2 min	5 GB/min	addition
+compound	100 Mb/s in MB/s	12.5 MB/s	addition
+compound	1 Gb/s in MB/s	125 MB/s	addition
+compound	100 Mbps in MB/s	12.5 MB/s	addition
+compound	1 Gbps in Mbps	1000 Mbps	addition
+compound	50 MB/s in GB/h	180 GB/h	addition
+compound	1 KiB/s in B/s	1024 B/s	addition
+compound	1 GB / 100 MB/s	10 s	addition
+compound	1 GiB / 100 Mbps	85.9 s	addition
+compound	1 GB / 100 MB/s in min	0.17 min	addition
+compound	700 MB / 2 MB/s in min	5.83 min	addition
+compound	100 MB/s * 1 min	6000 MB	addition
+compound	100 MB/s * 1 min in GB	6 GB	addition
+compound	20 Mbps * 1 h in GB	9 GB	addition
+compound	1 TB / 1 day in Mbps	92.59 Mbps	addition
+compound	1 GB / 1 MB	1000	addition
+compound	1 GiB / 1 MiB	1024	addition
+compound	5 GB/s + 500 MB/s	5500 MB/s	addition
+compound	2 GB / 4	0.5 GB	addition
+compound	2 GB/s * 3	6 GB/s	addition
+compound	1 GB / 1 kg	error	addition
+compound	1 GB + 1 s	error	addition
+compound	1 kHz in Hz	1000 Hz	addition
+compound	2.4 GHz in MHz	2400 MHz	addition
+compound	1 / 1 ms	1000 Hz	addition
+compound	1 / 2 s	0.5 Hz	addition
+compound	60 / 1 min	1 Hz	addition
+compound	1 / 1 ms in kHz	1 kHz	addition
+compound	50 Hz * 2 s	100	addition
+compound	1 / 50 Hz	0.02 s	addition
+compound	1 / 50 Hz in ms	20 ms	addition
+compound	3 GHz in 1/s	3000000000 1/s	addition
+compound	10 1/s in Hz	10 Hz	addition
+compound	120 rpm in Hz	2 Hz	addition
+compound	1 Hz + 1 kHz	1.001 kHz	addition
+compound	100 Hz * 1 min	6000	addition
+compound	100 km / 2 h	50 km/h	addition
+compound	100 km / 2 h in m/s	13.89 m/s	addition
+compound	60 km/h * 30 min	30 km	addition
+compound	2 m * 3 m	6 m²	addition
+compound	6 m² / 2 m	3 m	addition
+compound	6 m / 2 m	3	addition
+compound	1 L / 1 cm²	10 m	addition
+compound	$100 / 4 h	$25/h	addition
+compound	$25/h * 40 h	$1000	addition
+compound	50 €/h * 3 h	€ 150	addition

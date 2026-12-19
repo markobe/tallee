@@ -1,0 +1,281 @@
+# Numi differential test cases. Columns: category, input, spec_expected (blank = match numi-cli), tags
+# spec_expected is set where numi-cli 0.18 disagrees with Numi's docs or plain math (see spec, 'Known CLI deviations').
+# Inputs that start with # or // are header/comment lines and are left out here (the file format uses # for comments).
+
+# --- arithmetic ---
+arithmetic	2+2
+arithmetic	2 + 3 * 4
+arithmetic	(2 + 3) * 4
+arithmetic	10 / 4
+arithmetic	10 / 3
+arithmetic	7 - 10
+arithmetic	-5 + 2
+arithmetic	2^10
+arithmetic	2 ^ 3 ^ 2
+arithmetic	-2^2
+arithmetic	1/3
+arithmetic	0.1 + 0.2
+arithmetic	1e3
+arithmetic	1.5e-3 * 2	3E-3	cli-bug
+arithmetic	1,000 + 1
+arithmetic	5 300
+arithmetic	5 300 in sci
+arithmetic	1234567 in sci
+arithmetic	123456789 * 1000
+arithmetic	1/0	error	cli-bug
+arithmetic	0/0	error	cli-bug
+arithmetic	10 mod 3
+arithmetic	-10 mod 3
+arithmetic	8 times 9
+arithmetic	6 (3)	18	cli-bug
+arithmetic	(2)(3)	6	cli-bug
+arithmetic	2(3+1)	8	cli-bug
+arithmetic	3 plus 4
+arithmetic	10 minus 4
+arithmetic	3 multiplied by 4
+arithmetic	12 divide by 4
+arithmetic	12 divide 4
+arithmetic	12 mul 2
+arithmetic	5 and 3
+arithmetic	5 with 3
+arithmetic	10 without 3
+arithmetic	10 subtract 3
+arithmetic	2 x 3
+arithmetic	12 & 10
+arithmetic	12 | 3
+arithmetic	12 xor 10
+arithmetic	1 << 4
+arithmetic	256 >> 2
+
+# --- numerals ---
+numerals	0b110111011
+numerals	0o1435343 in hex
+numerals	0x1F	0x1f	cli-bug
+numerals	0xff + 1
+numerals	255 in hex
+numerals	255 in binary
+numerals	255 in octal
+numerals	10 in bin
+numerals	0b1010 + 0x10	0x1a	cli-bug
+numerals	0x10 + 0b1010	0b11010	cli-bug
+numerals	255 in oct	0o377	cli-bug
+
+# --- percent ---
+percent	10% of 200
+percent	20% of $10
+percent	5% on $30
+percent	6% off 40 EUR
+percent	$10 - 40%
+percent	100 + 10%
+percent	100 - 10%
+percent	100 * 10%
+percent	50 as a % of 100
+percent	$50 as a % of $100
+percent	$70 as a % on $20
+percent	$20 as a % off $70
+percent	5% of what is 6 EUR
+percent	5% on what is 6 EUR
+percent	5% off what is 6 EUR
+percent	20% off 50
+percent	10%
+percent	10% + 5%
+
+# --- scales ---
+scales	$2k
+scales	2M eur
+scales	2 million
+scales	3 billion
+scales	5 thousand
+scales	2k + 1
+scales	1.5M
+
+# --- variables ---
+variables	x = 5
+variables	v = $20
+variables	v2 = 5%
+
+# --- constants ---
+constants	pi
+constants	e
+constants	pi * 2
+constants	2 pi
+
+# --- functions ---
+functions	sqrt 16
+functions	sqrt(16)
+functions	cbrt 8
+functions	root 2 (8)
+functions	root 3 (27)
+functions	abs(-4)
+functions	log 2 (10)	3.32	cli-bug
+functions	log 100	2	addition,cli-bug
+functions	ln 3
+functions	fact 5	120	cli-bug
+functions	5!	120	addition,cli-bug
+functions	round 3.45
+functions	round 3.5
+functions	ceil 3.76
+functions	floor 2.56
+functions	sin 45°	0.71	cli-bug
+functions	sin(30°)	0.5	cli-bug
+functions	sin 30	0.5	cli-bug
+functions	sin(pi/2)	0.03	cli-bug
+functions	cos 3.45	1	cli-bug
+functions	cos 60°	0.5	cli-bug
+functions	tan 8	0.14	cli-bug
+functions	tan 45°	1	cli-bug
+functions	arcsin 30	error	cli-bug
+functions	arcsin 0.5	30 °	cli-bug
+functions	arccos 85	error	cli-bug
+functions	arctan 9	83.66 °	cli-bug
+functions	arctan 1	45 °	cli-bug
+functions	sinh 3
+functions	cosh 9
+functions	tanh 11
+functions	fromunix(1446587186)	2015-11-03 21:46	cli-bug
+
+# --- units-length ---
+units-length	1 inch in cm
+units-length	1 meter 20 cm
+units-length	1 meter 20 cm in cm
+units-length	5 km in miles
+units-length	5 miles in km
+units-length	3 feet in m
+units-length	1 yard in feet
+units-length	1 mile in feet
+units-length	1 nautical mile in km
+units-length	1 league in km
+units-length	1 furlong in m
+units-length	1 hand in cm	10.16 cm	cli-bug
+units-length	1 mil in mm	0.03 mm	cli-bug
+units-length	10 cm + 1 m
+units-length	1 m + 10 cm
+units-length	2 picometers	2 pm	cli-bug
+units-length	1 mm
+units-length	6 ft 2 in in cm	187.96 cm	cli-bug
+
+# --- units-area ---
+units-area	20 sq cm
+units-area	30 square inches
+units-area	11 sqm
+units-area	1 hectare in acres
+units-area	1 acre in sqm
+units-area	1 are in sq m	100 m²	cli-bug
+
+# --- units-volume ---
+units-volume	20 cu cm
+units-volume	30 cubic inches
+units-volume	11 cbm
+units-volume	1 gallon in liters
+units-volume	1 liter in cups
+units-volume	2 pints in quarts
+units-volume	1 tablespoon in teaspoons
+units-volume	1 cup in ml	236.59 ml	cli-bug
+
+# --- units-weight ---
+units-weight	5 kg in pounds
+units-weight	1 pound in grams
+units-weight	1 stone in kg
+units-weight	1 ounce in grams
+units-weight	1 carat in grams
+units-weight	1 tonne in kg
+units-weight	1 centner in kg
+
+# --- units-temperature ---
+units-temperature	0 °C in °F
+units-temperature	100 celsius in fahrenheit
+units-temperature	32 F in C
+units-temperature	0 K in C
+units-temperature	20 C + 5 C
+
+# --- units-angle ---
+units-angle	180° in radians
+units-angle	pi radians in degrees
+units-angle	1 rad in deg	57.30 °	cli-bug
+
+# --- units-data ---
+units-data	5 GB in MB	5000 MB	cli-bug
+units-data	1 GiB in MiB
+units-data	1 GB in GiB	0.93 GiB	cli-bug
+units-data	8 bits in bytes
+units-data	1 MB in Mb
+units-data	1 KB in bytes	1000 B	cli-bug
+units-data	1 kB in bytes
+units-data	3 GB	3 GB	cli-bug
+
+# --- units-css ---
+units-css	12 pt in px	16 px	cli-bug
+units-css	1 inch in px	96 px	cli-bug
+units-css	1 cm in px	37.80 px	cli-bug
+units-css	1.2 em in px	19.2 px	cli-bug
+units-css	16 px in em	1 em	cli-bug
+
+# --- units-time ---
+units-time	1 hour in minutes
+units-time	90 minutes in hours
+units-time	round(1 month in days)	30 day	cli-bug
+units-time	1 year in days	365 day	cli-bug
+units-time	1 week in days
+units-time	2 days in hours
+units-time	3600 seconds in hours
+units-time	1 day + 3 hours
+
+# --- speed ---
+speed	100 km/h in mph	62.14 mph	addition,cli-bug
+speed	60 mph in km/h	96.56 km/h	addition,cli-bug
+speed	10 m/s in km/h	36 km/h	addition,cli-bug
+
+# --- currency ---
+currency	$30 in Euro		volatile
+currency	$30 in EUR		volatile
+currency	$30 CAD + 5 USD - 7EUR		volatile
+currency	10 USD + 5 EUR		volatile
+currency	5 EUR + 10 USD		volatile
+currency	100 RUB in USD		volatile
+currency	€10		volatile
+currency	£5 in $		volatile
+currency	10 roubles		volatile
+currency	1 BTC in USD		volatile
+currency	100 JPY in USD		volatile
+currency	$10 * 3		volatile
+currency	$10 / $2		volatile
+currency	$10 / 2		volatile
+
+# --- datetime ---
+datetime	today		volatile
+datetime	now		volatile
+datetime	time		volatile
+datetime	today + 3 days		volatile
+datetime	today + 1 week		volatile
+datetime	tomorrow		volatile
+datetime	yesterday		volatile
+datetime	PST time		volatile
+datetime	New York time		volatile
+datetime	Time in Madrid		volatile
+datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
+datetime	3pm in UTC		volatile
+datetime	London time - New York time		volatile
+
+# --- format ---
+format	$275 for the "Model 227"	$275	cli-bug
+format	Price: $11 + $34.45
+format	Cost: $20 + 56 EUR
+format	Line 1: $10
+format	2 + 2 // comment
+
+# --- prev-sum ---
+prev-sum	prev
+prev-sum	sum
+prev-sum	total
+prev-sum	average
+prev-sum	avg
+
+# --- misc ---
+misc	hello
+misc	half of 30
+misc	two plus two
+misc	  2 + 2  
+misc	2+
+misc	(2+3
+misc	2 + (3	error	cli-bug
+misc	empty
