@@ -169,7 +169,11 @@ fn normalize(mut q: Q) -> Q {
             for j in (i + 1)..terms.len() {
                 let (a, pa) = terms[i];
                 let (b, pb) = terms[j];
-                if t.units[a].dims == t.units[b].dims && t.units[a].offset.is_zero() {
+                let two_currencies = t.units[a].code.is_some() && t.units[b].code.is_some();
+                if t.units[a].dims == t.units[b].dims
+                    && t.units[a].offset.is_zero()
+                    && !two_currencies
+                {
                     // convert b^pb into a^pb
                     let f = num::powi(&(cur_factor(b) / cur_factor(a)), pb as i64).unwrap();
                     q.v *= f;
@@ -192,7 +196,7 @@ fn normalize(mut q: Q) -> Q {
     // dimensions, or the base unit of that dimension (GiB/Mbps -> s, L/cm² -> m)
     if q.u.0.len() >= 2 {
         let dims = q.u.dims();
-        if is_dimensionless(&dims) {
+        if is_dimensionless(&dims) && !is_exchange_rate(&q.u) {
             q.v = &q.v * q.u.factor(&cur_factor);
             q.u = UnitExpr::none();
         } else if dims.iter().filter(|x| **x != 0).count() == 1
@@ -306,6 +310,27 @@ fn move_time_prefix_to_data(q: &mut Q) {
         q.v = v;
         q.u = UnitExpr(vec![(du, 1), (sec, -1)]);
     }
+}
+
+/// One currency per another (EUR/USD): kept as a rate, not cancelled.
+fn is_exchange_rate(u: &UnitExpr) -> bool {
+    let t = table();
+    matches!(u.0.as_slice(), [(a, 1), (b, -1)] | [(b, -1), (a, 1)]
+        if t.units[*a].code.is_some() && t.units[*b].code.is_some())
+}
+
+/// `EUR/USD` for an exchange rate, else None.
+fn exchange_rate_codes(u: &UnitExpr) -> Option<String> {
+    if !is_exchange_rate(u) {
+        return None;
+    }
+    let t = table();
+    let code = |p| {
+        u.0.iter()
+            .find(|(_, x)| *x == p)
+            .and_then(|(i, _)| t.units[*i].code.clone())
+    };
+    Some(format!("{}/{}", code(1)?, code(-1)?))
 }
 
 /// Base unit symbol per dimension slot, for collapsing compound units.
@@ -1098,6 +1123,10 @@ fn format_q(q: &Q, f: &Fmt) -> String {
         }
         return format!("{before}{n}{after}");
     }
+    // exchange rates show ISO codes: 1 EUR/USD
+    if let Some(codes) = exchange_rate_codes(&q.u) {
+        return format!("{n} {codes}");
+    }
     // currency rates like $/h: symbol before the number
     if let Some((cu, 1)) = q.u.0.first().copied() {
         let def = &table().units[cu];
@@ -1149,7 +1178,7 @@ pub fn raw(v: &Val, now: i64) -> (RawKind, Option<String>, Option<String>, Optio
             let unit = if q.u.is_none() {
                 None
             } else {
-                Some(q.u.display())
+                Some(exchange_rate_codes(&q.u).unwrap_or_else(|| q.u.display()))
             };
             (RawKind::Number, Some(exact(&q.v)), unit, None)
         }

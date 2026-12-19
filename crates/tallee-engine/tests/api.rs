@@ -197,6 +197,8 @@ fn money_divided_by_money() {
     // two currencies make an exchange rate, without converting
     assert_eq!(evaluate_line("6 EUR ÷ 6 USD", &o).display, "1 EUR/USD");
     assert_eq!(evaluate_line("$10 / €4", &o).display, "2.5 USD/EUR");
+    let v = evaluate_line("$10 / €4", &o).value.unwrap();
+    assert_eq!(v.unit.as_deref(), Some("USD/EUR"));
     assert_eq!(evaluate_line("100 USD * 0.93 EUR/USD", &o).display, "€ 93");
     assert_eq!(evaluate_line("0.93 EUR/USD * $100", &o).display, "€ 93");
     assert_eq!(evaluate_line("$10 / 2", &o).display, "$5");

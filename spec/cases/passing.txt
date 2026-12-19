@@ -619,6 +619,12 @@ point	10 EUR / 5 EUR
 comma	10 EUR / 5 EUR
 point	€6 / €4
 comma	€6 / €4
+point	6 EUR ÷ 6 USD
+comma	6 EUR ÷ 6 USD
+point	$10 / €4
+comma	$10 / €4
+point	100 USD * 0.93 EUR/USD
+comma	100 USD * 0,93 EUR/USD
 point	$10 / 2
 comma	$10 / 2
 point	today
