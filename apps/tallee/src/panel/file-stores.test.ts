@@ -25,6 +25,16 @@ describe('FileSheetStore on the device', () => {
     expect((await again.open(s.id)).text).toBe('# Rent\n1300');
   });
 
+  it('keeps an untitled sheet’s number across a restart', async () => {
+    const disk = new MemoryDisk(clock());
+    const store = new FileSheetStore(disk, clock());
+    await store.create();
+    const b = await store.create();
+    const again = new FileSheetStore(disk, clock());
+    expect((await again.open(b.id)).title).toBe('Untitled-2');
+    expect((await again.create()).title).toBe('Untitled-3');
+  });
+
   it('removes the file on delete', async () => {
     const disk = new MemoryDisk(clock());
     const store = new FileSheetStore(disk, clock());
