@@ -212,6 +212,11 @@ pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
     eval_one(text, options, &mut sheet)
 }
 
+/// Evaluate a whole sheet, one result per line.
+pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult> {
+    text.lines().map(|l| evaluate_line(l, options)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
