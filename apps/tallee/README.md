@@ -28,3 +28,22 @@ The front end is built in three parallel tracks. Each track changes only its own
 | `src/panel/` | Track 3: side panel | Sheets and History tabs and on-device storage. Implements **`MountPanel`**, **`SheetStore`** and **`HistoryStore`** (the in-memory ones in `memory-stores.ts` are the reference). |
 
 The tests next to each interface are the reference behaviour: a new implementation (the CodeMirror editor, an on-device store) must pass the same tests.
+
+## Android builds and phone updates
+
+`.github/workflows/android.yml` builds an arm64 APK on every pull request that touches the app shell, and on every push to `main`. On `main` it also signs the APK and publishes it as a GitHub release tagged `android-v0.1.<build>`; the build number is the Android `versionCode`, so each build installs over the last. The Android project (`src-tauri/gen/android`) is generated in CI and not committed yet.
+
+On the phone, [Obtainium](https://github.com/ImranR98/Obtainium) tracks this repo's releases and offers each new build. One-time setup:
+
+1. **Signing key** (on a Mac or Linux machine; keep the `.p12` and its password safe, because an update must be signed with the same key):
+
+   ```sh
+   openssl req -x509 -newkey rsa:4096 -nodes -keyout tallee-key.pem -out tallee-cert.pem -days 10000 -subj "/CN=Tallee"
+   openssl pkcs12 -export -inkey tallee-key.pem -in tallee-cert.pem -name tallee -out tallee-release.p12 \
+     -certpbe PBE-SHA1-3DES -keypbe PBE-SHA1-3DES -macalg sha1
+   base64 -i tallee-release.p12 | pbcopy   # macOS; on Linux: base64 -w0 tallee-release.p12
+   rm tallee-key.pem tallee-cert.pem
+   ```
+
+2. **Repository secrets** (Settings → Secrets and variables → Actions): `ANDROID_KEYSTORE_BASE64` (the base64 text) and `ANDROID_KEYSTORE_PASSWORD`.
+3. **Obtainium**: the repo is private, so create a fine-grained GitHub token with read-only Contents access to this repo only, paste it in Obtainium's settings under GitHub, then add the app with the repo URL.
