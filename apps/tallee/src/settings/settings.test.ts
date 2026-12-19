@@ -17,6 +17,7 @@ describe('settings', () => {
       decimalSeparator: 'point',
       precision: 2,
       percentMeaning: 'percent',
+      numberFormat: 'auto',
     });
   });
 
@@ -42,8 +43,18 @@ describe('settings', () => {
       precision: 3,
       groupThousands: true,
       percentMeaning: 'percent',
+      numberFormat: 'auto',
     });
     expect(engineOptions({ ...DEFAULT_SETTINGS, percentMeaning: 'modulo' }).percentMeaning).toBe('modulo');
+    expect(engineOptions({ ...DEFAULT_SETTINGS, numberFormat: 'engineering' }).numberFormat).toBe('engineering');
+  });
+
+  it('keeps a saved number format and repairs an unknown one', () => {
+    const storage = new MemoryStorage();
+    saveSettings({ ...DEFAULT_SETTINGS, numberFormat: 'scientific' }, storage);
+    expect(loadSettings(storage).numberFormat).toBe('scientific');
+    storage.setItem('tallee.settings', JSON.stringify({ numberFormat: 'roman' }));
+    expect(loadSettings(storage).numberFormat).toBe('auto');
   });
 });
 
