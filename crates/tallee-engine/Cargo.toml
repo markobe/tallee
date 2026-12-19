@@ -1,0 +1,20 @@
+[package]
+name = "tallee-engine"
+description = "Tallee's calculation engine: a pure library that turns sheet text into results."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "tallee_engine"
+
+[lints]
+workspace = true
+
+# Runs every case in spec/cases/golden.tsv. Plain main (no libtest harness) so the
+# summary always prints. See CONTRIBUTING.md, "The spec-case ratchet".
+[[test]]
+name = "spec_cases"
+harness = false

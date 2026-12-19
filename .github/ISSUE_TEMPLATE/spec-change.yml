@@ -1,0 +1,38 @@
+name: Spec change
+description: Propose new behavior or a change to what spec/spec.md says. Spec first, then tests, then code.
+labels: [spec]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Spec section
+      description: Which section of spec/spec.md this touches (or "new section").
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed behavior
+      description: What should change, in plain words.
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: Cases
+      description: "New or changed rows for spec/cases/*.tsv: category<TAB>input<TAB>expected<TAB>tags"
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Numi docs, a Mac check, a user need, or an addition of ours (tag addition).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Works in both decimal-point and decimal-comma mode, or says how it differs
+        - label: Clean-room (from docs or observed behavior only)

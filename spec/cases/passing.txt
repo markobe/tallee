@@ -1,0 +1,2 @@
+# Spec cases that must pass (mode<TAB>input). Updated by
+# TALLEE_BLESS=1 cargo test -p tallee-engine --test spec_cases

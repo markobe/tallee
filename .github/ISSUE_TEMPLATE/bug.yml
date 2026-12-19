@@ -1,0 +1,39 @@
+name: Wrong result or bug
+description: A line gives the wrong answer, or the app misbehaves.
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The line or sheet you typed. Paste the exact text.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What Tallee shows
+    validations:
+      required: true
+  - type: input
+    id: want
+    attributes:
+      label: What it should show
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Why that's right
+      description: Spec section, Numi docs page, or a check on the Mac app.
+  - type: dropdown
+    id: separator
+    attributes:
+      label: Decimal separator setting
+      options: [Point (1.5), Comma (1,5)]
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      placeholder: Android 15, Tallee 0.1.0
