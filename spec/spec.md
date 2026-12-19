@@ -258,21 +258,98 @@ numi-cli can’t test this part because it only reads one line, so these cases a
 
 ## Engine API
 
-The engine is a pure library with no I/O, so the same code runs inside the Android app, the Windows app and a test CLI. Everything that changes over time (clock, rates, time zones) is passed in.
+The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `1`) goes up whenever it changes.
 
+### Rust API (crate `tallee-engine`)
+
+```rust
+pub const API_VERSION: u32 = 1;
+
+pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult>; // one per line, same order
+pub fn evaluate_line(text: &str, options: &Options) -> LineResult;       // a one-line sheet; the test CLI uses it
+
+pub struct Options {
+    pub decimal_separator: DecimalSeparator, // Point | Comma (default Point)
+    pub precision: u32,                      // decimal places shown (default 2)
+    pub group_thousands: bool,               // 1,234,567.89 (default false; the app sets true, the CLI leaves it off)
+    pub now: i64,                            // Unix seconds, UTC
+    pub utc_offset_minutes: i64,             // the device's local zone right now
+    pub rates: Option<Rates>,                // None = the built-in snapshot
+}
+
+pub struct Rates {
+    pub as_of: i64,                          // Unix seconds the rates were fetched
+    pub per_usd: BTreeMap<String, String>,   // ISO code -> units per 1 USD as a decimal string ("EUR" -> "0.9359")
+}
+
+pub struct LineResult {
+    pub kind: LineKind,               // Empty | Header | Comment | Value | Error
+    pub display: String,              // what the results column shows; "" unless kind is Value
+    pub error: Option<EvalError>,     // Syntax | Math, only when kind is Error (the app shows nothing)
+    pub value: Option<Value>,         // the raw result, for copy, history and the app's own formatting
+    pub spans: Vec<Span>,             // syntax colouring for the line's text; set for every kind
+}
+// LineResult::display() -> &str returns "error" for errors, as the test CLI prints
+
+pub struct Value {
+    pub kind: ValueKind,              // Number | Percent | Date | DateTime | Time
+    pub number: Option<String>,       // exact decimal, "." as the mark, no grouping ("1234.5")
+    pub unit: Option<String>,         // display symbol ("km/h", "€", "°C"); None for plain numbers
+    pub unix: Option<i64>,            // Date, DateTime and Time: the instant (Date: midnight UTC)
+}
+
+pub struct Span {
+    pub start: u32,                   // UTF-16 code units from the start of the line,
+    pub end: u32,                     // so they map straight onto a JavaScript string
+    pub kind: SpanKind,
+}
+pub enum SpanKind {
+    Number, Unit, Currency, Operator, Keyword, Function, Constant, Variable,
+    Label, Comment, Header, Quoted, Unknown,
+}
 ```
-evaluate_sheet(text, context) -> [LineResult]
-  context:  now (UTC instant + local zone), rates table + timestamp,
-            precision, locale, user settings (em, ppi)
-  LineResult: kind (header | comment | empty | value | error),
-              display string, raw value + unit, token spans for colouring
 
-evaluate_line(text, context) -> LineResult   // what the test CLI calls
+- **Spans** cover what the reader sees: numbers, unit and currency words and symbols, operators and operator words (`plus`, `in`, `of`), keywords (`prev`, `sum`, `today`), functions, constants, variables, a label before `:`, `//` comments, `#` headers and `"quoted"` text. Whitespace is not covered. `Unknown` marks words the parser skipped, so the editor can dim them.
+- **Dates and locale:** the engine prints dates as ISO (`2026-12-19`, `2026-12-19 09:41:58`). The app may reformat from `value.unix` to the device locale. Thousands grouping uses `,` in point mode and `.` in comma mode.
+- **Rates:** the app fetches and caches rates (fiat several times a day, crypto hourly) and passes the latest table in; the engine never fetches. A code missing from the table falls back to the built-in snapshot. With `rates: None` the built-in snapshot is used, so the first launch works offline.
+- **Errors** never panic and never abort the sheet: a bad line is `kind: Error`, and later lines still evaluate (they can't use its value).
+- **Cost:** every edit re-runs the whole sheet. A 200-line sheet takes about 1.2 ms on a desktop CPU; the target is under 5 ms on a mid-range phone.
+
+### Tauri commands (app shell)
+
+The Tauri 2 app links the engine directly (no sidecar). Its Rust side exposes these commands; JSON fields are camelCase, enums are lowercase strings, and `null` stands for `None`.
+
+```ts
+// Engine
+invoke('evaluate_sheet', { text: string, options: EngineOptions }): Promise<LineResult[]>
+invoke('engine_info'): Promise<{ apiVersion: number, engineVersion: string }>
+
+type EngineOptions = {
+  decimalSeparator: 'point' | 'comma', precision: number, groupThousands: boolean,
+  // now, utcOffsetMinutes and rates are filled in by the Rust side from the
+  // clock and the rates cache; the front end does not send them
+}
+type LineResult = {
+  kind: 'empty' | 'header' | 'comment' | 'value' | 'error',
+  display: string, error: 'syntax' | 'math' | null,
+  value: { kind: 'number' | 'percent' | 'date' | 'datetime' | 'time',
+           number: string | null, unit: string | null, unix: number | null } | null,
+  spans: { start: number, end: number, kind: string }[],   // kind: 'number', 'unit', ...
+}
+
+// Rates (the Rust side fetches, caches on disk and feeds evaluate_sheet)
+invoke('rates_status'): Promise<{ asOf: number | null, source: 'live' | 'cache' | 'builtin' }>
+invoke('refresh_rates'): Promise<{ asOf: number | null, source: 'live' | 'cache' | 'builtin' }>
 ```
 
-- **Test CLI:** a small `tallee` (crates/tallee-cli) program with the same arguments as numi-cli (`-p`, `-l`, one expression) so the harness can run both side by side.
+- The front end calls `evaluate_sheet` on every edit, debounced to one call per animation frame, and draws `display` on each line's row and `spans` as CodeMirror decorations.
+- Sheets, history and settings storage are app commands too, owned by the app and specified with the side panel; they don't touch the engine.
+- The engine crate gets an optional `serde` feature so the app serializes these types directly instead of copying them.
+
+### Test CLI and determinism
+
+- **Test CLI:** `tallee` (crates/tallee-cli) takes the same arguments as numi-cli (`-p`, `-l`, `--decimal ,`, one expression) so the harness can run both side by side.
 - **Determinism:** with the same inputs, the same output, always. The harness pins `now` and the rates table so date and currency cases stop being flaky.
-- **Performance target:** a 200-line sheet re-evaluates in under 5 ms on a mid-range phone, so every keystroke can re-run the whole sheet.
 
 ## Testing and known numi-cli deviations
 
