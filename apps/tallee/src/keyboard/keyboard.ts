@@ -2,7 +2,15 @@ import type { EditorCommands } from '../editor';
 import { applyAction } from './actions';
 import type { KeyboardHandle, KeyboardOptions } from './index';
 import { buildLayout, type Chip, type Key, type KeyAction, type KeyboardState } from './layout';
+import { HOLD_MS, SpacePad } from './space';
 import './keyboard.css';
+
+interface PadTouch {
+  button: HTMLElement;
+  pointerId: number;
+  track: SpacePad;
+  timer: ReturnType<typeof setTimeout>;
+}
 
 /**
  * Keyboard B. Buttons never take focus, so the sheet keeps its cursor.
@@ -21,7 +29,10 @@ export function mountKeyboard(
   host.append(root);
 
   let actions = new Map<HTMLElement, KeyAction>();
+  let cursorPads = new Set<HTMLElement>();
   let pointerHandled: HTMLElement | null = null;
+  /** The touch on the space bar now in progress, if any. */
+  let pad: PadTouch | null = null;
 
   function run(action: KeyAction): void {
     applyAction(action, commands);
@@ -52,6 +63,10 @@ export function mountKeyboard(
   function keyButton(k: Key): HTMLButtonElement {
     const b = button(k.label, k.aria, `kb-key kb-${k.style}`, k.action);
     b.style.flex = String(k.flex);
+    if (k.cursorPad) {
+      cursorPads.add(b);
+      b.classList.add('kb-pad');
+    }
     return b;
   }
 
@@ -63,7 +78,9 @@ export function mountKeyboard(
 
   function render(): void {
     const layout = buildLayout(state);
+    endPad(false);
     actions = new Map();
+    cursorPads = new Set();
     root.className = `kb kb-${state.layer}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
@@ -90,7 +107,44 @@ export function mountKeyboard(
     if (!b || !action) return;
     e.preventDefault(); // keep focus (and the cursor) in the sheet
     pointerHandled = b;
+    if (cursorPads.has(b)) return startPad(b, e);
     run(action);
+  }
+
+  function startPad(b: HTMLElement, e: PointerEvent): void {
+    endPad(false);
+    b.setPointerCapture?.(e.pointerId);
+    const timer = setTimeout(() => {
+      if (!pad) return;
+      pad.track.hold();
+      pad.button.classList.add('kb-pad-active');
+    }, HOLD_MS);
+    pad = { button: b, pointerId: e.pointerId, track: new SpacePad(e.clientX), timer };
+  }
+
+  function onPointerMove(e: PointerEvent): void {
+    if (!pad || e.pointerId !== pad.pointerId) return;
+    const steps = pad.track.move(e.clientX);
+    if (pad.track.cursorMode) pad.button.classList.add('kb-pad-active');
+    for (let i = 0; i < Math.abs(steps); i++) commands.moveCursor(steps < 0 ? 'left' : 'right');
+  }
+
+  function onPointerEnd(e: PointerEvent): void {
+    if (!pad || e.pointerId !== pad.pointerId) return;
+    endPad(e.type === 'pointerup');
+  }
+
+  /** Finish the space-bar touch; `typed` is true when the finger lifted normally. */
+  function endPad(typed: boolean): void {
+    if (!pad) return;
+    const { button: b, track, timer } = pad;
+    pad = null;
+    clearTimeout(timer);
+    b.classList.remove('kb-pad-active');
+    if (typed && track.release() === 'space') {
+      const action = actions.get(b);
+      if (action) run(action);
+    }
   }
 
   function onClick(e: MouseEvent): void {
@@ -107,6 +161,9 @@ export function mountKeyboard(
   }
 
   root.addEventListener('pointerdown', onPointerDown);
+  root.addEventListener('pointermove', onPointerMove);
+  root.addEventListener('pointerup', onPointerEnd);
+  root.addEventListener('pointercancel', onPointerEnd);
   root.addEventListener('click', onClick);
   render();
 
@@ -116,7 +173,11 @@ export function mountKeyboard(
       render();
     },
     destroy(): void {
+      endPad(false);
       root.removeEventListener('pointerdown', onPointerDown);
+      root.removeEventListener('pointermove', onPointerMove);
+      root.removeEventListener('pointerup', onPointerEnd);
+      root.removeEventListener('pointercancel', onPointerEnd);
       root.removeEventListener('click', onClick);
       root.remove();
     },
