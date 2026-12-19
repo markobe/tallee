@@ -302,3 +302,8 @@ arithmetic	6.4 × 10¹⁰	64000000000	addition
 arithmetic	3²	9	addition
 arithmetic	(1+2)²	9	addition
 arithmetic	2 × 10³ + 1	2001	addition
+
+# --- variables named like units (Marko, 2026-12-19; our addition) ---
+variables	K = 256	256	addition
+variables	C = 16 × 32	512	addition
+variables	GB = 3	3	addition
