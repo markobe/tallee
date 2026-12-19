@@ -69,6 +69,10 @@ jobs:
           test "$(echo "$target" | wc -l)" = 1 && test -n "$target"
           cp android/MainActivity.kt "$target"
           echo "Replaced $target"
+      # The generated project has Tauri's default launcher icon; use ours
+      # (adaptive foreground, background colour and monochrome layer).
+      - name: Install the app icons
+        run: cp -R src-tauri/icons/android/. src-tauri/gen/android/app/src/main/res/
       - name: Build release APK
         run: |
           npx tauri android build --ci --apk --target aarch64 \
