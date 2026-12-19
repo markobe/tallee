@@ -92,17 +92,28 @@ fn now_unix() -> i64 {
         .unwrap_or(0)
 }
 
-/// Evaluate with the clock and rates filled in here: the front end never sends
-/// `now`, the time zone or rates (the contract says the Rust side owns them).
+/// The device's offset from UTC at `now`, in minutes (daylight saving included).
+pub fn local_offset_minutes(now: i64) -> i64 {
+    use chrono::{Local, Offset, TimeZone};
+    match Local.timestamp_opt(now, 0) {
+        chrono::LocalResult::Single(t) | chrono::LocalResult::Ambiguous(t, _) => {
+            i64::from(t.offset().fix().local_minus_utc()) / 60
+        }
+        chrono::LocalResult::None => 0,
+    }
+}
+
+/// Evaluate with the clock, time zone and rates filled in here: the front end
+/// never sends them (the contract says the Rust side owns them).
 pub fn evaluate(
     text: &str,
     mut options: Options,
     now: i64,
+    utc_offset_minutes: i64,
     rates: Option<Rates>,
 ) -> Vec<LineResult> {
     options.now = now;
-    // TODO(app): local UTC offset from the device.
-    options.utc_offset_minutes = 0;
+    options.utc_offset_minutes = utc_offset_minutes;
     options.rates = rates;
     engine::evaluate_sheet(text, &options)
 }
@@ -113,7 +124,14 @@ pub fn evaluate_sheet(
     options: Options,
     rates: State<'_, RatesState>,
 ) -> Vec<LineResult> {
-    evaluate(&text, options, now_unix(), rates.rates())
+    let now = now_unix();
+    evaluate(
+        &text,
+        options,
+        now,
+        local_offset_minutes(now),
+        rates.rates(),
+    )
 }
 
 #[tauri::command]
