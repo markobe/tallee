@@ -134,6 +134,8 @@ Above it, two chip rows that scroll sideways:
 - **Phone screen layout:** the app is a screen, not a web page.
   - Everything stays inside the safe area: the top bar below the status bar and any camera cutout, the bottom bar and keyboard above the navigation buttons or gesture bar. The areas behind the system bars take the app's background, with light icons.
   - Full-screen views (Settings, the side panel) scroll when they don't fit, so every control, Done included, can be reached above the navigation buttons (Marko, 2026-12-19: Done was cut off under them).
+  - A phone is a screen at most 720 px wide, or a touch screen at most 500 px tall (a phone turned sideways is about 900 px wide). On a phone the side panel and Settings open full-screen over the sheet.
+  - **Landscape** (Marko, 2026-12-19: the keyboard took the whole screen): a touch screen in landscape at most 500 px tall puts the sheet on the left and the keyboard on the right, about 45% of the width (340 to 480 px), running the full height under the top bar. The status bar sits under the sheet. The keyboard fits its keys to that height.
   - No pinch or double-tap zoom; text size is a setting instead.
   - The top bar shows the open sheet's title: its first non-empty line, without a leading `#` header mark (`# Rent` shows as `Rent`), or `Tallee` if there is none. It follows the sheet as you type, updating with each autosave, so a new sheet's `Untitled-2` turns into its first line.
 - **Windows:** a small window with a global hotkey to show or hide it, and optionally a tray icon.
