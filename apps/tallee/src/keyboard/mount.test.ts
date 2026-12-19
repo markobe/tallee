@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Spec: Front end → Phone keyboard. The mounted keyboard drives EditorCommands.
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TextEditorCommands } from '../editor/text-commands';
 import { mountKeyboard, type KeyboardHandle } from '.';
 
@@ -61,6 +61,63 @@ describe('mountKeyboard', () => {
     expect(host.querySelector('button[data-chip]')).not.toBeNull();
     press('Shift', 'Q', 'q', 'Space', 'Numbers', '1');
     expect(ed.getText()).toBe('Qq 1');
+  });
+
+  it('types = from the letter layer', () => {
+    press('Letters', 'x', 'Assign', 'Numbers', '2');
+    expect(ed.getText()).toBe('x = 2');
+  });
+
+  describe('space bar cursor pad', () => {
+    const pointer = (type: string, clientX: number) =>
+      key('Space').dispatchEvent(
+        new PointerEvent(type, { bubbles: true, cancelable: true, clientX, pointerId: 1 }),
+      );
+
+    beforeEach(() => {
+      ed.setText('abcdef');
+      press('Letters');
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('types a space when tapped', () => {
+      pointer('pointerdown', 100);
+      expect(ed.getText()).toBe('abcdef');
+      pointer('pointerup', 101);
+      expect(ed.getText()).toBe('abcdef ');
+    });
+
+    it('moves the cursor when the finger slides, and types nothing', () => {
+      pointer('pointerdown', 200);
+      pointer('pointermove', 200 - 12 * 3);
+      expect(ed.cursor).toBe(3);
+      pointer('pointermove', 200 - 12 * 2);
+      expect(ed.cursor).toBe(4);
+      pointer('pointerup', 200 - 12 * 2);
+      expect(ed.getText()).toBe('abcdef');
+      expect(ed.cursor).toBe(4);
+    });
+
+    it('starts cursor mode on a 400 ms hold and highlights space', () => {
+      vi.useFakeTimers();
+      pointer('pointerdown', 50);
+      vi.advanceTimersByTime(400);
+      expect(key('Space').classList.contains('kb-pad-active')).toBe(true);
+      pointer('pointerup', 50);
+      expect(ed.getText()).toBe('abcdef');
+      expect(key('Space').classList.contains('kb-pad-active')).toBe(false);
+    });
+
+    it('types nothing if the touch is cancelled', () => {
+      pointer('pointerdown', 100);
+      pointer('pointercancel', 100);
+      expect(ed.getText()).toBe('abcdef');
+    });
+
+    it('still types a space from keyboard activation', () => {
+      press('Space');
+      expect(ed.getText()).toBe('abcdef ');
+    });
   });
 
   it('follows new options: hand and decimal separator', () => {

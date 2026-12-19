@@ -79,7 +79,7 @@ describe('left hand', () => {
   });
 
   it('mirrors the bottom row of the letter layer', () => {
-    expect(labels({ layer: 'letters', hand: 'left' })[3]).toEqual(['⏎', '"', 'space', ':', '123']);
+    expect(labels({ layer: 'letters', hand: 'left' })[3]).toEqual(['⏎', '"', '=', 'space', ':', '123']);
   });
 });
 
@@ -134,7 +134,7 @@ describe('letter layer', () => {
       'qwertyuiop'.split(''),
       'asdfghjkl'.split(''),
       ['⇧', ...'zxcvbnm'.split(''), '⌫'],
-      ['123', ':', 'space', '"', '⏎'],
+      ['123', ':', 'space', '=', '"', '⏎'],
     ]);
   });
 
@@ -142,6 +142,15 @@ describe('letter layer', () => {
     expect(labels({ layer: 'letters', shift: true })[0][0]).toBe('Q');
     const q = buildLayout({ ...base, layer: 'letters', shift: true }).keyRows[0][0];
     expect(q.action).toEqual({ kind: 'text', text: 'Q' });
+  });
+
+  it('keeps = next to space as an assign chip, and marks space as a cursor pad', () => {
+    const keys = buildLayout({ ...base, layer: 'letters' }).keyRows[3];
+    const eq = keys.find((k) => k.label === '=')!;
+    expect(eq.action).toEqual({ kind: 'chip', word: '=' });
+    expect(eq.aria).toBe('Assign');
+    expect(keys.find((k) => k.label === 'space')!.cursorPad).toBe(true);
+    expect(keys.filter((k) => k.cursorPad)).toHaveLength(1);
   });
 
   it('types ": " for labels and a plain space', () => {
