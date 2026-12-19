@@ -26,7 +26,7 @@ The app is a plain-text sheet: you type on the left, and each line’s result ap
 
 ### Side panel: saved sheets and history
 
-One side panel holds two lists in tabs. On desktop it sits on the left and can be hidden; on the phone it opens as a full-height sheet from the top bar: ☰ opens it on the Sheets tab, and the clock icon opens it on the History tab.
+One side panel holds two lists in tabs. On desktop it sits on the left and can be hidden; on the phone (a screen up to 720 px wide, or a touch screen up to 500 px tall, which covers a phone turned sideways) it opens as a full-height sheet from the top bar: ☰ opens it on the Sheets tab, and the clock icon opens it on the History tab.
 
 |  | Sheets | History |
 | --- | --- | --- |
