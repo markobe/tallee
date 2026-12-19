@@ -7,7 +7,7 @@ import type { PanelDeps, PanelHandle } from './index';
 
 const now = new Date(2026, 11, 19, 15, 0).getTime();
 
-async function setup() {
+async function setup(phone = false) {
   let t = now - 10_000;
   const sheets = new MemorySheetStore(() => ++t);
   const history = new MemoryHistoryStore();
@@ -41,7 +41,7 @@ async function setup() {
   };
   const host = document.createElement('aside');
   document.body.replaceChildren(host);
-  const panel = mountPanel(host, deps, { now: () => now });
+  const panel = mountPanel(host, deps, { now: () => now, phone: () => phone });
   const setCurrent = (id: string | null) => (current = id);
   return { sheets, history, editor, opened, host, panel, rent, trip, setCurrent };
 }
@@ -262,5 +262,60 @@ describe('side panel', () => {
     panel.show('sheets');
     panel.destroy();
     expect(s.host.childElementCount).toBe(0);
+  });
+
+  it('hints how to open a sheet, and marks each row as openable', async () => {
+    panel.show('sheets');
+    await vi.waitFor(() => expect(qa(s.host, '.sheet-item')).toHaveLength(2));
+    expect(q(s.host, '.hint')!.textContent).toBe('Tap a sheet to open it.');
+    expect(texts(s.host, '.sheet-item .chevron')).toEqual(['›', '›']);
+    panel.show('history');
+    await vi.waitFor(() => expect(qa(s.host, '.history-entry')).toHaveLength(2));
+    expect(q(s.host, '.hint')!.textContent).not.toMatch(/open it/);
+  });
+
+  it('stays open on desktop after opening a sheet', async () => {
+    panel.show('sheets');
+    await vi.waitFor(() => expect(qa(s.host, '.sheet-item .open')).toHaveLength(2));
+    click(qa(s.host, '.sheet-item .open')[0]);
+    expect(s.opened).toEqual([s.trip.id]);
+    expect(s.host.hidden).toBe(false);
+  });
+});
+
+describe('side panel on the phone', () => {
+  let s: Awaited<ReturnType<typeof setup>>;
+  beforeEach(async () => {
+    s = await setup(true);
+  });
+
+  it('closes after tapping a sheet', async () => {
+    s.panel.show('sheets');
+    await vi.waitFor(() => expect(qa(s.host, '.sheet-item .open')).toHaveLength(2));
+    click(qa(s.host, '.sheet-item .open')[1]);
+    expect(s.opened).toEqual([s.rent.id]);
+    expect(s.host.hidden).toBe(true);
+  });
+
+  it('closes after New sheet opens it', async () => {
+    s.panel.show('sheets');
+    click(q(s.host, 'button.new-sheet'));
+    await vi.waitFor(() => expect(s.opened).toHaveLength(1));
+    expect(s.host.hidden).toBe(true);
+  });
+
+  it('closes after Open sheet and after inserting from history', async () => {
+    s.panel.show('history');
+    await vi.waitFor(() => expect(qa(s.host, '.history-entry')).toHaveLength(2));
+    click(q(qa(s.host, '.history-entry')[0], 'button.more'));
+    click(q(s.host, '.history-entry .menu button[data-action=open]'));
+    expect(s.opened).toEqual([s.trip.id]);
+    expect(s.host.hidden).toBe(true);
+
+    s.panel.show('history');
+    await vi.waitFor(() => expect(qa(s.host, '.history-entry .use')).toHaveLength(2));
+    click(qa(s.host, '.history-entry .use')[0]);
+    expect(s.editor.getText()).toBe('total = 3.11 mi ');
+    expect(s.host.hidden).toBe(true);
   });
 });

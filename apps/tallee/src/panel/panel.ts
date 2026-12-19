@@ -9,6 +9,8 @@ type Tab = 'sheets' | 'history';
 export interface PanelOptions {
   /** The clock for Today/Yesterday; tests pass a fixed one. */
   now?: () => number;
+  /** Whether the panel is the phone's full-screen overlay; defaults to a media query. */
+  phone?: () => boolean;
 }
 
 type Confirm = { kind: 'delete-sheet'; id: string; title: string } | { kind: 'clear-history' };
