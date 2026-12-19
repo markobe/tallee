@@ -1,2 +1,6265 @@
 # Spec cases that must pass (mode<TAB>input). Updated by
 # TALLEE_BLESS=1 cargo test -p tallee-engine --test spec_cases
+comma-native	1,5 + 1
+comma-native	0,1 + 0,2
+comma-native	10 / 4
+comma-native	1/3
+comma-native	1.000,5 + 1
+comma-native	1.234.567,891
+comma-native	1 000,5 * 2
+comma-native	5 300,25
+comma-native	2,5 km in m
+comma-native	1,5 kg in pounds
+comma-native	$1.234,50 + $1
+comma-native	12,5% of 80
+comma-native	1,5e3
+comma-native	0x1F + 1
+comma-native	sqrt 2,25
+comma-native	round 3,45
+comma-native	root 3 (27)
+comma-native	1.5 + 1
+comma-native	1,5.5
+comma-native	20 % of 7,5
+comma-native	x = 2,5
+comma-native	100 € - 2,5%
+comma-native	0,5 h in min
+comma-native	37,5 C in F
+point	16 b in B
+comma	16 b in B
+point	3 B in b
+comma	3 B in b
+point	2 kB in B
+comma	2 kB in B
+point	2 KB in B
+comma	2 KB in B
+point	2 KiB in B
+comma	2 KiB in B
+point	1.5 MB in kB
+comma	1,5 MB in kB
+point	3 MiB in KiB
+comma	3 MiB in KiB
+point	4 GB in MB
+comma	4 GB in MB
+point	2 GiB in MiB
+comma	2 GiB in MiB
+point	1 TB in GB
+comma	1 TB in GB
+point	1 TiB in GiB
+comma	1 TiB in GiB
+point	2 PB in TB
+comma	2 PB in TB
+point	1 PiB in TiB
+comma	1 PiB in TiB
+point	1 GB in GiB
+comma	1 GB in GiB
+point	1 TB in TiB
+comma	1 TB in TiB
+point	1 GiB in GB
+comma	1 GiB in GB
+point	1 MB in Mb
+comma	1 MB in Mb
+point	1 Gb in MB
+comma	1 Gb in MB
+point	1 Kib in b
+comma	1 Kib in b
+point	1 Mib in kB
+comma	1 Mib in kB
+point	8 Gib in GiB
+comma	8 Gib in GiB
+point	1 PB in PiB
+comma	1 PB in PiB
+point	8 Tb in TB
+comma	8 Tb in TB
+point	1024 KiB in MiB
+comma	1024 KiB in MiB
+point	10 GB / 2 s
+comma	10 GB / 2 s
+point	10 GB / 2 min
+comma	10 GB / 2 min
+point	100 Mb/s in MB/s
+comma	100 Mb/s in MB/s
+point	1 Gb/s in MB/s
+comma	1 Gb/s in MB/s
+point	100 Mbps in MB/s
+comma	100 Mbps in MB/s
+point	1 Gbps in Mbps
+comma	1 Gbps in Mbps
+point	50 MB/s in GB/h
+comma	50 MB/s in GB/h
+point	1 KiB/s in B/s
+comma	1 KiB/s in B/s
+point	1 GB / 100 MB/s
+comma	1 GB / 100 MB/s
+point	1 GiB / 100 Mbps
+comma	1 GiB / 100 Mbps
+point	1 GB / 100 MB/s in min
+comma	1 GB / 100 MB/s in min
+point	700 MB / 2 MB/s in min
+comma	700 MB / 2 MB/s in min
+point	100 MB/s * 1 min
+comma	100 MB/s * 1 min
+point	100 MB/s * 1 min in GB
+comma	100 MB/s * 1 min in GB
+point	20 Mbps * 1 h in GB
+comma	20 Mbps * 1 h in GB
+point	1 TB / 1 day in Mbps
+comma	1 TB / 1 day in Mbps
+point	1 GB / 1 MB
+comma	1 GB / 1 MB
+point	1 GiB / 1 MiB
+comma	1 GiB / 1 MiB
+point	5 GB/s + 500 MB/s
+comma	5 GB/s + 500 MB/s
+point	2 GB / 4
+comma	2 GB / 4
+point	2 GB/s * 3
+comma	2 GB/s * 3
+point	1 GB / 1 kg
+comma	1 GB / 1 kg
+point	1 GB + 1 s
+comma	1 GB + 1 s
+point	1 kHz in Hz
+comma	1 kHz in Hz
+point	2.4 GHz in MHz
+comma	2,4 GHz in MHz
+point	1 / 1 ms
+comma	1 / 1 ms
+point	1 / 2 s
+comma	1 / 2 s
+point	60 / 1 min
+comma	60 / 1 min
+point	1 / 1 ms in kHz
+comma	1 / 1 ms in kHz
+point	50 Hz * 2 s
+comma	50 Hz * 2 s
+point	1 / 50 Hz
+comma	1 / 50 Hz
+point	1 / 50 Hz in ms
+comma	1 / 50 Hz in ms
+point	3 GHz in 1/s
+comma	3 GHz in 1/s
+point	10 1/s in Hz
+comma	10 1/s in Hz
+point	120 rpm in Hz
+comma	120 rpm in Hz
+point	1 Hz + 1 kHz
+comma	1 Hz + 1 kHz
+point	1 Hz + 1 kHz in Hz
+comma	1 Hz + 1 kHz in Hz
+point	100 Hz * 1 min
+comma	100 Hz * 1 min
+point	100 km / 2 h
+comma	100 km / 2 h
+point	100 km / 2 h in m/s
+comma	100 km / 2 h in m/s
+point	60 km/h * 30 min
+comma	60 km/h * 30 min
+point	2 m * 3 m
+comma	2 m * 3 m
+point	6 m² / 2 m
+comma	6 m² / 2 m
+point	6 m / 2 m
+comma	6 m / 2 m
+point	1 L / 1 cm²
+comma	1 L / 1 cm²
+point	$100 / 4 h
+comma	$100 / 4 h
+point	$25/h * 40 h
+comma	$25/h * 40 h
+point	50 €/h * 3 h
+comma	50 €/h * 3 h
+point	2+2
+comma	2+2
+point	2 + 3 * 4
+comma	2 + 3 * 4
+point	(2 + 3) * 4
+comma	(2 + 3) * 4
+point	10 / 4
+comma	10 / 4
+point	10 / 3
+comma	10 / 3
+point	7 - 10
+comma	7 - 10
+point	-5 + 2
+comma	-5 + 2
+point	2^10
+comma	2^10
+point	2 ^ 3 ^ 2
+comma	2 ^ 3 ^ 2
+point	-2^2
+comma	-2^2
+point	1/3
+comma	1/3
+point	0.1 + 0.2
+comma	0,1 + 0,2
+point	1e3
+comma	1e3
+point	1.5e-3 * 2
+comma	1,5e-3 * 2
+point	1,000 + 1
+point	5 300
+comma	5 300
+point	5 300 in sci
+comma	5 300 in sci
+point	1234567 in sci
+comma	1234567 in sci
+point	123456789 * 1000
+comma	123456789 * 1000
+point	1/0
+comma	1/0
+point	0/0
+comma	0/0
+point	10 mod 3
+comma	10 mod 3
+point	-10 mod 3
+comma	-10 mod 3
+point	8 times 9
+comma	8 times 9
+point	6 (3)
+comma	6 (3)
+point	(2)(3)
+comma	(2)(3)
+point	2(3+1)
+comma	2(3+1)
+point	3 plus 4
+comma	3 plus 4
+point	10 minus 4
+comma	10 minus 4
+point	3 multiplied by 4
+comma	3 multiplied by 4
+point	12 divide by 4
+comma	12 divide by 4
+point	12 divide 4
+comma	12 divide 4
+point	12 mul 2
+comma	12 mul 2
+point	5 and 3
+comma	5 and 3
+point	5 with 3
+comma	5 with 3
+point	10 without 3
+comma	10 without 3
+point	10 subtract 3
+comma	10 subtract 3
+point	2 x 3
+comma	2 x 3
+point	12 & 10
+comma	12 & 10
+point	12 | 3
+comma	12 | 3
+point	12 xor 10
+comma	12 xor 10
+point	1 << 4
+comma	1 << 4
+point	256 >> 2
+comma	256 >> 2
+point	0b110111011
+comma	0b110111011
+point	0o1435343 in hex
+comma	0o1435343 in hex
+point	0x1F
+comma	0x1F
+point	0xff + 1
+comma	0xff + 1
+point	255 in hex
+comma	255 in hex
+point	255 in binary
+comma	255 in binary
+point	255 in octal
+comma	255 in octal
+point	10 in bin
+comma	10 in bin
+point	0b1010 + 0x10
+comma	0b1010 + 0x10
+point	0x10 + 0b1010
+comma	0x10 + 0b1010
+point	255 in oct
+comma	255 in oct
+point	10% of 200
+comma	10% of 200
+point	20% of $10
+comma	20% of $10
+point	5% on $30
+comma	5% on $30
+point	6% off 40 EUR
+comma	6% off 40 EUR
+point	$10 - 40%
+comma	$10 - 40%
+point	100 + 10%
+comma	100 + 10%
+point	100 - 10%
+comma	100 - 10%
+point	100 * 10%
+comma	100 * 10%
+point	50 as a % of 100
+comma	50 as a % of 100
+point	$50 as a % of $100
+comma	$50 as a % of $100
+point	$70 as a % on $20
+comma	$70 as a % on $20
+point	$20 as a % off $70
+comma	$20 as a % off $70
+point	5% of what is 6 EUR
+comma	5% of what is 6 EUR
+point	5% on what is 6 EUR
+comma	5% on what is 6 EUR
+point	5% off what is 6 EUR
+comma	5% off what is 6 EUR
+point	20% off 50
+comma	20% off 50
+point	10%
+comma	10%
+point	10% + 5%
+comma	10% + 5%
+point	$2k
+comma	$2k
+point	2M eur
+comma	2M eur
+point	2 million
+comma	2 million
+point	3 billion
+comma	3 billion
+point	5 thousand
+comma	5 thousand
+point	2k + 1
+comma	2k + 1
+point	1.5M
+comma	1,5M
+point	x = 5
+comma	x = 5
+point	v = $20
+comma	v = $20
+point	v2 = 5%
+comma	v2 = 5%
+point	pi
+comma	pi
+point	e
+comma	e
+point	pi * 2
+comma	pi * 2
+point	2 pi
+comma	2 pi
+point	sqrt 16
+comma	sqrt 16
+point	sqrt(16)
+comma	sqrt(16)
+point	cbrt 8
+comma	cbrt 8
+point	root 2 (8)
+comma	root 2 (8)
+point	root 3 (27)
+comma	root 3 (27)
+point	abs(-4)
+comma	abs(-4)
+point	log 2 (10)
+comma	log 2 (10)
+point	log 100
+comma	log 100
+point	ln 3
+comma	ln 3
+point	fact 5
+comma	fact 5
+point	5!
+comma	5!
+point	round 3.45
+comma	round 3,45
+point	round 3.5
+comma	round 3,5
+point	ceil 3.76
+comma	ceil 3,76
+point	floor 2.56
+comma	floor 2,56
+point	sin 45°
+comma	sin 45°
+point	sin(30°)
+comma	sin(30°)
+point	sin 30
+comma	sin 30
+point	sin(pi/2)
+comma	sin(pi/2)
+point	cos 3.45
+comma	cos 3,45
+point	cos 60°
+comma	cos 60°
+point	tan 8
+comma	tan 8
+point	tan 45°
+comma	tan 45°
+point	arcsin 30
+comma	arcsin 30
+point	arcsin 0.5
+comma	arcsin 0,5
+point	arccos 85
+comma	arccos 85
+point	arctan 9
+comma	arctan 9
+point	arctan 1
+comma	arctan 1
+point	sinh 3
+comma	sinh 3
+point	cosh 9
+comma	cosh 9
+point	tanh 11
+comma	tanh 11
+point	fromunix(1446587186)
+comma	fromunix(1446587186)
+point	1 inch in cm
+comma	1 inch in cm
+point	1 meter 20 cm
+comma	1 meter 20 cm
+point	1 meter 20 cm in cm
+comma	1 meter 20 cm in cm
+point	5 km in miles
+comma	5 km in miles
+point	5 miles in km
+comma	5 miles in km
+point	3 feet in m
+comma	3 feet in m
+point	1 yard in feet
+comma	1 yard in feet
+point	1 mile in feet
+comma	1 mile in feet
+point	1 nautical mile in km
+comma	1 nautical mile in km
+point	1 league in km
+comma	1 league in km
+point	1 furlong in m
+comma	1 furlong in m
+point	1 hand in cm
+comma	1 hand in cm
+point	1 mil in mm
+comma	1 mil in mm
+point	10 cm + 1 m
+comma	10 cm + 1 m
+point	1 m + 10 cm
+comma	1 m + 10 cm
+point	2 picometers
+comma	2 picometers
+point	1 mm
+comma	1 mm
+point	6 ft 2 in in cm
+comma	6 ft 2 in in cm
+point	20 sq cm
+comma	20 sq cm
+point	30 square inches
+comma	30 square inches
+point	11 sqm
+comma	11 sqm
+point	1 hectare in acres
+comma	1 hectare in acres
+point	1 acre in sqm
+comma	1 acre in sqm
+point	1 are in sq m
+comma	1 are in sq m
+point	20 cu cm
+comma	20 cu cm
+point	30 cubic inches
+comma	30 cubic inches
+point	11 cbm
+comma	11 cbm
+point	1 gallon in liters
+comma	1 gallon in liters
+point	1 liter in cups
+comma	1 liter in cups
+point	2 pints in quarts
+comma	2 pints in quarts
+point	1 tablespoon in teaspoons
+comma	1 tablespoon in teaspoons
+point	1 cup in ml
+comma	1 cup in ml
+point	5 kg in pounds
+comma	5 kg in pounds
+point	1 pound in grams
+comma	1 pound in grams
+point	1 stone in kg
+comma	1 stone in kg
+point	1 ounce in grams
+comma	1 ounce in grams
+point	1 carat in grams
+comma	1 carat in grams
+point	1 tonne in kg
+comma	1 tonne in kg
+point	1 centner in kg
+comma	1 centner in kg
+point	0 °C in °F
+comma	0 °C in °F
+point	100 celsius in fahrenheit
+comma	100 celsius in fahrenheit
+point	32 F in C
+comma	32 F in C
+point	0 K in C
+comma	0 K in C
+point	20 C + 5 C
+comma	20 C + 5 C
+point	180° in radians
+comma	180° in radians
+point	pi radians in degrees
+comma	pi radians in degrees
+point	1 rad in deg
+comma	1 rad in deg
+point	5 GB in MB
+comma	5 GB in MB
+point	1 GiB in MiB
+comma	1 GiB in MiB
+point	8 bits in bytes
+comma	8 bits in bytes
+point	1 KB in bytes
+comma	1 KB in bytes
+point	1 kB in bytes
+comma	1 kB in bytes
+point	3 GB
+comma	3 GB
+point	12 pt in px
+comma	12 pt in px
+point	1 inch in px
+comma	1 inch in px
+point	1 cm in px
+comma	1 cm in px
+point	1.2 em in px
+comma	1,2 em in px
+point	16 px in em
+comma	16 px in em
+point	1 hour in minutes
+comma	1 hour in minutes
+point	90 minutes in hours
+comma	90 minutes in hours
+point	round(1 month in days)
+comma	round(1 month in days)
+point	1 year in days
+comma	1 year in days
+point	1 week in days
+comma	1 week in days
+point	2 days in hours
+comma	2 days in hours
+point	3600 seconds in hours
+comma	3600 seconds in hours
+point	1 day + 3 hours
+comma	1 day + 3 hours
+point	100 km/h in mph
+comma	100 km/h in mph
+point	60 mph in km/h
+comma	60 mph in km/h
+point	10 m/s in km/h
+comma	10 m/s in km/h
+point	$30 in Euro
+comma	$30 in Euro
+point	$30 in EUR
+comma	$30 in EUR
+point	$30 CAD + 5 USD - 7EUR
+comma	$30 CAD + 5 USD - 7EUR
+point	10 USD + 5 EUR
+comma	10 USD + 5 EUR
+point	5 EUR + 10 USD
+comma	5 EUR + 10 USD
+point	100 RUB in USD
+comma	100 RUB in USD
+point	€10
+comma	€10
+point	£5 in $
+comma	£5 in $
+point	10 roubles
+comma	10 roubles
+point	1 BTC in USD
+comma	1 BTC in USD
+point	100 JPY in USD
+comma	100 JPY in USD
+point	$10 * 3
+comma	$10 * 3
+point	$10 / $2
+comma	$10 / $2
+point	$10 / 2
+comma	$10 / 2
+point	today
+comma	today
+point	now
+comma	now
+point	time
+comma	time
+point	today + 3 days
+comma	today + 3 days
+point	today + 1 week
+comma	today + 1 week
+point	tomorrow
+comma	tomorrow
+point	yesterday
+comma	yesterday
+point	PST time
+comma	PST time
+point	New York time
+comma	New York time
+point	Time in Madrid
+comma	Time in Madrid
+point	2:30 pm HKT in Berlin
+comma	2:30 pm HKT in Berlin
+point	3pm in UTC
+comma	3pm in UTC
+point	$275 for the "Model 227"
+comma	$275 for the "Model 227"
+point	Price: $11 + $34.45
+comma	Price: $11 + $34,45
+point	Cost: $20 + 56 EUR
+comma	Cost: $20 + 56 EUR
+point	Line 1: $10
+comma	Line 1: $10
+point	2 + 2 // comment
+comma	2 + 2 // comment
+point	prev
+comma	prev
+point	sum
+comma	sum
+point	total
+comma	total
+point	average
+comma	average
+point	avg
+comma	avg
+point	hello
+comma	hello
+point	half of 30
+comma	half of 30
+point	two plus two
+comma	two plus two
+point	  2 + 2  
+comma	  2 + 2  
+point	2+
+comma	2+
+point	2 +
+comma	2 +
+point	(2+3
+comma	(2+3
+point	2 + (3
+comma	2 + (3
+point	empty
+comma	empty
+point	10 / 765
+comma	10 / 765
+point	(549 / 815)
+comma	(549 / 815)
+point	(585 - 1.644) * 3.915
+comma	(585 - 1,644) * 3,915
+point	674
+comma	674
+point	((839.5 / 503) * (969.5 * 414)) + (509 + 487)
+comma	((839,5 / 503) * (969,5 * 414)) + (509 + 487)
+point	(603 - 19)
+comma	(603 - 19)
+point	(177 - 4.462) * (65.46 / 295)
+comma	(177 - 4,462) * (65,46 / 295)
+point	84.29 + 650
+comma	84,29 + 650
+point	18
+comma	18
+point	((9.1 * 94) * (61.66 - 182)) + (7.055 + 3.54)
+comma	((9,1 * 94) * (61,66 - 182)) + (7,055 + 3,54)
+point	((127 + 8) - (473 - 129))
+comma	((127 + 8) - (473 - 129))
+point	1
+comma	1
+point	((696 * 498.6) * 800)
+comma	((696 * 498,6) * 800)
+point	857
+comma	857
+point	551
+comma	551
+point	(88.78 + (634 * 640.2)) * (675 + (90.58 - 3.67))
+comma	(88,78 + (634 * 640,2)) * (675 + (90,58 - 3,67))
+point	((17 - 895) - (485 * 6)) + ((52.11 / 2.507) + (3 / 2.609))
+comma	((17 - 895) - (485 * 6)) + ((52,11 / 2,507) + (3 / 2,609))
+point	(12 / 86.86) + (423 - 11)
+comma	(12 / 86,86) + (423 - 11)
+point	419 * 3
+comma	419 * 3
+point	156
+comma	156
+point	(445 * 824.8) / (3.525 / 493)
+comma	(445 * 824,8) / (3,525 / 493)
+point	(74.02 + 13)
+comma	(74,02 + 13)
+point	485 + (903 - 691)
+comma	485 + (903 - 691)
+point	((30.37 - 157) - 0) + 25
+comma	((30,37 - 157) - 0) + 25
+point	719
+comma	719
+point	177 - 532
+comma	177 - 532
+point	206
+comma	206
+point	842
+comma	842
+point	(410 - 892) / 10
+comma	(410 - 892) / 10
+point	(208 - 795)
+comma	(208 - 795)
+point	86.54 + 3
+comma	86,54 + 3
+point	(877 / 12)
+comma	(877 / 12)
+point	(811 - 294) - (434 * 4.811)
+comma	(811 - 294) - (434 * 4,811)
+point	129 + 257
+comma	129 + 257
+point	516 + 15
+comma	516 + 15
+point	3.331
+comma	3,331
+point	(586.4 / 3.466)
+comma	(586,4 / 3,466)
+point	0.996 - 2.922
+comma	0,996 - 2,922
+point	852 * 66.21
+comma	852 * 66,21
+point	(799.2 - 679.6)
+comma	(799,2 - 679,6)
+point	((791.3 - 413) / (108.9 * 12)) - 617
+comma	((791,3 - 413) / (108,9 * 12)) - 617
+point	(513 - (176 * 531))
+comma	(513 - (176 * 531))
+point	3.418 / ((449 * 397) * (663 + 740))
+comma	3,418 / ((449 * 397) * (663 + 740))
+point	(760 * (481 - 870)) * ((385 - 642) + (583 / 812))
+comma	(760 * (481 - 870)) * ((385 - 642) + (583 / 812))
+point	107.7 - ((164 * 281) - 356)
+comma	107,7 - ((164 * 281) - 356)
+point	((129 - 16) * 7.131)
+comma	((129 - 16) * 7,131)
+point	98.89
+comma	98,89
+point	(32 - 951)
+comma	(32 - 951)
+point	721
+comma	721
+point	346
+comma	346
+point	656
+comma	656
+point	327
+comma	327
+point	(489.2 - 627) * (2 * 45.95)
+comma	(489,2 - 627) * (2 * 45,95)
+point	677
+comma	677
+point	960 + (689 - (763 + 702))
+comma	960 + (689 - (763 + 702))
+point	((928.8 + 811) - 72)
+comma	((928,8 + 811) - 72)
+point	329
+comma	329
+point	15
+comma	15
+point	949 + 48.65
+comma	949 + 48,65
+point	505
+comma	505
+point	651
+comma	651
+point	535 * (102.1 + (1.238 + 976.9))
+comma	535 * (102,1 + (1,238 + 976,9))
+point	197 + 635
+comma	197 + 635
+point	((142 + (981 - 919)) + (8.98 + 472))
+comma	((142 + (981 - 919)) + (8,98 + 472))
+point	590.6 / 34
+comma	590,6 / 34
+point	105
+comma	105
+point	(115 / 807)
+comma	(115 / 807)
+point	16 * 464
+comma	16 * 464
+point	(618 * 951)
+comma	(618 * 951)
+point	(14 + 366)
+comma	(14 + 366)
+point	12
+comma	12
+point	(83.06 + (872 + 400)) + ((293 * 15) / (3.548 * 492))
+comma	(83,06 + (872 + 400)) + ((293 * 15) / (3,548 * 492))
+point	(674 - 30.91) - (55 / 6.545)
+comma	(674 - 30,91) - (55 / 6,545)
+point	((675 + 493) / (654.2 * 5.082))
+comma	((675 + 493) / (654,2 * 5,082))
+point	9.316
+comma	9,316
+point	9.558 * 10
+comma	9,558 * 10
+point	6
+comma	6
+point	853
+comma	853
+point	((12 - 6.275) - (842.6 + 397)) / ((368 * 855.1) + (3 / 677))
+comma	((12 - 6,275) - (842,6 + 397)) / ((368 * 855,1) + (3 / 677))
+point	525 + 332
+comma	525 + 332
+point	(59.06 + 327) * 204
+comma	(59,06 + 327) * 204
+point	(4.824 - 529.7) * (870 * 730)
+comma	(4,824 - 529,7) * (870 * 730)
+point	(((9.685 - 7) + (28.7 * 410)) * ((384 - 5) * (78 - 14)))
+comma	(((9,685 - 7) + (28,7 * 410)) * ((384 - 5) * (78 - 14)))
+point	(888 * 567) / 113
+comma	(888 * 567) / 113
+point	123.3
+comma	123,3
+point	924
+comma	924
+point	(39.61 + 15)
+comma	(39,61 + 15)
+point	(899 * 723) * 1
+comma	(899 * 723) * 1
+point	564.7 + (47 - 331.2)
+comma	564,7 + (47 - 331,2)
+point	(40.78 * 493)
+comma	(40,78 * 493)
+point	(366 * 1.582)
+comma	(366 * 1,582)
+point	614
+comma	614
+point	667 * 607
+comma	667 * 607
+point	753 / 2.076
+comma	753 / 2,076
+point	((305 + 558) + (218 / 10))
+comma	((305 + 558) + (218 / 10))
+point	16 * 2
+comma	16 * 2
+point	(616 - (76.1 + 446))
+comma	(616 - (76,1 + 446))
+point	(830 - 9)
+comma	(830 - 9)
+point	(799 * 12)
+comma	(799 * 12)
+point	(147 - ((4.086 / 887) + (703 * 3.729)))
+comma	(147 - ((4,086 / 887) + (703 * 3,729)))
+point	626 - 6.648
+comma	626 - 6,648
+point	((8 * 20.71) + 2.549)
+comma	((8 * 20,71) + 2,549)
+point	381.2
+comma	381,2
+point	(12 * 78.93)
+comma	(12 * 78,93)
+point	((731.5 / 218) + (202.8 * 58.76))
+comma	((731,5 / 218) + (202,8 * 58,76))
+point	1.142 / 19
+comma	1,142 / 19
+point	(287 * 174)
+comma	(287 * 174)
+point	220 - 501.6
+comma	220 - 501,6
+point	(203 + 6) + (6.912 - 56.86)
+comma	(203 + 6) + (6,912 - 56,86)
+point	255 + ((937 * 468.3) + (777.6 + 6))
+comma	255 + ((937 * 468,3) + (777,6 + 6))
+point	94.55 - (49.91 * 266)
+comma	94,55 - (49,91 * 266)
+point	(478 - 38) * (712 / 828)
+comma	(478 - 38) * (712 / 828)
+point	(2 / 14) + (315 + 983)
+comma	(2 / 14) + (315 + 983)
+point	17
+comma	17
+point	(376 / 225) / 524
+comma	(376 / 225) / 524
+point	845 * 145
+comma	845 * 145
+point	(852 - 2.565)
+comma	(852 - 2,565)
+point	((137.8 - 629) - (67.16 - 4.877)) * ((419 * 358) + (428 - 22.18))
+comma	((137,8 - 629) - (67,16 - 4,877)) * ((419 * 358) + (428 - 22,18))
+point	(660 - 759.1) + (421 / 8.1)
+comma	(660 - 759,1) + (421 / 8,1)
+point	491
+comma	491
+point	405
+comma	405
+point	((237 * 990) * (378 * 32.01)) / 5.03
+comma	((237 * 990) * (378 * 32,01)) / 5,03
+point	428
+comma	428
+point	965 - 869
+comma	965 - 869
+point	((678 / 562) + (146 * 727))
+comma	((678 / 562) + (146 * 727))
+point	(179 - 592)
+comma	(179 - 592)
+point	5.931 - 799
+comma	5,931 - 799
+point	(8 * ((251 / 20.42) - (14.86 * 380)))
+comma	(8 * ((251 / 20,42) - (14,86 * 380)))
+point	(10 * 605.1) + 557
+comma	(10 * 605,1) + 557
+point	972
+comma	972
+point	(717 / 40.6) / 419
+comma	(717 / 40,6) / 419
+point	15 * 984
+comma	15 * 984
+point	((38 + 110) + (605 * 23.39)) - (606 - (12 + 685))
+comma	((38 + 110) + (605 * 23,39)) - (606 - (12 + 685))
+point	533
+comma	533
+point	(13 - 111) - (7 - 34.92)
+comma	(13 - 111) - (7 - 34,92)
+point	6.873
+comma	6,873
+point	(7 / 138)
+comma	(7 / 138)
+point	552.3
+comma	552,3
+point	76.49
+comma	76,49
+point	266.3 * 1.854
+comma	266,3 * 1,854
+point	(0.583 - 951) - (89 / 74)
+comma	(0,583 - 951) - (89 / 74)
+point	(722.3 / 20) * 93.69
+comma	(722,3 / 20) * 93,69
+point	94.46
+comma	94,46
+point	233
+comma	233
+point	1 - 970
+comma	1 - 970
+point	267 * ((659 - 7) + (612 - 3))
+comma	267 * ((659 - 7) + (612 - 3))
+point	((745 - 466.1) * 345) + ((548 * 769) + 4.821)
+comma	((745 - 466,1) * 345) + ((548 * 769) + 4,821)
+point	996.8 - 81.55
+comma	996,8 - 81,55
+point	((426 * 7) * (22 - 792)) + ((264.2 - 914.7) + (195 - 19))
+comma	((426 * 7) * (22 - 792)) + ((264,2 - 914,7) + (195 - 19))
+point	849.8
+comma	849,8
+point	4.38 + 527
+comma	4,38 + 527
+point	(593 / 224)
+comma	(593 / 224)
+point	(466.9 * 5)
+comma	(466,9 * 5)
+point	3
+comma	3
+point	((86.3 + 978) + 16)
+comma	((86,3 + 978) + 16)
+point	88
+comma	88
+point	19
+comma	19
+point	(712 * 9.059)
+comma	(712 * 9,059)
+point	6.114 * 2.89
+comma	6,114 * 2,89
+point	(3.613 / ((16 - 590) / (380 - 5)))
+comma	(3,613 / ((16 - 590) / (380 - 5)))
+point	(240 + (38.34 * 834)) * ((8.832 * 5) - (236.7 + 7.623))
+comma	(240 + (38,34 * 834)) * ((8,832 * 5) - (236,7 + 7,623))
+point	441 * (576 - 19)
+comma	441 * (576 - 19)
+point	7.611 + (6.085 * 342)
+comma	7,611 + (6,085 * 342)
+point	(32.91 + 702) + 878
+comma	(32,91 + 702) + 878
+point	628 * 10
+comma	628 * 10
+point	137 + 14
+comma	137 + 14
+point	795
+comma	795
+point	((345 * 14) * (330 + 12))
+comma	((345 * 14) * (330 + 12))
+point	(((991 - 837) + (62.78 + 560)) * ((661 + 7.782) * 3.253))
+comma	(((991 - 837) + (62,78 + 560)) * ((661 + 7,782) * 3,253))
+point	((12 - 19) * (103 - 823))
+comma	((12 - 19) * (103 - 823))
+point	453
+comma	453
+point	438 * 0.207
+comma	438 * 0,207
+point	((200 + 768.8) / 40.04) - 678
+comma	((200 + 768,8) / 40,04) - 678
+point	32.8 + 20
+comma	32,8 + 20
+point	17 + 412
+comma	17 + 412
+point	((876.4 * 502) - (3.26 / 11)) + ((25.73 - 295) * (321 / 11))
+comma	((876,4 * 502) - (3,26 / 11)) + ((25,73 - 295) * (321 / 11))
+point	(10 + 4.94) + (217 * 555)
+comma	(10 + 4,94) + (217 * 555)
+point	1 - 645
+comma	1 - 645
+point	(51 / 258) / (973 * 373)
+comma	(51 / 258) / (973 * 373)
+point	235
+comma	235
+point	(866 / 713)
+comma	(866 / 713)
+point	((4 / 473) * 909)
+comma	((4 / 473) * 909)
+point	3.158 * (914 * (139 * 4.666))
+comma	3,158 * (914 * (139 * 4,666))
+point	(5.47 * 677)
+comma	(5,47 * 677)
+point	(5 * 823)
+comma	(5 * 823)
+point	(695 * 446) - (980 + 585.4)
+comma	(695 * 446) - (980 + 585,4)
+point	872 * 800
+comma	872 * 800
+point	889 * 695
+comma	889 * 695
+point	21
+comma	21
+point	857 + 588.3
+comma	857 + 588,3
+point	8.931 + (577 * 707)
+comma	8,931 + (577 * 707)
+point	158
+comma	158
+point	(5 - 904) - (3.038 * 940)
+comma	(5 - 904) - (3,038 * 940)
+point	587 + (263 * 609)
+comma	587 + (263 * 609)
+point	(342 * 527) - (176 + 445)
+comma	(342 * 527) - (176 + 445)
+point	926 * 65
+comma	926 * 65
+point	6 * 0
+comma	6 * 0
+point	433 - (5.229 * 852)
+comma	433 - (5,229 * 852)
+point	(22 - 4) + (108 * 835)
+comma	(22 - 4) + (108 * 835)
+point	5.035
+comma	5,035
+point	140
+comma	140
+point	(2.331 * (3 * 57.07)) + 1.048
+comma	(2,331 * (3 * 57,07)) + 1,048
+point	(154 + 247) - 1.755
+comma	(154 + 247) - 1,755
+point	7 * 562
+comma	7 * 562
+point	78
+comma	78
+point	865 + 66.56
+comma	865 + 66,56
+point	8.501 - 246
+comma	8,501 - 246
+point	20.24 + 1.966
+comma	20,24 + 1,966
+point	((17 + 958) - (243 + 5)) / (15 * 10)
+comma	((17 + 958) - (243 + 5)) / (15 * 10)
+point	703
+comma	703
+point	668
+comma	668
+point	359
+comma	359
+point	(98.88 * 183) - (130.6 + 14)
+comma	(98,88 * 183) - (130,6 + 14)
+point	487 + 52.16
+comma	487 + 52,16
+point	(330 / 588) * (173 - 42.2)
+comma	(330 / 588) * (173 - 42,2)
+point	557
+comma	557
+point	16
+comma	16
+point	(430 + ((8.693 + 581.1) + (6.188 + 341)))
+comma	(430 + ((8,693 + 581,1) + (6,188 + 341)))
+point	738
+comma	738
+point	13 * 495
+comma	13 * 495
+point	9.295
+comma	9,295
+point	(306 + 772) / 624
+comma	(306 + 772) / 624
+point	((58 + (9 - 46.36)) + ((34.88 - 309) - (693 + 355)))
+comma	((58 + (9 - 46,36)) + ((34,88 - 309) - (693 + 355)))
+point	723
+comma	723
+point	((16 - 96.75) + (92.31 + 56.96)) + ((527 * 683) + 985.9)
+comma	((16 - 96,75) + (92,31 + 56,96)) + ((527 * 683) + 985,9)
+point	(569 * ((53.39 / 730) * 82))
+comma	(569 * ((53,39 / 730) * 82))
+point	(3.641 - 505) - 291
+comma	(3,641 - 505) - 291
+point	497
+comma	497
+point	9 * (53 - 47.8)
+comma	9 * (53 - 47,8)
+point	10.12
+comma	10,12
+point	995
+comma	995
+point	(9.755 + 69.41) - (164.7 - 475)
+comma	(9,755 + 69,41) - (164,7 - 475)
+point	(3 + 912) / (818.2 / 484)
+comma	(3 + 912) / (818,2 / 484)
+point	815
+comma	815
+point	43 + 466
+comma	43 + 466
+point	1.39
+comma	1,39
+point	(529 + 898) + (194 / 978)
+comma	(529 + 898) + (194 / 978)
+point	361 - 979
+comma	361 - 979
+point	41.85
+comma	41,85
+point	(8.757 + 430) * 37.36
+comma	(8,757 + 430) * 37,36
+point	463 + 16
+comma	463 + 16
+point	525 / 583
+comma	525 / 583
+point	(728 / 400) - 540
+comma	(728 / 400) - 540
+point	927.9 * (170 * 973)
+comma	927,9 * (170 * 973)
+point	((120 / 253) + (471 * 310))
+comma	((120 / 253) + (471 * 310))
+point	55.12 - (7 + 198)
+comma	55,12 - (7 + 198)
+point	892
+comma	892
+point	((439.8 + 70.33) * (2.161 + 9)) - 524
+comma	((439,8 + 70,33) * (2,161 + 9)) - 524
+point	((74.19 / 99) + (86 + 82)) - 693
+comma	((74,19 / 99) + (86 + 82)) - 693
+point	((325 - 556) * (694 - 75.96)) + ((526 + 15.39) / (557 - 463.5))
+comma	((325 - 556) * (694 - 75,96)) + ((526 + 15,39) / (557 - 463,5))
+point	297 * ((986 - 270) * (136 * 700))
+comma	297 * ((986 - 270) * (136 * 700))
+point	(6 / 214) + (597 - 432)
+comma	(6 / 214) + (597 - 432)
+point	683
+comma	683
+point	((369 - 719) / (660.5 * 482)) * (553.7 * (563 - 12))
+comma	((369 - 719) / (660,5 * 482)) * (553,7 * (563 - 12))
+point	852
+comma	852
+point	8
+comma	8
+point	694 - 761
+comma	694 - 761
+point	183 * (846 / (625 * 29))
+comma	183 * (846 / (625 * 29))
+point	956.2
+comma	956,2
+point	12.29
+comma	12,29
+point	208 - 316.8
+comma	208 - 316,8
+point	259
+comma	259
+point	((468 - 8) * (667 - 3)) + (7 - (12 * 127))
+comma	((468 - 8) * (667 - 3)) + (7 - (12 * 127))
+point	(777 - 814) / (825 / 13)
+comma	(777 - 814) / (825 / 13)
+point	514
+comma	514
+point	(543 * 141) + 576
+comma	(543 * 141) + 576
+point	9.886
+comma	9,886
+point	73
+comma	73
+point	15 * ((472 * 741) + (61.71 / 108))
+comma	15 * ((472 * 741) + (61,71 / 108))
+point	22 + 19
+comma	22 + 19
+point	((153 * 324) - 5.32) - (378 - (522 * 250.4))
+comma	((153 * 324) - 5,32) - (378 - (522 * 250,4))
+point	70 - 0.933
+comma	70 - 0,933
+point	(311 + 7.024)
+comma	(311 + 7,024)
+point	376 * 962
+comma	376 * 962
+point	10 * 5.557
+comma	10 * 5,557
+point	901.6
+comma	901,6
+point	8.478
+comma	8,478
+point	211
+comma	211
+point	(714 * ((864 - 117) * 0.344))
+comma	(714 * ((864 - 117) * 0,344))
+point	728 / 4.483
+comma	728 / 4,483
+point	((640 + 454) - 319) + ((2 / 722) * (58.05 * 751))
+comma	((640 + 454) - 319) + ((2 / 722) * (58,05 * 751))
+point	((40 * 64.51) + (9.044 - 59.57)) / ((3 * 838) + (552 * 1.344))
+comma	((40 * 64,51) + (9,044 - 59,57)) / ((3 * 838) + (552 * 1,344))
+point	7.94
+comma	7,94
+point	(284 * 497) - 481
+comma	(284 * 497) - 481
+point	87.23 / ((170 / 8.16) - 19)
+comma	87,23 / ((170 / 8,16) - 19)
+point	(966.5 * 231) / (9 * 10)
+comma	(966,5 * 231) / (9 * 10)
+point	(13 * 767) - (826 / 307)
+comma	(13 * 767) - (826 / 307)
+point	((11 + 2.858) * 328)
+comma	((11 + 2,858) * 328)
+point	((637 + 84) - (884 - 112)) - 300
+comma	((637 + 84) - (884 - 112)) - 300
+point	3.793 - 620
+comma	3,793 - 620
+point	249
+comma	249
+point	4.195 + 43.81
+comma	4,195 + 43,81
+point	(440 * ((27 + 17) * (12 + 419)))
+comma	(440 * ((27 + 17) * (12 + 419)))
+point	(968 + 138)
+comma	(968 + 138)
+point	11 * ((762 + 717) - (46 * 29.63))
+comma	11 * ((762 + 717) - (46 * 29,63))
+point	(106 + (246.9 + (0.607 * 990)))
+comma	(106 + (246,9 + (0,607 * 990)))
+point	625 + 198.3
+comma	625 + 198,3
+point	(901 + (154.1 / 17))
+comma	(901 + (154,1 / 17))
+point	4.05
+comma	4,05
+point	(178 + 66.65) - 1.633
+comma	(178 + 66,65) - 1,633
+point	6.85 * 9.88
+comma	6,85 * 9,88
+point	(7 - (5.188 / 918.2))
+comma	(7 - (5,188 / 918,2))
+point	(619.8 / 20) - (904.6 - 576)
+comma	(619,8 / 20) - (904,6 - 576)
+point	377
+comma	377
+point	718 - 14
+comma	718 - 14
+point	4.768 + ((98.66 * 767) + (610 * 92.35))
+comma	4,768 + ((98,66 * 767) + (610 * 92,35))
+point	547 - ((861 - 14) - 749)
+comma	547 - ((861 - 14) - 749)
+point	(12.31 / 324.9) + ((555 + 12) * (535 + 7.35))
+comma	(12,31 / 324,9) + ((555 + 12) * (535 + 7,35))
+point	350 - 590
+comma	350 - 590
+point	158 + (276 + 9)
+comma	158 + (276 + 9)
+point	222.3
+comma	222,3
+point	((615.8 - 3.254) / (6.691 - 82)) * 6.25
+comma	((615,8 - 3,254) / (6,691 - 82)) * 6,25
+point	6.012
+comma	6,012
+point	204 * 683
+comma	204 * 683
+point	11
+comma	11
+point	296 + 10
+comma	296 + 10
+point	607
+comma	607
+point	(31 * 0.977) * 832
+comma	(31 * 0,977) * 832
+point	107
+comma	107
+point	52.93
+comma	52,93
+point	74.48
+comma	74,48
+point	509
+comma	509
+point	(299.3 + (8.261 + 1.661))
+comma	(299,3 + (8,261 + 1,661))
+point	(63 - (924 - 9.105)) + ((366 / 18) + 26)
+comma	(63 - (924 - 9,105)) + ((366 / 18) + 26)
+point	((19.63 + 925) + (780 / 298)) + 5.64
+comma	((19,63 + 925) + (780 / 298)) + 5,64
+point	254
+comma	254
+point	646
+comma	646
+point	9 + ((101 / 174) + 135)
+comma	9 + ((101 / 174) + 135)
+point	(((23.88 - 646.6) + (243 * 451)) + 1.847)
+comma	(((23,88 - 646,6) + (243 * 451)) + 1,847)
+point	(549 + 660) + (15 * 13)
+comma	(549 + 660) + (15 * 13)
+point	64
+comma	64
+point	391.5 + 15
+comma	391,5 + 15
+point	((259 + 528.6) + (455 + 364))
+comma	((259 + 528,6) + (455 + 364))
+point	671 + 907
+comma	671 + 907
+point	8.637 / (35 - 41)
+comma	8,637 / (35 - 41)
+point	9.764
+comma	9,764
+point	6.689 + 20
+comma	6,689 + 20
+point	(186 / 20)
+comma	(186 / 20)
+point	273 - 213
+comma	273 - 213
+point	579
+comma	579
+point	5.86
+comma	5,86
+point	673
+comma	673
+point	(911 * (7 + 4)) + ((5.588 + 59.25) / (119 - 924.6))
+comma	(911 * (7 + 4)) + ((5,588 + 59,25) / (119 - 924,6))
+point	((15 - 550) * 594)
+comma	((15 - 550) * 594)
+point	691
+comma	691
+point	(1.795 + 691) * 953
+comma	(1,795 + 691) * 953
+point	20
+comma	20
+point	((541 - 58) * (76.94 + 56.25))
+comma	((541 - 58) * (76,94 + 56,25))
+point	(20 - 0.324) - (8 - 6)
+comma	(20 - 0,324) - (8 - 6)
+point	((9.381 - 771) + (237 + 635)) / 355
+comma	((9,381 - 771) + (237 + 635)) / 355
+point	(923 + 389)
+comma	(923 + 389)
+point	41.35
+comma	41,35
+point	(5.02 + 541) - 918.4
+comma	(5,02 + 541) - 918,4
+point	98.6
+comma	98,6
+point	7 + 367
+comma	7 + 367
+point	(383 - 27.87)
+comma	(383 - 27,87)
+point	((604 - (14 - 879)) * ((770 * 483) - 121))
+comma	((604 - (14 - 879)) * ((770 * 483) - 121))
+point	(4.273 / 0.286)
+comma	(4,273 / 0,286)
+point	3.838
+comma	3,838
+point	((2.54 / (520 - 408)) - 703.9)
+comma	((2,54 / (520 - 408)) - 703,9)
+point	(349 * 926.1) * (650 * 920)
+comma	(349 * 926,1) * (650 * 920)
+point	7
+comma	7
+point	(9.013 + ((163 * 20) + (773 * 557)))
+comma	(9,013 + ((163 * 20) + (773 * 557)))
+point	348 - 883
+comma	348 - 883
+point	44.78
+comma	44,78
+point	((69.6 + 921.6) / (170 * 346)) / 7.36
+comma	((69,6 + 921,6) / (170 * 346)) / 7,36
+point	85.24 * 205
+comma	85,24 * 205
+point	166.6 + 17
+comma	166,6 + 17
+point	(164 - 27)
+comma	(164 - 27)
+point	755.1
+comma	755,1
+point	292
+comma	292
+point	239.6 + 435
+comma	239,6 + 435
+point	580 + (451 / 5.976)
+comma	580 + (451 / 5,976)
+point	(((512 / 798) + (8 + 315)) + (766 * (107 + 2.734)))
+comma	(((512 / 798) + (8 + 315)) + (766 * (107 + 2,734)))
+point	87.55
+comma	87,55
+point	932
+comma	932
+point	(10 + (1.838 * 4.59)) - ((141 + 387) + (8.425 + 840.3))
+comma	(10 + (1,838 * 4,59)) - ((141 + 387) + (8,425 + 840,3))
+point	(17 + 744) * 8
+comma	(17 + 744) * 8
+point	(174 - (637 * 379)) - ((807 - 9.413) / (834 / 269.1))
+comma	(174 - (637 * 379)) - ((807 - 9,413) / (834 / 269,1))
+point	(65.5 + 332) * (237 - 45.53)
+comma	(65,5 + 332) * (237 - 45,53)
+point	2.272
+comma	2,272
+point	243 - ((15.62 + 903) + (927 / 390))
+comma	243 - ((15,62 + 903) + (927 / 390))
+point	521.8
+comma	521,8
+point	455 + (60.71 + 430)
+comma	455 + (60,71 + 430)
+point	799 - 678
+comma	799 - 678
+point	5.858 + (10 / 790)
+comma	5,858 + (10 / 790)
+point	(7.148 + 373) + (19 - 602.9)
+comma	(7,148 + 373) + (19 - 602,9)
+point	982 * 399
+comma	982 * 399
+point	802
+comma	802
+point	((0 * 77.77) - (461 - 3)) + ((7.198 - 4.78) + (36.89 + 9.373))
+comma	((0 * 77,77) - (461 - 3)) + ((7,198 - 4,78) + (36,89 + 9,373))
+point	427.4 * 329
+comma	427,4 * 329
+point	13.69 + (162 / 353)
+comma	13,69 + (162 / 353)
+point	579 * 136
+comma	579 * 136
+point	(366.3 + 6.976) + (827 / 894.4)
+comma	(366,3 + 6,976) + (827 / 894,4)
+point	((69.91 - 892) - (55.43 + 271)) * 43.94
+comma	((69,91 - 892) - (55,43 + 271)) * 43,94
+point	((9 * 907) - (813 + 99.42))
+comma	((9 * 907) - (813 + 99,42))
+point	((49.23 / 6) + (0.717 * 645)) + ((58 + 925) * (12 * 532))
+comma	((49,23 / 6) + (0,717 * 645)) + ((58 + 925) * (12 * 532))
+point	354
+comma	354
+point	(662 * 4)
+comma	(662 * 4)
+point	10
+comma	10
+point	379
+comma	379
+point	728
+comma	728
+point	13 - (459.8 - 684)
+comma	13 - (459,8 - 684)
+point	915
+comma	915
+point	349 - 35.9
+comma	349 - 35,9
+point	((13 - 307.5) / 98) - (100 / (3.93 * 48.3))
+comma	((13 - 307,5) / 98) - (100 / (3,93 * 48,3))
+point	302
+comma	302
+point	7 - 846
+comma	7 - 846
+point	5.085 - 284
+comma	5,085 - 284
+point	13
+comma	13
+point	(2 - 177)
+comma	(2 - 177)
+point	79.89
+comma	79,89
+point	5.973
+comma	5,973
+point	((3 * 779) / (750 * 414)) + (813 / (6.244 / 967))
+comma	((3 * 779) / (750 * 414)) + (813 / (6,244 / 967))
+point	(814.7 - 32) * (617 - 47.7)
+comma	(814,7 - 32) * (617 - 47,7)
+point	45 + 35.25
+comma	45 + 35,25
+point	499 / 632
+comma	499 / 632
+point	((657 * 366) - (61 + 9.298)) * 214
+comma	((657 * 366) - (61 + 9,298)) * 214
+point	511 - 577
+comma	511 - 577
+point	122
+comma	122
+point	645 + 601
+comma	645 + 601
+point	534
+comma	534
+point	728 / 679
+comma	728 / 679
+point	56 * 560
+comma	56 * 560
+point	15 + 77.33
+comma	15 + 77,33
+point	(32.18 - 372)
+comma	(32,18 - 372)
+point	812
+comma	812
+point	356 / (707 - 9.638)
+comma	356 / (707 - 9,638)
+point	(14 * 2) * 34
+comma	(14 * 2) * 34
+point	351
+comma	351
+point	45.07 + 412
+comma	45,07 + 412
+point	848 + 708.5
+comma	848 + 708,5
+point	(((689 + 346) + (703 - 879)) * (86.99 / (794 * 615)))
+comma	(((689 + 346) + (703 - 879)) * (86,99 / (794 * 615)))
+point	((85.59 * 778) + (892 + 65)) + ((277 + 680) + (16 + 300))
+comma	((85,59 * 778) + (892 + 65)) + ((277 + 680) + (16 + 300))
+point	376
+comma	376
+point	33 * 24 + 32
+comma	33 * 24 + 32
+point	28 + 35 * 29
+comma	28 + 35 * 29
+point	17 - 3 / 27
+comma	17 - 3 / 27
+point	39 * 34 * 48
+comma	39 * 34 * 48
+point	14 + 32 / 32
+comma	14 + 32 / 32
+point	44 - 28 / 17
+comma	44 - 28 / 17
+point	17 / 5 + 5
+comma	17 / 5 + 5
+point	8 - 44 + 33
+comma	8 - 44 + 33
+point	20 + 27 * 30
+comma	20 + 27 * 30
+point	46 + 49 + 15
+comma	46 + 49 + 15
+point	25 * 46 - 40
+comma	25 * 46 - 40
+point	34 + 40 * 16
+comma	34 + 40 * 16
+point	28 + 3 / 7
+comma	28 + 3 / 7
+point	28 / 15 / 35
+comma	28 / 15 / 35
+point	37 * 15 * 13
+comma	37 * 15 * 13
+point	42 / 4 / 40
+comma	42 / 4 / 40
+point	21 - 33 + 5
+comma	21 - 33 + 5
+point	7 / 24 - 20
+comma	7 / 24 - 20
+point	3 * 22 - 9
+comma	3 * 22 - 9
+point	48 + 45 / 19
+comma	48 + 45 / 19
+point	45 * 19 - 35
+comma	45 * 19 - 35
+point	47 * 24 / 16
+comma	47 * 24 / 16
+point	47 / 23 + 34
+comma	47 / 23 + 34
+point	4 / 22 + 17
+comma	4 / 22 + 17
+point	26 + 4 * 14
+comma	26 + 4 * 14
+point	28 / 24 / 10
+comma	28 / 24 / 10
+point	47 - 6 - 27
+comma	47 - 6 - 27
+point	28 + 37 * 37
+comma	28 + 37 * 37
+point	34 + 19 / 38
+comma	34 + 19 / 38
+point	22 / 25 * 33
+comma	22 / 25 * 33
+point	36 - 18 * 35
+comma	36 - 18 * 35
+point	37 + 46 * 29
+comma	37 + 46 * 29
+point	48 / 30 / 35
+comma	48 / 30 / 35
+point	31 + 26 + 1
+comma	31 + 26 + 1
+point	50 * 16 - 3
+comma	50 * 16 - 3
+point	12 / 48 - 1
+comma	12 / 48 - 1
+point	36 * 12 / 26
+comma	36 * 12 / 26
+point	14 * 29 * 50
+comma	14 * 29 * 50
+point	3 * 40 + 4
+comma	3 * 40 + 4
+point	16 * 48 + 28
+comma	16 * 48 + 28
+point	34 / 42 / 12
+comma	34 / 42 / 12
+point	27 + 29 * 3
+comma	27 + 29 * 3
+point	18 - 41 - 13
+comma	18 - 41 - 13
+point	2 * 47 + 32
+comma	2 * 47 + 32
+point	22 * 44 - 22
+comma	22 * 44 - 22
+point	17 * 47 / 39
+comma	17 * 47 / 39
+point	47 - 12 * 40
+comma	47 - 12 * 40
+point	48 - 19 / 49
+comma	48 - 19 / 49
+point	35 + 16 - 32
+comma	35 + 16 - 32
+point	16 + 2 / 26
+comma	16 + 2 / 26
+point	14 * 5 / 27
+comma	14 * 5 / 27
+point	12 - 46 / 32
+comma	12 - 46 / 32
+point	33 * 36 + 42
+comma	33 * 36 + 42
+point	41 - 32 - 32
+comma	41 - 32 - 32
+point	40 / 34 * 33
+comma	40 / 34 * 33
+point	24 * 45 * 43
+comma	24 * 45 * 43
+point	5 / 34 + 31
+comma	5 / 34 + 31
+point	37 / 44 * 27
+comma	37 / 44 * 27
+point	17 / 2 / 49
+comma	17 / 2 / 49
+point	38 / 39 - 3
+comma	38 / 39 - 3
+point	18 / 2 * 45
+comma	18 / 2 * 45
+point	27 / 5 + 37
+comma	27 / 5 + 37
+point	6 - 1 * 22
+comma	6 - 1 * 22
+point	14 - 19 - 45
+comma	14 - 19 - 45
+point	31 - 16 - 49
+comma	31 - 16 - 49
+point	33 / 17 - 1
+comma	33 / 17 - 1
+point	30 / 27 * 36
+comma	30 / 27 * 36
+point	44 * 33 - 14
+comma	44 * 33 - 14
+point	11 - 25 * 39
+comma	11 - 25 * 39
+point	7 / 6 * 33
+comma	7 / 6 * 33
+point	16 + 49 / 9
+comma	16 + 49 / 9
+point	46 + 27 + 20
+comma	46 + 27 + 20
+point	24 * 13 / 40
+comma	24 * 13 / 40
+point	45 * 30 - 39
+comma	45 * 30 - 39
+point	27 - 35 - 28
+comma	27 - 35 - 28
+point	10 / 39 + 48
+comma	10 / 39 + 48
+point	7 * 44 * 49
+comma	7 * 44 * 49
+point	35 / 22 - 16
+comma	35 / 22 - 16
+point	15 * 39 - 39
+comma	15 * 39 - 39
+point	36 + 47 - 41
+comma	36 + 47 - 41
+point	41 - 5 * 3
+comma	41 - 5 * 3
+point	35 - 47 / 2
+comma	35 - 47 / 2
+point	46 * 16 + 47
+comma	46 * 16 + 47
+point	8 - 31 / 33
+comma	8 - 31 / 33
+point	33 * 33 * 2
+comma	33 * 33 * 2
+point	8 + 45 / 25
+comma	8 + 45 / 25
+point	34 / 8 * 46
+comma	34 / 8 * 46
+point	47 + 42 + 41
+comma	47 + 42 + 41
+point	18 * 18 * 13
+comma	18 * 18 * 13
+point	19 / 43 + 46
+comma	19 / 43 + 46
+point	30 - 28 + 32
+comma	30 - 28 + 32
+point	30 - 50 / 3
+comma	30 - 50 / 3
+point	23 / 37 * 33
+comma	23 / 37 * 33
+point	32 - 17 + 11
+comma	32 - 17 + 11
+point	10 * 45 + 17
+comma	10 * 45 + 17
+point	18 - 14 - 25
+comma	18 - 14 - 25
+point	29 - 18 + 48
+comma	29 - 18 + 48
+point	44 / 2 * 50
+comma	44 / 2 * 50
+point	40 / 14 - 8
+comma	40 / 14 - 8
+point	30 + 1 - 29
+comma	30 + 1 - 29
+point	26 - 39 * 40
+comma	26 - 39 * 40
+point	29 / 22 + 22
+comma	29 / 22 + 22
+point	40 + 45 / 16
+comma	40 + 45 / 16
+point	19 * 5 * 21
+comma	19 * 5 * 21
+point	12 / 14 * 14
+comma	12 / 14 * 14
+point	48 + 21 / 6
+comma	48 + 21 / 6
+point	15 * 4 / 7
+comma	15 * 4 / 7
+point	29 - 38 - 1
+comma	29 - 38 - 1
+point	22 / 42 / 7
+comma	22 / 42 / 7
+point	14 * 29 + 14
+comma	14 * 29 + 14
+point	30 - 12 / 14
+comma	30 - 12 / 14
+point	31 + 32 * 38
+comma	31 + 32 * 38
+point	7 / 10 * 32
+comma	7 / 10 * 32
+point	43 / 31 + 46
+comma	43 / 31 + 46
+point	40 / 15 * 28
+comma	40 / 15 * 28
+point	18 * 28 - 12
+comma	18 * 28 - 12
+point	11 * 18 + 27
+comma	11 * 18 + 27
+point	5 - 15 + 28
+comma	5 - 15 + 28
+point	16 + 11 + 9
+comma	16 + 11 + 9
+point	41 / 46 - 19
+comma	41 / 46 - 19
+point	1^1
+comma	1^1
+point	2^1
+comma	2^1
+point	10^6
+comma	10^6
+point	7^6
+comma	7^6
+point	2^2
+comma	2^2
+point	9^0
+comma	9^0
+point	2^5
+comma	2^5
+point	10^3
+comma	10^3
+point	4^4
+comma	4^4
+point	6^5
+comma	6^5
+point	7^2
+comma	7^2
+point	10^5
+comma	10^5
+point	8^1
+comma	8^1
+point	8^2
+comma	8^2
+point	11^0
+comma	11^0
+point	9^1
+comma	9^1
+point	9^4
+comma	9^4
+point	3^2
+comma	3^2
+point	12^4
+comma	12^4
+point	5^5
+comma	5^5
+point	11^6
+comma	11^6
+point	12^1
+comma	12^1
+point	10^4
+comma	10^4
+point	4^5
+comma	4^5
+point	6^6
+comma	6^6
+point	1^0
+comma	1^0
+point	4^6
+comma	4^6
+point	7^3
+comma	7^3
+point	5^1
+comma	5^1
+point	6^1
+comma	6^1
+point	8^6
+comma	8^6
+point	4^3
+comma	4^3
+point	8^5
+comma	8^5
+point	7^5
+comma	7^5
+point	7^4
+comma	7^4
+point	11^1
+comma	11^1
+point	11^3
+comma	11^3
+point	3^3
+comma	3^3
+point	2^6
+comma	2^6
+point	1^3
+comma	1^3
+point	5^4
+comma	5^4
+point	12^0
+comma	12^0
+point	191 mod 9
+comma	191 mod 9
+point	101 mod 4
+comma	101 mod 4
+point	168 mod 4
+comma	168 mod 4
+point	-30 mod 7
+comma	-30 mod 7
+point	180 mod 12
+comma	180 mod 12
+point	195 mod 9
+comma	195 mod 9
+point	146 mod 2
+comma	146 mod 2
+point	117 mod 4
+comma	117 mod 4
+point	103 mod 7
+comma	103 mod 7
+point	-20 mod 6
+comma	-20 mod 6
+point	114 mod 9
+comma	114 mod 9
+point	100 mod 7
+comma	100 mod 7
+point	192 mod 8
+comma	192 mod 8
+point	70 mod 5
+comma	70 mod 5
+point	-50 mod 8
+comma	-50 mod 8
+point	126 mod 4
+comma	126 mod 4
+point	135 mod 8
+comma	135 mod 8
+point	0 mod 1
+comma	0 mod 1
+point	43 mod 2
+comma	43 mod 2
+point	54 mod 9
+comma	54 mod 9
+point	27 mod 11
+comma	27 mod 11
+point	30 mod 6
+comma	30 mod 6
+point	66 mod 9
+comma	66 mod 9
+point	54 mod 2
+comma	54 mod 2
+point	35 mod 12
+comma	35 mod 12
+point	60 mod 6
+comma	60 mod 6
+point	173 mod 4
+comma	173 mod 4
+point	77 mod 5
+comma	77 mod 5
+point	-39 mod 6
+comma	-39 mod 6
+point	88 mod 2
+comma	88 mod 2
+point	102 mod 10
+comma	102 mod 10
+point	71 mod 5
+comma	71 mod 5
+point	140 mod 7
+comma	140 mod 7
+point	132 mod 11
+comma	132 mod 11
+point	-13 mod 7
+comma	-13 mod 7
+point	-4 mod 12
+comma	-4 mod 12
+point	44 mod 4
+comma	44 mod 4
+point	149 mod 10
+comma	149 mod 10
+point	12 mod 5
+comma	12 mod 5
+point	113 mod 8
+comma	113 mod 8
+point	146 plus 26
+comma	146 plus 26
+point	96 plus 5
+comma	96 plus 5
+point	450 plus 18
+comma	450 plus 18
+point	273 plus 24
+comma	273 plus 24
+point	397 plus 11
+comma	397 plus 11
+point	202 plus 20
+comma	202 plus 20
+point	171 plus 40
+comma	171 plus 40
+point	140 plus 25
+comma	140 plus 25
+point	434 plus 30
+comma	434 plus 30
+point	447 and 38
+comma	447 and 38
+point	275 and 11
+comma	275 and 11
+point	396 and 18
+comma	396 and 18
+point	62 and 29
+comma	62 and 29
+point	33 and 32
+comma	33 and 32
+point	80 and 33
+comma	80 and 33
+point	239 and 14
+comma	239 and 14
+point	392 and 39
+comma	392 and 39
+point	168 and 7
+comma	168 and 7
+point	188 with 37
+comma	188 with 37
+point	491 with 37
+comma	491 with 37
+point	279 with 37
+comma	279 with 37
+point	292 with 31
+comma	292 with 31
+point	293 with 3
+comma	293 with 3
+point	400 with 1
+comma	400 with 1
+point	93 with 7
+comma	93 with 7
+point	256 with 26
+comma	256 with 26
+point	491 with 40
+comma	491 with 40
+point	193 minus 20
+comma	193 minus 20
+point	386 minus 21
+comma	386 minus 21
+point	77 minus 31
+comma	77 minus 31
+point	495 minus 23
+comma	495 minus 23
+point	315 minus 33
+comma	315 minus 33
+point	124 minus 38
+comma	124 minus 38
+point	261 minus 10
+comma	261 minus 10
+point	480 minus 26
+comma	480 minus 26
+point	240 minus 34
+comma	240 minus 34
+point	120 subtract 9
+comma	120 subtract 9
+point	14 subtract 28
+comma	14 subtract 28
+point	273 subtract 16
+comma	273 subtract 16
+point	385 subtract 2
+comma	385 subtract 2
+point	126 subtract 5
+comma	126 subtract 5
+point	42 subtract 31
+comma	42 subtract 31
+point	20 subtract 5
+comma	20 subtract 5
+point	298 subtract 35
+comma	298 subtract 35
+point	34 subtract 27
+comma	34 subtract 27
+point	31 without 17
+comma	31 without 17
+point	285 without 12
+comma	285 without 12
+point	41 without 36
+comma	41 without 36
+point	238 without 34
+comma	238 without 34
+point	473 without 7
+comma	473 without 7
+point	99 without 26
+comma	99 without 26
+point	55 without 11
+comma	55 without 11
+point	42 without 8
+comma	42 without 8
+point	478 without 38
+comma	478 without 38
+point	53 times 17
+comma	53 times 17
+point	182 times 8
+comma	182 times 8
+point	311 times 25
+comma	311 times 25
+point	36 times 5
+comma	36 times 5
+point	281 times 4
+comma	281 times 4
+point	320 times 27
+comma	320 times 27
+point	110 times 14
+comma	110 times 14
+point	461 times 1
+comma	461 times 1
+point	396 times 36
+comma	396 times 36
+point	20 multiplied by 33
+comma	20 multiplied by 33
+point	410 multiplied by 38
+comma	410 multiplied by 38
+point	340 multiplied by 32
+comma	340 multiplied by 32
+point	130 multiplied by 35
+comma	130 multiplied by 35
+point	464 multiplied by 32
+comma	464 multiplied by 32
+point	72 multiplied by 27
+comma	72 multiplied by 27
+point	301 multiplied by 31
+comma	301 multiplied by 31
+point	4 multiplied by 5
+comma	4 multiplied by 5
+point	13 multiplied by 36
+comma	13 multiplied by 36
+point	280 mul 33
+comma	280 mul 33
+point	27 mul 29
+comma	27 mul 29
+point	165 mul 39
+comma	165 mul 39
+point	221 mul 22
+comma	221 mul 22
+point	252 mul 3
+comma	252 mul 3
+point	183 mul 32
+comma	183 mul 32
+point	395 mul 32
+comma	395 mul 32
+point	397 mul 9
+comma	397 mul 9
+point	83 mul 37
+comma	83 mul 37
+point	437 x 39
+comma	437 x 39
+point	395 x 40
+comma	395 x 40
+point	436 x 3
+comma	436 x 3
+point	193 x 21
+comma	193 x 21
+point	247 x 36
+comma	247 x 36
+point	45 x 4
+comma	45 x 4
+point	455 x 23
+comma	455 x 23
+point	45 x 35
+comma	45 x 35
+point	405 x 22
+comma	405 x 22
+point	237 divide by 1
+comma	237 divide by 1
+point	355 divide by 1
+comma	355 divide by 1
+point	335 divide by 19
+comma	335 divide by 19
+point	128 divide by 23
+comma	128 divide by 23
+point	105 divide by 15
+comma	105 divide by 15
+point	315 divide by 35
+comma	315 divide by 35
+point	145 divide by 29
+comma	145 divide by 29
+point	396 divide by 9
+comma	396 divide by 9
+point	253 divide by 8
+comma	253 divide by 8
+point	245 divide 27
+comma	245 divide 27
+point	59 divide 14
+comma	59 divide 14
+point	39 divide 39
+comma	39 divide 39
+point	340 divide 21
+comma	340 divide 21
+point	482 divide 8
+comma	482 divide 8
+point	402 divide 15
+comma	402 divide 15
+point	65 divide 35
+comma	65 divide 35
+point	286 divide 10
+comma	286 divide 10
+point	129 divide 16
+comma	129 divide 16
+point	194 & 48
+comma	194 & 48
+point	201 >> 4
+comma	201 >> 4
+point	202 | 205
+comma	202 | 205
+point	167 >> 2
+comma	167 >> 2
+point	84 & 152
+comma	84 & 152
+point	123 << 4
+comma	123 << 4
+point	29 xor 215
+comma	29 xor 215
+point	155 >> 3
+comma	155 >> 3
+point	118 | 174
+comma	118 | 174
+point	14 << 4
+comma	14 << 4
+point	153 << 0
+comma	153 << 0
+point	116 & 80
+comma	116 & 80
+point	183 << 1
+comma	183 << 1
+point	62 >> 5
+comma	62 >> 5
+point	237 << 4
+comma	237 << 4
+point	100 | 157
+comma	100 | 157
+point	168 xor 99
+comma	168 xor 99
+point	232 | 160
+comma	232 | 160
+point	195 << 5
+comma	195 << 5
+point	99 & 83
+comma	99 & 83
+point	88 << 4
+comma	88 << 4
+point	101 >> 3
+comma	101 >> 3
+point	23 | 204
+comma	23 | 204
+point	90 & 67
+comma	90 & 67
+point	122 >> 4
+comma	122 >> 4
+point	60 >> 7
+comma	60 >> 7
+point	165 & 26
+comma	165 & 26
+point	235 | 56
+comma	235 | 56
+point	207 << 5
+comma	207 << 5
+point	120 xor 147
+comma	120 xor 147
+point	33 << 0
+comma	33 << 0
+point	89 xor 110
+comma	89 xor 110
+point	18 & 56
+comma	18 & 56
+point	18 & 204
+comma	18 & 204
+point	119 >> 8
+comma	119 >> 8
+point	40 >> 4
+comma	40 >> 4
+point	9 xor 43
+comma	9 xor 43
+point	68 | 41
+comma	68 | 41
+point	41 << 1
+comma	41 << 1
+point	41 & 39
+comma	41 & 39
+point	122 | 195
+comma	122 | 195
+point	191 & 95
+comma	191 & 95
+point	20 | 216
+comma	20 | 216
+point	159 >> 3
+comma	159 >> 3
+point	230 xor 108
+comma	230 xor 108
+point	23 & 97
+comma	23 & 97
+point	170 << 6
+comma	170 << 6
+point	182 << 3
+comma	182 << 3
+point	119 xor 247
+comma	119 xor 247
+point	58 & 27
+comma	58 & 27
+point	201 & 26
+comma	201 & 26
+point	72 & 215
+comma	72 & 215
+point	60 >> 6
+comma	60 >> 6
+point	59 >> 5
+comma	59 >> 5
+point	118 << 0
+comma	118 << 0
+point	58 >> 3
+comma	58 >> 3
+point	164 << 2
+comma	164 << 2
+point	189 << 0
+comma	189 << 0
+point	146 >> 1
+comma	146 >> 1
+point	188 << 8
+comma	188 << 8
+point	210 xor 183
+comma	210 xor 183
+point	216 >> 0
+comma	216 >> 0
+point	238 & 39
+comma	238 & 39
+point	130 xor 70
+comma	130 xor 70
+point	234 xor 89
+comma	234 xor 89
+point	204 & 73
+comma	204 & 73
+point	70 << 8
+comma	70 << 8
+point	250 xor 63
+comma	250 xor 63
+point	106 | 66
+comma	106 | 66
+point	99 & 136
+comma	99 & 136
+point	54 >> 2
+comma	54 >> 2
+point	98 << 3
+comma	98 << 3
+point	58 >> 6
+comma	58 >> 6
+point	97 xor 82
+comma	97 xor 82
+point	38 >> 0
+comma	38 >> 0
+point	139 >> 2
+comma	139 >> 2
+point	63 xor 195
+comma	63 xor 195
+point	160 & 66
+comma	160 & 66
+point	185 >> 5
+comma	185 >> 5
+point	88 | 124
+comma	88 | 124
+point	0xf99 in binary
+comma	0xf99 in binary
+point	86943 in binary
+comma	86943 in binary
+point	35088 in octal
+comma	35088 in octal
+point	74262 in octal
+comma	74262 in octal
+point	46275 in hex
+comma	46275 in hex
+point	0o113673 in hex
+comma	0o113673 in hex
+point	91687 in hex
+comma	91687 in hex
+point	0x15a05 + 48
+comma	0x15a05 + 48
+point	0o250155 in hex
+comma	0o250155 in hex
+point	0o225504 in hex
+comma	0o225504 in hex
+point	2678 in hex
+comma	2678 in hex
+point	0x1554b in octal
+comma	0x1554b in octal
+point	54895 in hex
+comma	54895 in hex
+point	0xb04a in octal
+comma	0xb04a in octal
+point	5438 in hex
+comma	5438 in hex
+point	0o102037 in hex
+comma	0o102037 in hex
+point	0o62277 in hex
+comma	0o62277 in hex
+point	0xfb7d in octal
+comma	0xfb7d in octal
+point	80281 in octal
+comma	80281 in octal
+point	86693 in binary
+comma	86693 in binary
+point	18651 in binary
+comma	18651 in binary
+point	80724 in hex
+comma	80724 in hex
+point	0x501f + 65
+comma	0x501f + 65
+point	72669 in hex
+comma	72669 in hex
+point	0x109bf in octal
+comma	0x109bf in octal
+point	92317 in hex
+comma	92317 in hex
+point	44702 in hex
+comma	44702 in hex
+point	0o274030 in hex
+comma	0o274030 in hex
+point	17634 in binary
+comma	17634 in binary
+point	0b1100010011 in hex
+comma	0b1100010011 in hex
+point	0o12101 in hex
+comma	0o12101 in hex
+point	49857 in octal
+comma	49857 in octal
+point	595 in binary
+comma	595 in binary
+point	17891 in binary
+comma	17891 in binary
+point	38150 in binary
+comma	38150 in binary
+point	832 in binary
+comma	832 in binary
+point	49152 in binary
+comma	49152 in binary
+point	0o231747 in hex
+comma	0o231747 in hex
+point	62434 in hex
+comma	62434 in hex
+point	0x158c in octal
+comma	0x158c in octal
+point	81175 in hex
+comma	81175 in hex
+point	83092 in octal
+comma	83092 in octal
+point	0x8c67 in octal
+comma	0x8c67 in octal
+point	87735 in binary
+comma	87735 in binary
+point	0x14084 + 67
+comma	0x14084 + 67
+point	0xa556 + 90
+comma	0xa556 + 90
+point	67819 in hex
+comma	67819 in hex
+point	0x4ece in octal
+comma	0x4ece in octal
+point	17761 in hex
+comma	17761 in hex
+point	23181 in hex
+comma	23181 in hex
+point	95583 in binary
+comma	95583 in binary
+point	0x56d0 + 49
+comma	0x56d0 + 49
+point	96161 in octal
+comma	96161 in octal
+point	74729 in binary
+comma	74729 in binary
+point	45088 in binary
+comma	45088 in binary
+point	2733 in binary
+comma	2733 in binary
+point	37391 in binary
+comma	37391 in binary
+point	0x107ef + 82
+comma	0x107ef + 82
+point	37360 in octal
+comma	37360 in octal
+point	3431 in octal
+comma	3431 in octal
+point	0x17148 in octal
+comma	0x17148 in octal
+point	60276 in octal
+comma	60276 in octal
+point	0x2a8f + 46
+comma	0x2a8f + 46
+point	0xb92e in octal
+comma	0xb92e in octal
+point	13653 in binary
+comma	13653 in binary
+point	0x17b89 + 24
+comma	0x17b89 + 24
+point	27451 in hex
+comma	27451 in hex
+point	74038 in binary
+comma	74038 in binary
+point	0b110001000101 in hex
+comma	0b110001000101 in hex
+point	41550 in octal
+comma	41550 in octal
+point	0xd6bf + 83
+comma	0xd6bf + 83
+point	79769 in binary
+comma	79769 in binary
+point	428 in octal
+comma	428 in octal
+point	0x16bed in octal
+comma	0x16bed in octal
+point	18219 in hex
+comma	18219 in hex
+point	0o137642 in hex
+comma	0o137642 in hex
+point	65313 in binary
+comma	65313 in binary
+point	56661 in octal
+comma	56661 in octal
+point	0o34654 in hex
+comma	0o34654 in hex
+point	0o44605 in hex
+comma	0o44605 in hex
+point	0o274336 in hex
+comma	0o274336 in hex
+point	4681 in octal
+comma	4681 in octal
+point	0xa35 + 95
+comma	0xa35 + 95
+point	0o126774 in hex
+comma	0o126774 in hex
+point	87182 in binary
+comma	87182 in binary
+point	0x90ec in octal
+comma	0x90ec in octal
+point	68181 in octal
+comma	68181 in octal
+point	0x167b7 in octal
+comma	0x167b7 in octal
+point	0xb24e in octal
+comma	0xb24e in octal
+point	87713 in binary
+comma	87713 in binary
+point	4336 in octal
+comma	4336 in octal
+point	50643 in octal
+comma	50643 in octal
+point	0o235376 in hex
+comma	0o235376 in hex
+point	0x15dd1 + 38
+comma	0x15dd1 + 38
+point	99469 in hex
+comma	99469 in hex
+point	30385 in binary
+comma	30385 in binary
+point	0x61f2 + 66
+comma	0x61f2 + 66
+point	61593 in octal
+comma	61593 in octal
+point	91377 in octal
+comma	91377 in octal
+point	0x10772 in octal
+comma	0x10772 in octal
+point	0xc9f6 in octal
+comma	0xc9f6 in octal
+point	22510 in octal
+comma	22510 in octal
+point	0x5e0d + 61
+comma	0x5e0d + 61
+point	0x78c3 in octal
+comma	0x78c3 in octal
+point	24953 in octal
+comma	24953 in octal
+point	82115 in octal
+comma	82115 in octal
+point	0x133cf in octal
+comma	0x133cf in octal
+point	29351 in hex
+comma	29351 in hex
+point	57243 in binary
+comma	57243 in binary
+point	0x4435 in octal
+comma	0x4435 in octal
+point	62137 in octal
+comma	62137 in octal
+point	0b110000001111 in hex
+comma	0b110000001111 in hex
+point	36437 in binary
+comma	36437 in binary
+point	19415 in binary
+comma	19415 in binary
+point	0xeb39 in octal
+comma	0xeb39 in octal
+point	1747 in octal
+comma	1747 in octal
+point	79078 in octal
+comma	79078 in octal
+point	0o74004 in hex
+comma	0o74004 in hex
+point	90486 in hex
+comma	90486 in hex
+point	0o33260 in hex
+comma	0o33260 in hex
+point	0x6162 in octal
+comma	0x6162 in octal
+point	0xfe62 in octal
+comma	0xfe62 in octal
+point	0o161660 in hex
+comma	0o161660 in hex
+point	0o102436 in hex
+comma	0o102436 in hex
+point	0o124320 in hex
+comma	0o124320 in hex
+point	0x9570 + 8
+comma	0x9570 + 8
+point	0o221775 in hex
+comma	0o221775 in hex
+point	67073 in octal
+comma	67073 in octal
+point	0o215055 in hex
+comma	0o215055 in hex
+point	70572 in binary
+comma	70572 in binary
+point	41612 in binary
+comma	41612 in binary
+point	0o115135 in hex
+comma	0o115135 in hex
+point	0x9b03 in octal
+comma	0x9b03 in octal
+point	0x1425a in octal
+comma	0x1425a in octal
+point	0x1299e + 40
+comma	0x1299e + 40
+point	0x140aa in octal
+comma	0x140aa in octal
+point	0o223107 in hex
+comma	0o223107 in hex
+point	80341 in binary
+comma	80341 in binary
+point	0x2398 + 45
+comma	0x2398 + 45
+point	0x2601 in octal
+comma	0x2601 in octal
+point	23902 in binary
+comma	23902 in binary
+point	42592 in hex
+comma	42592 in hex
+point	63059 in octal
+comma	63059 in octal
+point	0x1aab in octal
+comma	0x1aab in octal
+point	0xd7f6 + 43
+comma	0xd7f6 + 43
+point	31632 in octal
+comma	31632 in octal
+point	0x998a in octal
+comma	0x998a in octal
+point	8153 in octal
+comma	8153 in octal
+point	0xfd8a in octal
+comma	0xfd8a in octal
+point	1162 in octal
+comma	1162 in octal
+point	52427 in hex
+comma	52427 in hex
+point	17003 in hex
+comma	17003 in hex
+point	0xeda7 in octal
+comma	0xeda7 in octal
+point	12556 in binary
+comma	12556 in binary
+point	57363 in hex
+comma	57363 in hex
+point	0o264556 in hex
+comma	0o264556 in hex
+point	19099 in binary
+comma	19099 in binary
+point	83508 in hex
+comma	83508 in hex
+point	23564 in binary
+comma	23564 in binary
+point	0o30670 in hex
+comma	0o30670 in hex
+point	5.0 million EUR
+comma	5,0 million EUR
+point	$8 thousand
+comma	$8 thousand
+point	24k EUR
+comma	24k EUR
+point	$4.5 million
+comma	$4,5 million
+point	22.5k EUR
+comma	22,5k EUR
+point	7.5 billion
+comma	7,5 billion
+point	$4.5M
+comma	$4,5M
+point	$8 million
+comma	$8 million
+point	20 billion
+comma	20 billion
+point	3 million EUR
+comma	3 million EUR
+point	1125.0M EUR
+comma	1125,0M EUR
+point	625.0 billion
+comma	625,0 billion
+point	42.0k
+comma	42,0k
+point	125.0k EUR
+comma	125,0k EUR
+point	30.0M
+comma	30,0M
+point	2.5M
+comma	2,5M
+point	48M
+comma	48M
+point	9.0k EUR
+comma	9,0k EUR
+point	2 thousand
+comma	2 thousand
+point	2M
+comma	2M
+point	$1000 thousand
+comma	$1000 thousand
+point	$4.5k
+comma	$4,5k
+point	6M EUR
+comma	6M EUR
+point	$12.5 thousand
+comma	$12,5 thousand
+point	9k EUR
+comma	9k EUR
+point	$3 million
+comma	$3 million
+point	9 thousand EUR
+comma	9 thousand EUR
+point	15 thousand
+comma	15 thousand
+point	22.5M
+comma	22,5M
+point	5 billion EUR
+comma	5 billion EUR
+point	750k EUR
+comma	750k EUR
+point	18.0 million
+comma	18,0 million
+point	$750 thousand
+comma	$750 thousand
+point	4 million
+comma	4 million
+point	4.5M
+comma	4,5M
+point	500 billion EUR
+comma	500 billion EUR
+point	36 billion
+comma	36 billion
+point	$1.0 billion
+comma	$1,0 billion
+point	$1.0 thousand
+comma	$1,0 thousand
+point	$7.5M
+comma	$7,5M
+point	$1000 million
+comma	$1000 million
+point	17.5M EUR
+comma	17,5M EUR
+point	375.0 thousand
+comma	375,0 thousand
+point	1.5 billion EUR
+comma	1,5 billion EUR
+point	3.0 million EUR
+comma	3,0 million EUR
+point	1.0k
+comma	1,0k
+point	$7.5 thousand
+comma	$7,5 thousand
+point	$1.5 million
+comma	$1,5 million
+point	$6.0 million
+comma	$6,0 million
+point	8 billion EUR
+comma	8 billion EUR
+point	$2M
+comma	$2M
+point	$1 billion
+comma	$1 billion
+point	$20M
+comma	$20M
+point	3 thousand
+comma	3 thousand
+point	1000 thousand EUR
+comma	1000 thousand EUR
+point	$7.5k
+comma	$7,5k
+point	1125.0 billion EUR
+comma	1125,0 billion EUR
+point	3.5 thousand EUR
+comma	3,5 thousand EUR
+point	$500 billion
+comma	$500 billion
+point	3.0M EUR
+comma	3,0M EUR
+point	36 million EUR
+comma	36 million EUR
+point	10.5 thousand EUR
+comma	10,5 thousand EUR
+point	5.0 thousand
+comma	5,0 thousand
+point	500 billion
+comma	500 billion
+point	4.5 billion
+comma	4,5 billion
+point	$42.0 million
+comma	$42,0 million
+point	15 thousand EUR
+comma	15 thousand EUR
+point	250M EUR
+comma	250M EUR
+point	25% of 664 EUR
+comma	25% of 664 EUR
+point	25% on 664 EUR
+comma	25% on 664 EUR
+point	25% off 664 EUR
+comma	25% off 664 EUR
+point	664 EUR + 25%
+comma	664 EUR + 25%
+point	664 EUR - 25%
+comma	664 EUR - 25%
+point	664 EUR as a % of 498 EUR
+comma	664 EUR as a % of 498 EUR
+point	664 EUR as a % on 498 EUR
+comma	664 EUR as a % on 498 EUR
+point	498 EUR as a % off 664 EUR
+comma	498 EUR as a % off 664 EUR
+point	25% of what is 664 EUR
+comma	25% of what is 664 EUR
+point	25% on what is 664 EUR
+comma	25% on what is 664 EUR
+point	25% off what is 664 EUR
+comma	25% off what is 664 EUR
+point	664 * 25%
+comma	664 * 25%
+point	75% of 640 EUR
+comma	75% of 640 EUR
+point	75% on 640 EUR
+comma	75% on 640 EUR
+point	75% off 640 EUR
+comma	75% off 640 EUR
+point	640 EUR + 75%
+comma	640 EUR + 75%
+point	640 EUR - 75%
+comma	640 EUR - 75%
+point	640 EUR as a % of 856 EUR
+comma	640 EUR as a % of 856 EUR
+point	640 EUR as a % on 856 EUR
+comma	640 EUR as a % on 856 EUR
+point	856 EUR as a % off 640 EUR
+comma	856 EUR as a % off 640 EUR
+point	75% of what is 640 EUR
+comma	75% of what is 640 EUR
+point	75% on what is 640 EUR
+comma	75% on what is 640 EUR
+point	75% off what is 640 EUR
+comma	75% off what is 640 EUR
+point	640 * 75%
+comma	640 * 75%
+point	75% of 68 EUR
+comma	75% of 68 EUR
+point	75% on 68 EUR
+comma	75% on 68 EUR
+point	75% off 68 EUR
+comma	75% off 68 EUR
+point	68 EUR + 75%
+comma	68 EUR + 75%
+point	68 EUR - 75%
+comma	68 EUR - 75%
+point	68 EUR as a % of 44 EUR
+comma	68 EUR as a % of 44 EUR
+point	68 EUR as a % on 44 EUR
+comma	68 EUR as a % on 44 EUR
+point	44 EUR as a % off 68 EUR
+comma	44 EUR as a % off 68 EUR
+point	75% of what is 68 EUR
+comma	75% of what is 68 EUR
+point	75% on what is 68 EUR
+comma	75% on what is 68 EUR
+point	75% off what is 68 EUR
+comma	75% off what is 68 EUR
+point	68 * 75%
+comma	68 * 75%
+point	110% of 550
+comma	110% of 550
+point	110% on 550
+comma	110% on 550
+point	110% off 550
+comma	110% off 550
+point	550 + 110%
+comma	550 + 110%
+point	550 - 110%
+comma	550 - 110%
+point	550 as a % of 147
+comma	550 as a % of 147
+point	550 as a % on 147
+comma	550 as a % on 147
+point	147 as a % off 550
+comma	147 as a % off 550
+point	110% of what is 550
+comma	110% of what is 550
+point	110% on what is 550
+comma	110% on what is 550
+point	110% off what is 550
+comma	110% off what is 550
+point	550 * 110%
+comma	550 * 110%
+point	75% of 737
+comma	75% of 737
+point	75% on 737
+comma	75% on 737
+point	75% off 737
+comma	75% off 737
+point	737 + 75%
+comma	737 + 75%
+point	737 - 75%
+comma	737 - 75%
+point	737 as a % of 444
+comma	737 as a % of 444
+point	737 as a % on 444
+comma	737 as a % on 444
+point	444 as a % off 737
+comma	444 as a % off 737
+point	75% of what is 737
+comma	75% of what is 737
+point	75% on what is 737
+comma	75% on what is 737
+point	75% off what is 737
+comma	75% off what is 737
+point	737 * 75%
+comma	737 * 75%
+point	50% of 751
+comma	50% of 751
+point	50% on 751
+comma	50% on 751
+point	50% off 751
+comma	50% off 751
+point	751 + 50%
+comma	751 + 50%
+point	751 - 50%
+comma	751 - 50%
+point	751 as a % of 361
+comma	751 as a % of 361
+point	751 as a % on 361
+comma	751 as a % on 361
+point	361 as a % off 751
+comma	361 as a % off 751
+point	50% of what is 751
+comma	50% of what is 751
+point	50% on what is 751
+comma	50% on what is 751
+point	50% off what is 751
+comma	50% off what is 751
+point	751 * 50%
+comma	751 * 50%
+point	10% of 793 EUR
+comma	10% of 793 EUR
+point	10% on 793 EUR
+comma	10% on 793 EUR
+point	10% off 793 EUR
+comma	10% off 793 EUR
+point	793 EUR + 10%
+comma	793 EUR + 10%
+point	793 EUR - 10%
+comma	793 EUR - 10%
+point	793 EUR as a % of 97 EUR
+comma	793 EUR as a % of 97 EUR
+point	793 EUR as a % on 97 EUR
+comma	793 EUR as a % on 97 EUR
+point	97 EUR as a % off 793 EUR
+comma	97 EUR as a % off 793 EUR
+point	10% of what is 793 EUR
+comma	10% of what is 793 EUR
+point	10% on what is 793 EUR
+comma	10% on what is 793 EUR
+point	10% off what is 793 EUR
+comma	10% off what is 793 EUR
+point	793 * 10%
+comma	793 * 10%
+point	33% of $226
+comma	33% of $226
+point	33% on $226
+comma	33% on $226
+point	33% off $226
+comma	33% off $226
+point	$226 + 33%
+comma	$226 + 33%
+point	$226 - 33%
+comma	$226 - 33%
+point	$226 as a % of $178
+comma	$226 as a % of $178
+point	$226 as a % on $178
+comma	$226 as a % on $178
+point	$178 as a % off $226
+comma	$178 as a % off $226
+point	33% of what is $226
+comma	33% of what is $226
+point	33% on what is $226
+comma	33% on what is $226
+point	33% off what is $226
+comma	33% off what is $226
+point	226 * 33%
+comma	226 * 33%
+point	5% of 809
+comma	5% of 809
+point	5% on 809
+comma	5% on 809
+point	5% off 809
+comma	5% off 809
+point	809 + 5%
+comma	809 + 5%
+point	809 - 5%
+comma	809 - 5%
+point	809 as a % of 533
+comma	809 as a % of 533
+point	809 as a % on 533
+comma	809 as a % on 533
+point	533 as a % off 809
+comma	533 as a % off 809
+point	5% of what is 809
+comma	5% of what is 809
+point	5% on what is 809
+comma	5% on what is 809
+point	5% off what is 809
+comma	5% off what is 809
+point	809 * 5%
+comma	809 * 5%
+point	5% of 5
+comma	5% of 5
+point	5% on 5
+comma	5% on 5
+point	5% off 5
+comma	5% off 5
+point	5 + 5%
+comma	5 + 5%
+point	5 - 5%
+comma	5 - 5%
+point	5 as a % of 825
+comma	5 as a % of 825
+point	5 as a % on 825
+comma	5 as a % on 825
+point	825 as a % off 5
+comma	825 as a % off 5
+point	5% of what is 5
+comma	5% of what is 5
+point	5% on what is 5
+comma	5% on what is 5
+point	5% off what is 5
+comma	5% off what is 5
+point	5 * 5%
+comma	5 * 5%
+point	25% of 764
+comma	25% of 764
+point	25% on 764
+comma	25% on 764
+point	25% off 764
+comma	25% off 764
+point	764 + 25%
+comma	764 + 25%
+point	764 - 25%
+comma	764 - 25%
+point	764 as a % of 606
+comma	764 as a % of 606
+point	764 as a % on 606
+comma	764 as a % on 606
+point	606 as a % off 764
+comma	606 as a % off 764
+point	25% of what is 764
+comma	25% of what is 764
+point	25% on what is 764
+comma	25% on what is 764
+point	25% off what is 764
+comma	25% off what is 764
+point	764 * 25%
+comma	764 * 25%
+point	12.5% of $232
+comma	12,5% of $232
+point	12.5% on $232
+comma	12,5% on $232
+point	12.5% off $232
+comma	12,5% off $232
+point	$232 + 12.5%
+comma	$232 + 12,5%
+point	$232 - 12.5%
+comma	$232 - 12,5%
+point	$232 as a % of $659
+comma	$232 as a % of $659
+point	$232 as a % on $659
+comma	$232 as a % on $659
+point	$659 as a % off $232
+comma	$659 as a % off $232
+point	12.5% of what is $232
+comma	12,5% of what is $232
+point	12.5% on what is $232
+comma	12,5% on what is $232
+point	12.5% off what is $232
+comma	12,5% off what is $232
+point	232 * 12.5%
+comma	232 * 12,5%
+point	50% of 722 EUR
+comma	50% of 722 EUR
+point	50% on 722 EUR
+comma	50% on 722 EUR
+point	50% off 722 EUR
+comma	50% off 722 EUR
+point	722 EUR + 50%
+comma	722 EUR + 50%
+point	722 EUR - 50%
+comma	722 EUR - 50%
+point	722 EUR as a % of 16 EUR
+comma	722 EUR as a % of 16 EUR
+point	722 EUR as a % on 16 EUR
+comma	722 EUR as a % on 16 EUR
+point	16 EUR as a % off 722 EUR
+comma	16 EUR as a % off 722 EUR
+point	50% of what is 722 EUR
+comma	50% of what is 722 EUR
+point	50% on what is 722 EUR
+comma	50% on what is 722 EUR
+point	50% off what is 722 EUR
+comma	50% off what is 722 EUR
+point	722 * 50%
+comma	722 * 50%
+point	5% of 408
+comma	5% of 408
+point	5% on 408
+comma	5% on 408
+point	5% off 408
+comma	5% off 408
+point	408 + 5%
+comma	408 + 5%
+point	408 - 5%
+comma	408 - 5%
+point	408 as a % of 246
+comma	408 as a % of 246
+point	408 as a % on 246
+comma	408 as a % on 246
+point	246 as a % off 408
+comma	246 as a % off 408
+point	5% of what is 408
+comma	5% of what is 408
+point	5% on what is 408
+comma	5% on what is 408
+point	5% off what is 408
+comma	5% off what is 408
+point	408 * 5%
+comma	408 * 5%
+point	25% of 262
+comma	25% of 262
+point	25% on 262
+comma	25% on 262
+point	25% off 262
+comma	25% off 262
+point	262 + 25%
+comma	262 + 25%
+point	262 - 25%
+comma	262 - 25%
+point	262 as a % of 588
+comma	262 as a % of 588
+point	262 as a % on 588
+comma	262 as a % on 588
+point	588 as a % off 262
+comma	588 as a % off 262
+point	25% of what is 262
+comma	25% of what is 262
+point	25% on what is 262
+comma	25% on what is 262
+point	25% off what is 262
+comma	25% off what is 262
+point	262 * 25%
+comma	262 * 25%
+point	50% of $133
+comma	50% of $133
+point	50% on $133
+comma	50% on $133
+point	50% off $133
+comma	50% off $133
+point	$133 + 50%
+comma	$133 + 50%
+point	$133 - 50%
+comma	$133 - 50%
+point	$133 as a % of $154
+comma	$133 as a % of $154
+point	$133 as a % on $154
+comma	$133 as a % on $154
+point	$154 as a % off $133
+comma	$154 as a % off $133
+point	50% of what is $133
+comma	50% of what is $133
+point	50% on what is $133
+comma	50% on what is $133
+point	50% off what is $133
+comma	50% off what is $133
+point	133 * 50%
+comma	133 * 50%
+point	75% of 303 EUR
+comma	75% of 303 EUR
+point	75% on 303 EUR
+comma	75% on 303 EUR
+point	75% off 303 EUR
+comma	75% off 303 EUR
+point	303 EUR + 75%
+comma	303 EUR + 75%
+point	303 EUR - 75%
+comma	303 EUR - 75%
+point	303 EUR as a % of 425 EUR
+comma	303 EUR as a % of 425 EUR
+point	303 EUR as a % on 425 EUR
+comma	303 EUR as a % on 425 EUR
+point	425 EUR as a % off 303 EUR
+comma	425 EUR as a % off 303 EUR
+point	75% of what is 303 EUR
+comma	75% of what is 303 EUR
+point	75% on what is 303 EUR
+comma	75% on what is 303 EUR
+point	75% off what is 303 EUR
+comma	75% off what is 303 EUR
+point	303 * 75%
+comma	303 * 75%
+point	sqrt 1148
+comma	sqrt 1148
+point	sqrt(276)
+comma	sqrt(276)
+point	sqrt 1569
+comma	sqrt 1569
+point	sqrt(2)
+comma	sqrt(2)
+point	sqrt 129
+comma	sqrt 129
+point	sqrt(1834)
+comma	sqrt(1834)
+point	sqrt 1893
+comma	sqrt 1893
+point	sqrt(998)
+comma	sqrt(998)
+point	sqrt 1291
+comma	sqrt 1291
+point	sqrt(1953)
+comma	sqrt(1953)
+point	sqrt 1809
+comma	sqrt 1809
+point	sqrt(265)
+comma	sqrt(265)
+point	sqrt 1262
+comma	sqrt 1262
+point	cbrt 1138
+comma	cbrt 1138
+point	cbrt(2489)
+comma	cbrt(2489)
+point	cbrt 585
+comma	cbrt 585
+point	cbrt(616)
+comma	cbrt(616)
+point	cbrt 1808
+comma	cbrt 1808
+point	cbrt(2667)
+comma	cbrt(2667)
+point	cbrt 1493
+comma	cbrt 1493
+point	cbrt(1233)
+comma	cbrt(1233)
+point	cbrt 1158
+comma	cbrt 1158
+point	cbrt(1782)
+comma	cbrt(1782)
+point	cbrt 2140
+comma	cbrt 2140
+point	cbrt(584)
+comma	cbrt(584)
+point	cbrt 781
+comma	cbrt 781
+point	abs -416
+comma	abs -416
+point	abs(176)
+comma	abs(176)
+point	abs -19
+comma	abs -19
+point	abs(246)
+comma	abs(246)
+point	abs 459
+comma	abs 459
+point	abs(67)
+comma	abs(67)
+point	abs -20
+comma	abs -20
+point	abs(-291)
+comma	abs(-291)
+point	abs -120
+comma	abs -120
+point	abs(404)
+comma	abs(404)
+point	abs 163
+comma	abs 163
+point	abs(-285)
+comma	abs(-285)
+point	abs -219
+comma	abs -219
+point	ln 509
+comma	ln 509
+point	ln(545)
+comma	ln(545)
+point	ln 835
+comma	ln 835
+point	ln(669)
+comma	ln(669)
+point	ln 251
+comma	ln 251
+point	ln(52)
+comma	ln(52)
+point	ln 200
+comma	ln 200
+point	ln(968)
+comma	ln(968)
+point	ln 374
+comma	ln 374
+point	ln(525)
+comma	ln(525)
+point	ln(788)
+comma	ln(788)
+point	ln 847
+comma	ln 847
+point	round 54.1
+comma	round 54,1
+point	round(65.87)
+comma	round(65,87)
+point	round 78.54
+comma	round 78,54
+point	round(44.04)
+comma	round(44,04)
+point	round 37.85
+comma	round 37,85
+point	round(11.16)
+comma	round(11,16)
+point	round 82.91
+comma	round 82,91
+point	round(51.91)
+comma	round(51,91)
+point	round 93.33
+comma	round 93,33
+point	round(26.54)
+comma	round(26,54)
+point	round 51.11
+comma	round 51,11
+point	round(76.45)
+comma	round(76,45)
+point	round 3.87
+comma	round 3,87
+point	ceil 17.66
+comma	ceil 17,66
+point	ceil(8.46)
+comma	ceil(8,46)
+point	ceil 11.22
+comma	ceil 11,22
+point	ceil(74.58)
+comma	ceil(74,58)
+point	ceil 9.67
+comma	ceil 9,67
+point	ceil(45.07)
+comma	ceil(45,07)
+point	ceil 28.49
+comma	ceil 28,49
+point	ceil(40.48)
+comma	ceil(40,48)
+point	ceil 18.38
+comma	ceil 18,38
+point	ceil(52.94)
+comma	ceil(52,94)
+point	ceil 6.84
+comma	ceil 6,84
+point	ceil(60.81)
+comma	ceil(60,81)
+point	ceil 94.8
+comma	ceil 94,8
+point	floor 13.51
+comma	floor 13,51
+point	floor(12.99)
+comma	floor(12,99)
+point	floor 15.24
+comma	floor 15,24
+point	floor(5.71)
+comma	floor(5,71)
+point	floor 34.35
+comma	floor 34,35
+point	floor(87.81)
+comma	floor(87,81)
+point	floor 96.24
+comma	floor 96,24
+point	floor(99.01)
+comma	floor(99,01)
+point	floor 36.55
+comma	floor 36,55
+point	floor(78.43)
+comma	floor(78,43)
+point	floor 9.32
+comma	floor 9,32
+point	floor(86.5)
+comma	floor(86,5)
+point	floor 79.99
+comma	floor 79,99
+point	sin 158
+comma	sin 158
+point	sin(274)
+comma	sin(274)
+point	sin 211
+comma	sin 211
+point	sin(303)
+comma	sin(303)
+point	sin 246
+comma	sin 246
+point	sin(259)
+comma	sin(259)
+point	sin 284
+comma	sin 284
+point	sin(39)
+comma	sin(39)
+point	sin 5
+comma	sin 5
+point	sin(341)
+comma	sin(341)
+point	sin 98
+comma	sin 98
+point	sin(323)
+comma	sin(323)
+point	sin 91
+comma	sin 91
+point	cos 274
+comma	cos 274
+point	cos(87)
+comma	cos(87)
+point	cos 23
+comma	cos 23
+point	cos(254)
+comma	cos(254)
+point	cos 202
+comma	cos 202
+point	cos(106)
+comma	cos(106)
+point	cos 24
+comma	cos 24
+point	cos(72)
+comma	cos(72)
+point	cos 39
+comma	cos 39
+point	cos(321)
+comma	cos(321)
+point	cos 87
+comma	cos 87
+point	cos(57)
+comma	cos(57)
+point	cos 159
+comma	cos 159
+point	tan 259
+comma	tan 259
+point	tan(28)
+comma	tan(28)
+point	tan 147
+comma	tan 147
+point	tan(182)
+comma	tan(182)
+point	tan 79
+comma	tan 79
+point	tan(337)
+comma	tan(337)
+point	tan 115
+comma	tan 115
+point	tan(233)
+comma	tan(233)
+point	tan 188
+comma	tan 188
+point	tan(260)
+comma	tan(260)
+point	tan 203
+comma	tan 203
+point	tan(294)
+comma	tan(294)
+point	tan 104
+comma	tan 104
+point	sinh 3.82
+comma	sinh 3,82
+point	sinh(2.58)
+comma	sinh(2,58)
+point	sinh 1.41
+comma	sinh 1,41
+point	sinh(0.58)
+comma	sinh(0,58)
+point	sinh 4.27
+comma	sinh 4,27
+point	sinh(2.77)
+comma	sinh(2,77)
+point	sinh 4.93
+comma	sinh 4,93
+point	sinh(0.74)
+comma	sinh(0,74)
+point	sinh 1.33
+comma	sinh 1,33
+point	sinh(1.03)
+comma	sinh(1,03)
+point	sinh 4.75
+comma	sinh 4,75
+point	sinh(1.1)
+comma	sinh(1,1)
+point	sinh 1.71
+comma	sinh 1,71
+point	cosh 3.36
+comma	cosh 3,36
+point	cosh(0.38)
+comma	cosh(0,38)
+point	cosh 3.25
+comma	cosh 3,25
+point	cosh(4.85)
+comma	cosh(4,85)
+point	cosh 3.26
+comma	cosh 3,26
+point	cosh(2.46)
+comma	cosh(2,46)
+point	cosh 2.43
+comma	cosh 2,43
+point	cosh(4.36)
+comma	cosh(4,36)
+point	cosh 3.35
+comma	cosh 3,35
+point	cosh(1.38)
+comma	cosh(1,38)
+point	cosh 2.16
+comma	cosh 2,16
+point	cosh(4.91)
+comma	cosh(4,91)
+point	cosh 1.23
+comma	cosh 1,23
+point	tanh 0.65
+comma	tanh 0,65
+point	tanh(0.55)
+comma	tanh(0,55)
+point	tanh 4.7
+comma	tanh 4,7
+point	tanh(3.76)
+comma	tanh(3,76)
+point	tanh 1.74
+comma	tanh 1,74
+point	tanh(3.26)
+comma	tanh(3,26)
+point	tanh 2.5
+comma	tanh 2,5
+point	tanh(2.95)
+comma	tanh(2,95)
+point	tanh 2.15
+comma	tanh 2,15
+point	tanh(3.96)
+comma	tanh(3,96)
+point	tanh 3.87
+comma	tanh 3,87
+point	tanh(1.25)
+comma	tanh(1,25)
+point	tanh 0.05
+comma	tanh 0,05
+point	fact 6
+comma	fact 6
+point	fact(0)
+comma	fact(0)
+point	fact 10
+comma	fact 10
+point	fact(3)
+comma	fact(3)
+point	fact 7
+comma	fact 7
+point	fact(7)
+comma	fact(7)
+point	fact 2
+comma	fact 2
+point	fact(9)
+comma	fact(9)
+point	fact 3
+comma	fact 3
+point	fact(5)
+comma	fact(5)
+point	fact(4)
+comma	fact(4)
+point	fact 4
+comma	fact 4
+point	log 13208
+comma	log 13208
+point	log(68267)
+comma	log(68267)
+point	log 214
+comma	log 214
+point	log(57750)
+comma	log(57750)
+point	log 72199
+comma	log 72199
+point	log(82671)
+comma	log(82671)
+point	log 37298
+comma	log 37298
+point	log(69071)
+comma	log(69071)
+point	log 68709
+comma	log 68709
+point	log(11643)
+comma	log(11643)
+point	log 35865
+comma	log 35865
+point	log(62790)
+comma	log(62790)
+point	log 36241
+comma	log 36241
+point	tan 60°
+comma	tan 60°
+point	cos 270°
+comma	cos 270°
+point	sin 0°
+comma	sin 0°
+point	cos 90°
+comma	cos 90°
+point	sin 120°
+comma	sin 120°
+point	cos 0°
+comma	cos 0°
+point	sin 180°
+comma	sin 180°
+point	sin 30°
+comma	sin 30°
+point	tan 0°
+comma	tan 0°
+point	root 5 (1809)
+comma	root 5 (1809)
+point	log 5 (1809)
+comma	log 5 (1809)
+point	root 2 (2440)
+comma	root 2 (2440)
+point	log 2 (2440)
+comma	log 2 (2440)
+point	root 4 (2554)
+comma	root 4 (2554)
+point	log 4 (2554)
+comma	log 4 (2554)
+point	root 2 (1395)
+comma	root 2 (1395)
+point	log 2 (1395)
+comma	log 2 (1395)
+point	root 3 (3032)
+comma	root 3 (3032)
+point	log 3 (3032)
+comma	log 3 (3032)
+point	root 5 (2264)
+comma	root 5 (2264)
+point	log 5 (2264)
+comma	log 5 (2264)
+point	root 5 (577)
+comma	root 5 (577)
+point	log 5 (577)
+comma	log 5 (577)
+point	root 3 (3543)
+comma	root 3 (3543)
+point	log 3 (3543)
+comma	log 3 (3543)
+point	root 4 (3611)
+comma	root 4 (3611)
+point	log 4 (3611)
+comma	log 4 (3611)
+point	root 4 (2093)
+comma	root 4 (2093)
+point	log 4 (2093)
+comma	log 4 (2093)
+point	7 point in meters
+comma	7 point in meters
+point	1234.5 cm in chain
+comma	1234,5 cm in chain
+point	12 mil in cable
+comma	12 mil in cable
+point	0.25 chain in feet
+comma	0,25 chain in feet
+point	10 km in cm
+comma	10 km in cm
+point	100 chain in yards
+comma	100 chain in yards
+point	3 furlong in rod
+comma	3 furlong in rod
+point	12 cm in ft
+comma	12 cm in ft
+point	100 mil in league
+comma	100 mil in league
+point	2.5 point in yards
+comma	2,5 point in yards
+point	12 inches in micrometer
+comma	12 inches in micrometer
+point	3 mm in m
+comma	3 mm in m
+point	60 ft in hand
+comma	60 ft in hand
+point	2.5 m in cm
+comma	2,5 m in cm
+point	42 km in m
+comma	42 km in m
+point	42 ft in inch
+comma	42 ft in inch
+point	12 rod in chain
+comma	12 rod in chain
+point	7 mm in feet
+comma	7 mm in feet
+point	42 rod in miles
+comma	42 rod in miles
+point	7 cm in m
+comma	7 cm in m
+point	42 furlong in miles
+comma	42 furlong in miles
+point	0.25 hand in cable
+comma	0,25 hand in cable
+point	1234.5 cable in rod
+comma	1234,5 cable in rod
+point	1234.5 miles in furlong
+comma	1234,5 miles in furlong
+point	0.25 m in point
+comma	0,25 m in point
+point	3 micrometer in meters
+comma	3 micrometer in meters
+point	10 micrometer in nm
+comma	10 micrometer in nm
+point	2.5 ft in point
+comma	2,5 ft in point
+point	100 hand in m
+comma	100 hand in m
+point	12 nm in cable
+comma	12 nm in cable
+point	12 miles in ft
+comma	12 miles in ft
+point	12 micrometer in m
+comma	12 micrometer in m
+point	12 nautical mile in furlong
+comma	12 nautical mile in furlong
+point	1234.5 hand in ft
+comma	1234,5 hand in ft
+point	1234.5 inches in ft
+comma	1234,5 inches in ft
+point	7 rod in mm
+comma	7 rod in mm
+point	100 cm in nm
+comma	100 cm in nm
+point	7 inch in nautical mile
+comma	7 inch in nautical mile
+point	0.5 mil in miles
+comma	0,5 mil in miles
+point	7 km in mil
+comma	7 km in mil
+point	2.5 hand in mm
+comma	2,5 hand in mm
+point	1234.5 hand in league
+comma	1234,5 hand in league
+point	60 inches in hand
+comma	60 inches in hand
+point	3 feet in cable
+comma	3 feet in cable
+point	7 yards in nm
+comma	7 yards in nm
+point	42 m in chain
+comma	42 m in chain
+point	100 feet in nm
+comma	100 feet in nm
+point	0.5 nm in cm
+comma	0,5 nm in cm
+point	2.5 rod in ft
+comma	2,5 rod in ft
+point	2.5 miles in nm
+comma	2,5 miles in nm
+point	12 league in yards
+comma	12 league in yards
+point	0.5 cable in miles
+comma	0,5 cable in miles
+point	12 yards in mm
+comma	12 yards in mm
+point	10 nautical mile in micrometer
+comma	10 nautical mile in micrometer
+point	0.25 miles in cable
+comma	0,25 miles in cable
+point	42 m in rod
+comma	42 m in rod
+point	60 chain in m
+comma	60 chain in m
+point	1 micrometer in mm
+comma	1 micrometer in mm
+point	0.25 point in chain
+comma	0,25 point in chain
+point	3 cable in m
+comma	3 cable in m
+point	100 nautical mile in yards
+comma	100 nautical mile in yards
+point	0.25 ft in meters
+comma	0,25 ft in meters
+point	0.5 km in inch
+comma	0,5 km in inch
+point	12 hand in furlong
+comma	12 hand in furlong
+point	3 yards in point
+comma	3 yards in point
+point	1234.5 feet in rod
+comma	1234,5 feet in rod
+point	0.25 league in furlong
+comma	0,25 league in furlong
+point	2.5 yards in inches
+comma	2,5 yards in inches
+point	2.5 meters in nautical mile
+comma	2,5 meters in nautical mile
+point	10 miles in km
+comma	10 miles in km
+point	1234.5 point in nautical mile
+comma	1234,5 point in nautical mile
+point	12 nm in chain
+comma	12 nm in chain
+point	0.25 mil in yards
+comma	0,25 mil in yards
+point	12 rod in km
+comma	12 rod in km
+point	0.5 m in hand
+comma	0,5 m in hand
+point	2.5 ft in rod
+comma	2,5 ft in rod
+point	0.5 chain in cable
+comma	0,5 chain in cable
+point	0.25 m in cable
+comma	0,25 m in cable
+point	100 hand in rod
+comma	100 hand in rod
+point	100 chain in inches
+comma	100 chain in inches
+point	1 league in m
+comma	1 league in m
+point	10 km in meters
+comma	10 km in meters
+point	100 inches in nautical mile
+comma	100 inches in nautical mile
+point	0.25 inch in chain
+comma	0,25 inch in chain
+point	7 feet in nautical mile
+comma	7 feet in nautical mile
+point	1 hand in miles
+comma	1 hand in miles
+point	0.5 cm in point
+comma	0,5 cm in point
+point	0.5 cm in hand
+comma	0,5 cm in hand
+point	3 ft in cable
+comma	3 ft in cable
+point	100 rod in inch
+comma	100 rod in inch
+point	42 nm in km
+comma	42 nm in km
+point	0.25 chain in meters
+comma	0,25 chain in meters
+point	0.25 nautical mile in point
+comma	0,25 nautical mile in point
+point	10 chain in league
+comma	10 chain in league
+point	1 furlong in cable
+comma	1 furlong in cable
+point	2.5 rod in meters
+comma	2,5 rod in meters
+point	0.5 mm in inches
+comma	0,5 mm in inches
+point	7 point in hand
+comma	7 point in hand
+point	60 yards in inch
+comma	60 yards in inch
+point	60 nautical mile in inches
+comma	60 nautical mile in inches
+point	10 inches in chain
+comma	10 inches in chain
+point	42 ft in inches
+comma	42 ft in inches
+point	2.5 mm in rod
+comma	2,5 mm in rod
+point	2.5 league in nautical mile
+comma	2,5 league in nautical mile
+point	12 nautical mile in miles
+comma	12 nautical mile in miles
+point	1 nm in furlong
+comma	1 nm in furlong
+point	1234.5 m in mm
+comma	1234,5 m in mm
+point	60 rod in inches
+comma	60 rod in inches
+point	60 km in feet
+comma	60 km in feet
+point	1234.5 rod in m
+comma	1234,5 rod in m
+point	100 micrometer in hand
+comma	100 micrometer in hand
+point	12 furlong in micrometer
+comma	12 furlong in micrometer
+point	100 hand in cm
+comma	100 hand in cm
+point	100 nautical mile in chain
+comma	100 nautical mile in chain
+point	1 cable in hand
+comma	1 cable in hand
+point	42 point in feet
+comma	42 point in feet
+point	60 cable in feet
+comma	60 cable in feet
+point	7 nm in micrometer
+comma	7 nm in micrometer
+point	0.25 miles in meters
+comma	0,25 miles in meters
+point	42 miles in point
+comma	42 miles in point
+point	42 mm in furlong
+comma	42 mm in furlong
+point	60 cm in league
+comma	60 cm in league
+point	1234.5 furlong in league
+comma	1234,5 furlong in league
+point	7 mil in m
+comma	7 mil in m
+point	60 ft in km
+comma	60 ft in km
+point	10 league in mm
+comma	10 league in mm
+point	7 hand in chain
+comma	7 hand in chain
+point	7 mil in nautical mile
+comma	7 mil in nautical mile
+point	1234.5 furlong in feet
+comma	1234,5 furlong in feet
+point	2.5 rod in micrometer
+comma	2,5 rod in micrometer
+point	100 hand in inch
+comma	100 hand in inch
+point	0.5 inches in furlong
+comma	0,5 inches in furlong
+point	1 nautical mile in league
+comma	1 nautical mile in league
+point	100 yards in feet
+comma	100 yards in feet
+point	7 furlong in nm
+comma	7 furlong in nm
+point	12 feet in micrometer
+comma	12 feet in micrometer
+point	0.25 feet in meters
+comma	0,25 feet in meters
+point	10 nm in hand
+comma	10 nm in hand
+point	0.25 league in inches
+comma	0,25 league in inches
+point	1 yards in miles
+comma	1 yards in miles
+point	2.5 ft in yards
+comma	2,5 ft in yards
+point	2.5 yards in cable
+comma	2,5 yards in cable
+point	10 cm in meters
+comma	10 cm in meters
+point	7 inch in cm
+comma	7 inch in cm
+point	7 cm in feet
+comma	7 cm in feet
+point	10 km in micrometer
+comma	10 km in micrometer
+point	1 km in point
+comma	1 km in point
+point	2.5 league in miles
+comma	2,5 league in miles
+point	0.5 rod in furlong
+comma	0,5 rod in furlong
+point	1234.5 inch in league
+comma	1234,5 inch in league
+point	60 rod in nm
+comma	60 rod in nm
+point	0.25 furlong in km
+comma	0,25 furlong in km
+point	7 meters in hand
+comma	7 meters in hand
+point	0.25 inches in km
+comma	0,25 inches in km
+point	3 inch in m
+comma	3 inch in m
+point	1 mm in point
+comma	1 mm in point
+point	1234.5 inch in micrometer
+comma	1234,5 inch in micrometer
+point	10 feet in chain
+comma	10 feet in chain
+point	42 mil in inch
+comma	42 mil in inch
+point	42 inches in league
+comma	42 inches in league
+point	2.5 nm in rod
+comma	2,5 nm in rod
+point	7 yards in furlong
+comma	7 yards in furlong
+point	0.25 furlong in m
+comma	0,25 furlong in m
+point	0.5 micrometer in inch
+comma	0,5 micrometer in inch
+point	3 mil in furlong
+comma	3 mil in furlong
+point	2.5 m in mil
+comma	2,5 m in mil
+point	0.25 cable in yards
+comma	0,25 cable in yards
+point	60 league in cable
+comma	60 league in cable
+point	3 micrometer in chain
+comma	3 micrometer in chain
+point	3 micrometer in cm
+comma	3 micrometer in cm
+point	12 miles in micrometer
+comma	12 miles in micrometer
+point	100 m in furlong
+comma	100 m in furlong
+point	60 yards in nautical mile
+comma	60 yards in nautical mile
+point	0.25 cable in inches
+comma	0,25 cable in inches
+point	1 km in chain
+comma	1 km in chain
+point	0.5 cable in furlong
+comma	0,5 cable in furlong
+point	10 chain in inch
+comma	10 chain in inch
+point	7 miles in nautical mile
+comma	7 miles in nautical mile
+point	0.5 league in point
+comma	0,5 league in point
+point	100 meters in cable
+comma	100 meters in cable
+point	12 rod in league
+comma	12 rod in league
+point	0.25 league in km
+comma	0,25 league in km
+point	10 mil in chain
+comma	10 mil in chain
+point	60 yards in chain
+comma	60 yards in chain
+point	100 nm in inch
+comma	100 nm in inch
+point	1234.5 miles in m
+comma	1234,5 miles in m
+point	100 chain in rod
+comma	100 chain in rod
+point	1234.5 nm in feet
+comma	1234,5 nm in feet
+point	7 micrometer in mil
+comma	7 micrometer in mil
+point	2.5 point in micrometer
+comma	2,5 point in micrometer
+point	42 nm in nautical mile
+comma	42 nm in nautical mile
+point	3 meters in ft
+comma	3 meters in ft
+point	0.5 miles in feet
+comma	0,5 miles in feet
+point	12 km in rod
+comma	12 km in rod
+point	42 furlong in nautical mile
+comma	42 furlong in nautical mile
+point	7 rod in yards
+comma	7 rod in yards
+point	0.5 meters in league
+comma	0,5 meters in league
+point	7 miles in chain
+comma	7 miles in chain
+point	60 cable in meters
+comma	60 cable in meters
+point	12 mil in cm
+comma	12 mil in cm
+point	0.5 nm in inches
+comma	0,5 nm in inches
+point	1 miles in yards
+comma	1 miles in yards
+point	7 meters in point
+comma	7 meters in point
+point	7 ft in m
+comma	7 ft in m
+point	12 point in km
+comma	12 point in km
+point	1234.5 miles in hand
+comma	1234,5 miles in hand
+point	7 furlong in yards
+comma	7 furlong in yards
+point	2.5 km in yards
+comma	2,5 km in yards
+point	1 yards in cm
+comma	1 yards in cm
+point	1 mil in feet
+comma	1 mil in feet
+point	100 m in nautical mile
+comma	100 m in nautical mile
+point	2.5 nm in mil
+comma	2,5 nm in mil
+point	42 m in nm
+comma	42 m in nm
+point	2.5 cable in mm
+comma	2,5 cable in mm
+point	0.25 micrometer in rod
+comma	0,25 micrometer in rod
+point	0.25 inches in rod
+comma	0,25 inches in rod
+point	3 cable in chain
+comma	3 cable in chain
+point	10 yards in rod
+comma	10 yards in rod
+point	1234.5 m in league
+comma	1234,5 m in league
+point	0.25 mil in point
+comma	0,25 mil in point
+point	10 league in feet
+comma	10 league in feet
+point	100 rod in nautical mile
+comma	100 rod in nautical mile
+point	7 mm in inch
+comma	7 mm in inch
+point	0.5 cm in miles
+comma	0,5 cm in miles
+point	10 cm in furlong
+comma	10 cm in furlong
+point	60 league in rod
+comma	60 league in rod
+point	3 inches in cm
+comma	3 inches in cm
+point	12 point in miles
+comma	12 point in miles
+point	1234.5 mil in mm
+comma	1234,5 mil in mm
+point	100 meters in miles
+comma	100 meters in miles
+point	7 cable + 0.5 league
+comma	7 cable + 0,5 league
+point	42 mm + 1 km
+comma	42 mm + 1 km
+point	60 cm + 3 yards
+comma	60 cm + 3 yards
+point	2.5 inch + 60 miles
+comma	2,5 inch + 60 miles
+point	0.25 inch + 1234.5 meters
+comma	0,25 inch + 1234,5 meters
+point	3 cable + 2.5 cm
+comma	3 cable + 2,5 cm
+point	2.5 yards + 1234.5 micrometer
+comma	2,5 yards + 1234,5 micrometer
+point	3 cm + 1234.5 rod
+comma	3 cm + 1234,5 rod
+point	42 inches + 60 miles
+comma	42 inches + 60 miles
+point	0.5 inch + 0.5 rod
+comma	0,5 inch + 0,5 rod
+point	100 micrometer + 60 league
+comma	100 micrometer + 60 league
+point	42 inch + 10 km
+comma	42 inch + 10 km
+point	10 furlong + 12 meters
+comma	10 furlong + 12 meters
+point	12 point + 2.5 m
+comma	12 point + 2,5 m
+point	1234.5 league + 60 cm
+comma	1234,5 league + 60 cm
+point	10 mm + 2.5 yards
+comma	10 mm + 2,5 yards
+point	1234.5 point + 0.5 mil
+comma	1234,5 point + 0,5 mil
+point	60 league + 7 nm
+comma	60 league + 7 nm
+point	3 hand + 42 km
+comma	3 hand + 42 km
+point	12 mil + 0.25 ft
+comma	12 mil + 0,25 ft
+point	42 hand + 10 point
+comma	42 hand + 10 point
+point	60 nautical mile + 42 ft
+comma	60 nautical mile + 42 ft
+point	10 inches + 2.5 feet
+comma	10 inches + 2,5 feet
+point	3 hand + 10 meters
+comma	3 hand + 10 meters
+point	7 km + 12 furlong
+comma	7 km + 12 furlong
+point	60 hand + 1 yards
+comma	60 hand + 1 yards
+point	3 micrometer + 0.25 miles
+comma	3 micrometer + 0,25 miles
+point	60 meters + 100 nm
+comma	60 meters + 100 nm
+point	10 m + 7 yards
+comma	10 m + 7 yards
+point	7 mm + 100 micrometer
+comma	7 mm + 100 micrometer
+point	2.5 m + 7 miles
+comma	2,5 m + 7 miles
+point	100 feet + 1234.5 point
+comma	100 feet + 1234,5 point
+point	1 mm + 60 mil
+comma	1 mm + 60 mil
+point	10 cable + 7 mil
+comma	10 cable + 7 mil
+point	1 feet + 42 hand
+comma	1 feet + 42 hand
+point	0.5 chain + 3 miles
+comma	0,5 chain + 3 miles
+point	1234.5 miles + 1 cm
+comma	1234,5 miles + 1 cm
+point	60 mil + 2.5 hand
+comma	60 mil + 2,5 hand
+point	0.5 inch + 60 yards
+comma	0,5 inch + 60 yards
+point	1 cable + 0.5 micrometer
+comma	1 cable + 0,5 micrometer
+point	100 m
+comma	100 m
+point	1 meters
+comma	1 meters
+point	100 km
+comma	100 km
+point	1234.5 cm
+comma	1234,5 cm
+point	60 mm
+comma	60 mm
+point	0.25 micrometer
+comma	0,25 micrometer
+point	1 nm
+comma	1 nm
+point	100 inch
+comma	100 inch
+point	2.5 inches
+comma	2,5 inches
+point	1 ft
+comma	1 ft
+point	0.25 feet
+comma	0,25 feet
+point	1234.5 yards
+comma	1234,5 yards
+point	42 miles
+comma	42 miles
+point	1 nautical mile
+comma	1 nautical mile
+point	60 league
+comma	60 league
+point	12 furlong
+comma	12 furlong
+point	2.5 chain
+comma	2,5 chain
+point	42 cable
+comma	42 cable
+point	12 rod
+comma	12 rod
+point	3 hand
+comma	3 hand
+point	0.5 mil
+comma	0,5 mil
+point	10 point
+comma	10 point
+point	1 sq cm in sq km
+comma	1 sq cm in sq km
+point	7 sq in in acres
+comma	7 sq in in acres
+point	12 square feet in acres
+comma	12 square feet in acres
+point	7 sq ft in sq km
+comma	7 sq ft in sq km
+point	42 sq ft in sqm
+comma	42 sq ft in sqm
+point	100 sq cm in acres
+comma	100 sq cm in acres
+point	0.25 sqm in sq in
+comma	0,25 sqm in sq in
+point	2.5 sq cm in sq in
+comma	2,5 sq cm in sq in
+point	7 acres in are
+comma	7 acres in are
+point	1234.5 sqm in hectare
+comma	1234,5 sqm in hectare
+point	100 are in sq in
+comma	100 are in sq in
+point	100 sq in in sq ft
+comma	100 sq in in sq ft
+point	1234.5 acres in sq cm
+comma	1234,5 acres in sq cm
+point	60 sqm in are
+comma	60 sqm in are
+point	1234.5 are in acres
+comma	1234,5 are in acres
+point	42 square feet in sqm
+comma	42 square feet in sqm
+point	1234.5 are in sq ft
+comma	1234,5 are in sq ft
+point	60 are in hectare
+comma	60 are in hectare
+point	60 sq ft in acres
+comma	60 sq ft in acres
+point	1 sq km in square feet
+comma	1 sq km in square feet
+point	7 sq cm in sq ft
+comma	7 sq cm in sq ft
+point	0.5 hectare in are
+comma	0,5 hectare in are
+point	7 acres in hectare
+comma	7 acres in hectare
+point	12 sq ft in sq in
+comma	12 sq ft in sq in
+point	0.5 square feet in sq in
+comma	0,5 square feet in sq in
+point	12 sq cm in hectare
+comma	12 sq cm in hectare
+point	3 are in sq km
+comma	3 are in sq km
+point	42 sq ft in are
+comma	42 sq ft in are
+point	0.5 are in sqm
+comma	0,5 are in sqm
+point	0.25 sq km in sq ft
+comma	0,25 sq km in sq ft
+point	60 sqm in sq cm
+comma	60 sqm in sq cm
+point	10 sq cm in square feet
+comma	10 sq cm in square feet
+point	60 sq ft in sq cm
+comma	60 sq ft in sq cm
+point	0.5 hectare in sqm
+comma	0,5 hectare in sqm
+point	7 sq ft in hectare
+comma	7 sq ft in hectare
+point	100 sq in in square feet
+comma	100 sq in in square feet
+point	10 sq km in are
+comma	10 sq km in are
+point	3 hectare in sq km
+comma	3 hectare in sq km
+point	0.25 square feet in are
+comma	0,25 square feet in are
+point	10 sq km in acres
+comma	10 sq km in acres
+point	42 sq in in hectare
+comma	42 sq in in hectare
+point	10 sq km in sq in
+comma	10 sq km in sq in
+point	42 hectare in sq in
+comma	42 hectare in sq in
+point	7 square feet in sq km
+comma	7 square feet in sq km
+point	12 acres in sq km
+comma	12 acres in sq km
+point	1 hectare in sq ft
+comma	1 hectare in sq ft
+point	7 sq in in sq cm
+comma	7 sq in in sq cm
+point	0.25 hectare in acres
+comma	0,25 hectare in acres
+point	7 are in square feet
+comma	7 are in square feet
+point	60 sq km in sq cm
+comma	60 sq km in sq cm
+point	10 sq km in sqm
+comma	10 sq km in sqm
+point	42 acres in sq in
+comma	42 acres in sq in
+point	42 hectare in square feet
+comma	42 hectare in square feet
+point	60 acres in square feet
+comma	60 acres in square feet
+point	0.5 sqm in sq km
+comma	0,5 sqm in sq km
+point	1 square feet in hectare
+comma	1 square feet in hectare
+point	100 sq in in sqm
+comma	100 sq in in sqm
+point	0.25 sq cm in sqm
+comma	0,25 sq cm in sqm
+point	0.5 sq km in hectare
+comma	0,5 sq km in hectare
+point	7 hectare in sq cm
+comma	7 hectare in sq cm
+point	1234.5 sqm + 10 sq ft
+comma	1234,5 sqm + 10 sq ft
+point	7 sq cm + 7 are
+comma	7 sq cm + 7 are
+point	7 acres + 7 sq ft
+comma	7 acres + 7 sq ft
+point	60 sq in + 0.25 are
+comma	60 sq in + 0,25 are
+point	1234.5 sq in + 12 sq km
+comma	1234,5 sq in + 12 sq km
+point	60 are + 100 sq cm
+comma	60 are + 100 sq cm
+point	0.5 sqm + 1 square feet
+comma	0,5 sqm + 1 square feet
+point	0.5 acres + 10 sqm
+comma	0,5 acres + 10 sqm
+point	100 square feet + 3 sq cm
+comma	100 square feet + 3 sq cm
+point	12 sqm + 12 acres
+comma	12 sqm + 12 acres
+point	7 sqm
+comma	7 sqm
+point	100 sq km
+comma	100 sq km
+point	1 sq ft
+comma	1 sq ft
+point	1234.5 square feet
+comma	1234,5 square feet
+point	2.5 sq cm
+comma	2,5 sq cm
+point	3 hectare
+comma	3 hectare
+point	60 are
+comma	60 are
+point	12 acres
+comma	12 acres
+point	2.5 sq in
+comma	2,5 sq in
+point	2.5 ml in tsp
+comma	2,5 ml in tsp
+point	42 L in mL
+comma	42 L in mL
+point	1 ml in cu m
+comma	1 ml in cu m
+point	12 ml in dl
+comma	12 ml in dl
+point	1234.5 tbsp in tsp
+comma	1234,5 tbsp in tsp
+point	1 dl in cu ft
+comma	1 dl in cu ft
+point	12 ml in pints
+comma	12 ml in pints
+point	100 pints in ml
+comma	100 pints in ml
+point	0.25 cl in quart
+comma	0,25 cl in quart
+point	1 cu m in cl
+comma	1 cu m in cl
+point	3 cu cm in pints
+comma	3 cu cm in pints
+point	60 cu cm in dl
+comma	60 cu cm in dl
+point	0.5 quart in liters
+comma	0,5 quart in liters
+point	7 cl in cu ft
+comma	7 cl in cu ft
+point	1234.5 quart in cu ft
+comma	1234,5 quart in cu ft
+point	2.5 tsp in quart
+comma	2,5 tsp in quart
+point	0.25 ml in gallons
+comma	0,25 ml in gallons
+point	1234.5 gallons in cups
+comma	1234,5 gallons in cups
+point	3 mL in cups
+comma	3 mL in cups
+point	10 pints in gallons
+comma	10 pints in gallons
+point	0.25 tbsp in ml
+comma	0,25 tbsp in ml
+point	12 quart in mL
+comma	12 quart in mL
+point	0.25 mL in cu ft
+comma	0,25 mL in cu ft
+point	12 tsp in cl
+comma	12 tsp in cl
+point	1234.5 tsp in dl
+comma	1234,5 tsp in dl
+point	3 cu ft in cl
+comma	3 cu ft in cl
+point	42 cubic inches in pints
+comma	42 cubic inches in pints
+point	42 gallons in cubic inches
+comma	42 gallons in cubic inches
+point	3 cups in quart
+comma	3 cups in quart
+point	3 cu m in mL
+comma	3 cu m in mL
+point	10 tbsp in gallons
+comma	10 tbsp in gallons
+point	3 quart in cups
+comma	3 quart in cups
+point	1234.5 cubic inches in tbsp
+comma	1234,5 cubic inches in tbsp
+point	100 quart in gallons
+comma	100 quart in gallons
+point	10 quart in L
+comma	10 quart in L
+point	2.5 dl in ml
+comma	2,5 dl in ml
+point	2.5 cu cm in L
+comma	2,5 cu cm in L
+point	0.5 gallons in cu cm
+comma	0,5 gallons in cu cm
+point	0.5 liters in quart
+comma	0,5 liters in quart
+point	1234.5 mL in tbsp
+comma	1234,5 mL in tbsp
+point	10 dl in tbsp
+comma	10 dl in tbsp
+point	100 liters in tsp
+comma	100 liters in tsp
+point	10 L in tsp
+comma	10 L in tsp
+point	7 gallons in tsp
+comma	7 gallons in tsp
+point	1 gallons in cu m
+comma	1 gallons in cu m
+point	0.25 cubic inches in cu m
+comma	0,25 cubic inches in cu m
+point	2.5 cu cm in tbsp
+comma	2,5 cu cm in tbsp
+point	1 ml in tbsp
+comma	1 ml in tbsp
+point	60 cl in gallons
+comma	60 cl in gallons
+point	12 mL in tsp
+comma	12 mL in tsp
+point	1234.5 cu ft in tsp
+comma	1234,5 cu ft in tsp
+point	100 cu ft in ml
+comma	100 cu ft in ml
+point	60 cups in tsp
+comma	60 cups in tsp
+point	2.5 cu m in liters
+comma	2,5 cu m in liters
+point	12 tbsp in liters
+comma	12 tbsp in liters
+point	2.5 tsp in pints
+comma	2,5 tsp in pints
+point	1 cl in cu m
+comma	1 cl in cu m
+point	1 cu ft in cu m
+comma	1 cu ft in cu m
+point	1 L in cu m
+comma	1 L in cu m
+point	10 cl in cubic inches
+comma	10 cl in cubic inches
+point	42 mL in pints
+comma	42 mL in pints
+point	100 tsp in ml
+comma	100 tsp in ml
+point	10 cubic inches in tsp
+comma	10 cubic inches in tsp
+point	10 gallons in L
+comma	10 gallons in L
+point	0.25 pints in mL
+comma	0,25 pints in mL
+point	1234.5 tbsp in cu cm
+comma	1234,5 tbsp in cu cm
+point	60 cl in cups
+comma	60 cl in cups
+point	7 tbsp in dl
+comma	7 tbsp in dl
+point	10 cu m in gallons
+comma	10 cu m in gallons
+point	2.5 mL in gallons
+comma	2,5 mL in gallons
+point	1 cubic inches in cu ft
+comma	1 cubic inches in cu ft
+point	0.5 tbsp in pints
+comma	0,5 tbsp in pints
+point	100 ml in cl
+comma	100 ml in cl
+point	1 cups in cl
+comma	1 cups in cl
+point	60 quart in cubic inches
+comma	60 quart in cubic inches
+point	60 cu ft in dl
+comma	60 cu ft in dl
+point	1 cl in ml
+comma	1 cl in ml
+point	0.5 L in cubic inches
+comma	0,5 L in cubic inches
+point	12 dl in cups
+comma	12 dl in cups
+point	2.5 ml in cu cm
+comma	2,5 ml in cu cm
+point	60 mL in dl
+comma	60 mL in dl
+point	60 tsp in cups
+comma	60 tsp in cups
+point	0.25 quart in tsp
+comma	0,25 quart in tsp
+point	0.25 cu cm in gallons
+comma	0,25 cu cm in gallons
+point	100 pints in cups
+comma	100 pints in cups
+point	60 liters in cu ft
+comma	60 liters in cu ft
+point	1234.5 tsp in L
+comma	1234,5 tsp in L
+point	1234.5 cu cm in cu ft
+comma	1234,5 cu cm in cu ft
+point	0.25 dl in liters
+comma	0,25 dl in liters
+point	0.25 tsp in cu ft
+comma	0,25 tsp in cu ft
+point	1 mL in liters
+comma	1 mL in liters
+point	3 tsp in cubic inches
+comma	3 tsp in cubic inches
+point	10 gallons in dl
+comma	10 gallons in dl
+point	60 cu ft in pints
+comma	60 cu ft in pints
+point	100 cups in mL
+comma	100 cups in mL
+point	12 quart in cu cm
+comma	12 quart in cu cm
+point	12 cubic inches in cl
+comma	12 cubic inches in cl
+point	0.5 tbsp in cu ft
+comma	0,5 tbsp in cu ft
+point	2.5 gallons in cu ft
+comma	2,5 gallons in cu ft
+point	0.5 ml in L
+comma	0,5 ml in L
+point	42 pints in cu m
+comma	42 pints in cu m
+point	3 tbsp in mL
+comma	3 tbsp in mL
+point	12 pints in L
+comma	12 pints in L
+point	1 cl in dl
+comma	1 cl in dl
+point	1 liters in ml
+comma	1 liters in ml
+point	10 quart in ml
+comma	10 quart in ml
+point	42 cu m in tbsp
+comma	42 cu m in tbsp
+point	1234.5 pints in cu cm
+comma	1234,5 pints in cu cm
+point	0.25 cu m in tsp
+comma	0,25 cu m in tsp
+point	12 tsp in cu cm
+comma	12 tsp in cu cm
+point	60 gallons in liters
+comma	60 gallons in liters
+point	0.25 L in pints
+comma	0,25 L in pints
+point	1234.5 mL in cl
+comma	1234,5 mL in cl
+point	3 cu cm in tsp
+comma	3 cu cm in tsp
+point	1234.5 tbsp in cups
+comma	1234,5 tbsp in cups
+point	7 cubic inches in cups
+comma	7 cubic inches in cups
+point	60 cu cm in liters
+comma	60 cu cm in liters
+point	12 dl in tsp
+comma	12 dl in tsp
+point	60 tbsp in cubic inches
+comma	60 tbsp in cubic inches
+point	1 cu m in pints
+comma	1 cu m in pints
+point	10 cu ft + 0.25 mL
+comma	10 cu ft + 0,25 mL
+point	60 ml + 3 cubic inches
+comma	60 ml + 3 cubic inches
+point	12 cups + 0.5 cu ft
+comma	12 cups + 0,5 cu ft
+point	0.5 pints + 42 tbsp
+comma	0,5 pints + 42 tbsp
+point	60 L + 42 cups
+comma	60 L + 42 cups
+point	0.5 ml + 0.5 liters
+comma	0,5 ml + 0,5 liters
+point	100 cl + 10 pints
+comma	100 cl + 10 pints
+point	100 liters + 2.5 cl
+comma	100 liters + 2,5 cl
+point	12 gallons + 12 cl
+comma	12 gallons + 12 cl
+point	100 cu cm + 0.25 quart
+comma	100 cu cm + 0,25 quart
+point	12 cu m + 2.5 cu ft
+comma	12 cu m + 2,5 cu ft
+point	42 gallons + 3 quart
+comma	42 gallons + 3 quart
+point	10 dl + 60 cl
+comma	10 dl + 60 cl
+point	0.5 cups + 10 ml
+comma	0,5 cups + 10 ml
+point	1234.5 L + 0.25 cu ft
+comma	1234,5 L + 0,25 cu ft
+point	3 pints + 0.25 cubic inches
+comma	3 pints + 0,25 cubic inches
+point	3 dl + 10 L
+comma	3 dl + 10 L
+point	7 cups + 42 pints
+comma	7 cups + 42 pints
+point	7 L + 0.25 cu cm
+comma	7 L + 0,25 cu cm
+point	3 dl + 12 pints
+comma	3 dl + 12 pints
+point	12 L
+comma	12 L
+point	7 liters
+comma	7 liters
+point	0.25 mL
+comma	0,25 mL
+point	0.5 ml
+comma	0,5 ml
+point	60 cu m
+comma	60 cu m
+point	1 cu cm
+comma	1 cu cm
+point	7 cu ft
+comma	7 cu ft
+point	1 cubic inches
+comma	1 cubic inches
+point	60 gallons
+comma	60 gallons
+point	7 pints
+comma	7 pints
+point	60 quart
+comma	60 quart
+point	42 cups
+comma	42 cups
+point	1234.5 tsp
+comma	1234,5 tsp
+point	2.5 tbsp
+comma	2,5 tbsp
+point	0.5 dl
+comma	0,5 dl
+point	12 cl
+comma	12 cl
+point	3 oz in stone
+comma	3 oz in stone
+point	100 lbs in kg
+comma	100 lbs in kg
+point	10 mg in grams
+comma	10 mg in grams
+point	1 mg in tonne
+comma	1 mg in tonne
+point	12 carat in g
+comma	12 carat in g
+point	0.25 centner in carat
+comma	0,25 centner in carat
+point	100 centner in kg
+comma	100 centner in kg
+point	0.25 centner in mg
+comma	0,25 centner in mg
+point	10 carat in mg
+comma	10 carat in mg
+point	7 stone in kg
+comma	7 stone in kg
+point	100 carat in lbs
+comma	100 carat in lbs
+point	60 oz in lb
+comma	60 oz in lb
+point	42 pounds in g
+comma	42 pounds in g
+point	10 oz in carat
+comma	10 oz in carat
+point	3 stone in g
+comma	3 stone in g
+point	42 lbs in stone
+comma	42 lbs in stone
+point	2.5 mg in carat
+comma	2,5 mg in carat
+point	60 lbs in tonne
+comma	60 lbs in tonne
+point	100 kg in lb
+comma	100 kg in lb
+point	60 centner in stone
+comma	60 centner in stone
+point	10 oz in mg
+comma	10 oz in mg
+point	3 g in lbs
+comma	3 g in lbs
+point	3 lb in centner
+comma	3 lb in centner
+point	42 grams in mg
+comma	42 grams in mg
+point	42 g in tonne
+comma	42 g in tonne
+point	3 g in stone
+comma	3 g in stone
+point	60 tonne in g
+comma	60 tonne in g
+point	12 stone in oz
+comma	12 stone in oz
+point	100 lbs in mg
+comma	100 lbs in mg
+point	100 oz in pounds
+comma	100 oz in pounds
+point	0.5 centner in g
+comma	0,5 centner in g
+point	10 kg in centner
+comma	10 kg in centner
+point	3 tonne in lb
+comma	3 tonne in lb
+point	60 stone in lb
+comma	60 stone in lb
+point	7 grams in lbs
+comma	7 grams in lbs
+point	10 tonne in pounds
+comma	10 tonne in pounds
+point	0.25 g in lb
+comma	0,25 g in lb
+point	0.25 stone in pounds
+comma	0,25 stone in pounds
+point	1 grams in oz
+comma	1 grams in oz
+point	10 lb in oz
+comma	10 lb in oz
+point	60 centner in lb
+comma	60 centner in lb
+point	2.5 kg in lbs
+comma	2,5 kg in lbs
+point	42 centner in oz
+comma	42 centner in oz
+point	1 tonne in grams
+comma	1 tonne in grams
+point	42 g in oz
+comma	42 g in oz
+point	12 mg in pounds
+comma	12 mg in pounds
+point	1 carat in pounds
+comma	1 carat in pounds
+point	100 lb in kg
+comma	100 lb in kg
+point	10 stone in tonne
+comma	10 stone in tonne
+point	0.25 stone in grams
+comma	0,25 stone in grams
+point	0.5 pounds in oz
+comma	0,5 pounds in oz
+point	1234.5 carat in centner
+comma	1234,5 carat in centner
+point	42 tonne in stone
+comma	42 tonne in stone
+point	100 kg in tonne
+comma	100 kg in tonne
+point	1 lb in tonne
+comma	1 lb in tonne
+point	1234.5 carat in kg
+comma	1234,5 carat in kg
+point	60 lbs in centner
+comma	60 lbs in centner
+point	0.5 stone in mg
+comma	0,5 stone in mg
+point	0.25 kg in pounds
+comma	0,25 kg in pounds
+point	0.25 tonne in carat
+comma	0,25 tonne in carat
+point	0.25 grams in carat
+comma	0,25 grams in carat
+point	42 pounds in grams
+comma	42 pounds in grams
+point	1 grams in kg
+comma	1 grams in kg
+point	2.5 pounds in stone
+comma	2,5 pounds in stone
+point	2.5 carat in stone
+comma	2,5 carat in stone
+point	100 centner in grams
+comma	100 centner in grams
+point	12 carat in grams
+comma	12 carat in grams
+point	10 carat in lb
+comma	10 carat in lb
+point	12 carat in oz
+comma	12 carat in oz
+point	12 lb in mg
+comma	12 lb in mg
+point	1 g in kg
+comma	1 g in kg
+point	12 mg in lbs
+comma	12 mg in lbs
+point	10 mg in stone
+comma	10 mg in stone
+point	2.5 tonne in lbs
+comma	2,5 tonne in lbs
+point	10 grams in stone
+comma	10 grams in stone
+point	10 centner in lbs
+comma	10 centner in lbs
+point	100 lbs in g
+comma	100 lbs in g
+point	2.5 tonne in centner
+comma	2,5 tonne in centner
+point	1234.5 g in mg
+comma	1234,5 g in mg
+point	2.5 pounds in tonne
+comma	2,5 pounds in tonne
+point	0.25 lbs in grams
+comma	0,25 lbs in grams
+point	1 kg in stone
+comma	1 kg in stone
+point	0.5 stone in lbs
+comma	0,5 stone in lbs
+point	10 carat in tonne
+comma	10 carat in tonne
+point	1 oz in lbs
+comma	1 oz in lbs
+point	10 centner in tonne
+comma	10 centner in tonne
+point	1234.5 grams in lb
+comma	1234,5 grams in lb
+point	0.5 g in centner
+comma	0,5 g in centner
+point	7 grams in tonne
+comma	7 grams in tonne
+point	42 oz in kg
+comma	42 oz in kg
+point	3 lb + 60 carat
+comma	3 lb + 60 carat
+point	0.5 kg + 100 grams
+comma	0,5 kg + 100 grams
+point	7 g + 2.5 pounds
+comma	7 g + 2,5 pounds
+point	1 kg + 3 carat
+comma	1 kg + 3 carat
+point	12 mg + 10 kg
+comma	12 mg + 10 kg
+point	100 lbs + 1234.5 carat
+comma	100 lbs + 1234,5 carat
+point	100 tonne + 0.5 oz
+comma	100 tonne + 0,5 oz
+point	0.25 mg + 100 lb
+comma	0,25 mg + 100 lb
+point	2.5 kg + 42 mg
+comma	2,5 kg + 42 mg
+point	0.5 lb + 2.5 stone
+comma	0,5 lb + 2,5 stone
+point	12 tonne + 0.25 mg
+comma	12 tonne + 0,25 mg
+point	7 g + 42 carat
+comma	7 g + 42 carat
+point	0.25 oz + 60 centner
+comma	0,25 oz + 60 centner
+point	10 pounds + 60 kg
+comma	10 pounds + 60 kg
+point	0.25 kg + 3 g
+comma	0,25 kg + 3 g
+point	42 stone + 100 centner
+comma	42 stone + 100 centner
+point	60 kg + 60 oz
+comma	60 kg + 60 oz
+point	3 pounds + 0.5 carat
+comma	3 pounds + 0,5 carat
+point	12 stone + 10 carat
+comma	12 stone + 10 carat
+point	12 oz + 60 tonne
+comma	12 oz + 60 tonne
+point	1 g
+comma	1 g
+point	3 grams
+comma	3 grams
+point	12 kg
+comma	12 kg
+point	2.5 mg
+comma	2,5 mg
+point	3 tonne
+comma	3 tonne
+point	60 carat
+comma	60 carat
+point	0.25 centner
+comma	0,25 centner
+point	100 pounds
+comma	100 pounds
+point	10 lb
+comma	10 lb
+point	60 oz
+comma	60 oz
+point	1234.5 stone
+comma	1234,5 stone
+point	1234.5 lbs
+comma	1234,5 lbs
+point	2.5 TB in Gb
+comma	2,5 TB in Gb
+point	60 TiB in KiB
+comma	60 TiB in KiB
+point	12 GiB in bytes
+comma	12 GiB in bytes
+point	42 bits in GB
+comma	42 bits in GB
+point	10 Mb in kB
+comma	10 Mb in kB
+point	7 GiB in bits
+comma	7 GiB in bits
+point	10 GB in B
+comma	10 GB in B
+point	7 kB in KiB
+comma	7 kB in KiB
+point	3 MiB in bits
+comma	3 MiB in bits
+point	7 bytes in GB
+comma	7 bytes in GB
+point	2.5 GB in kB
+comma	2,5 GB in kB
+point	1234.5 MB in kB
+comma	1234,5 MB in kB
+point	12 TiB in kB
+comma	12 TiB in kB
+point	60 KiB in Gb
+comma	60 KiB in Gb
+point	12 TiB in MB
+comma	12 TiB in MB
+point	10 MiB in B
+comma	10 MiB in B
+point	7 kB in Mb
+comma	7 kB in Mb
+point	100 B in kB
+comma	100 B in kB
+point	1234.5 Mb in bytes
+comma	1234,5 Mb in bytes
+point	1234.5 Mb in Gb
+comma	1234,5 Mb in Gb
+point	100 b in MB
+comma	100 b in MB
+point	1234.5 B in GiB
+comma	1234,5 B in GiB
+point	12 MiB in kB
+comma	12 MiB in kB
+point	7 GB in Gb
+comma	7 GB in Gb
+point	42 bits in TiB
+comma	42 bits in TiB
+point	0.25 B in MB
+comma	0,25 B in MB
+point	3 MB in bytes
+comma	3 MB in bytes
+point	10 TiB in MiB
+comma	10 TiB in MiB
+point	12 kB in bytes
+comma	12 kB in bytes
+point	7 GB in GiB
+comma	7 GB in GiB
+point	42 KiB in bits
+comma	42 KiB in bits
+point	42 TB in GiB
+comma	42 TB in GiB
+point	12 TiB in Mb
+comma	12 TiB in Mb
+point	60 b in KiB
+comma	60 b in KiB
+point	0.5 GB in b
+comma	0,5 GB in b
+point	1234.5 bits in TB
+comma	1234,5 bits in TB
+point	7 kB in B
+comma	7 kB in B
+point	10 KiB in b
+comma	10 KiB in b
+point	0.25 bytes in Gb
+comma	0,25 bytes in Gb
+point	0.25 KiB in Mb
+comma	0,25 KiB in Mb
+point	0.25 Mb in TiB
+comma	0,25 Mb in TiB
+point	100 bits in GiB
+comma	100 bits in GiB
+point	3 MiB in bytes
+comma	3 MiB in bytes
+point	12 MiB in Gb
+comma	12 MiB in Gb
+point	0.5 TB in KiB
+comma	0,5 TB in KiB
+point	12 Gb in MB
+comma	12 Gb in MB
+point	1 bits in B
+comma	1 bits in B
+point	0.25 b in MiB
+comma	0,25 b in MiB
+point	60 Gb in bytes
+comma	60 Gb in bytes
+point	3 bits in Mb
+comma	3 bits in Mb
+point	100 GiB in TiB
+comma	100 GiB in TiB
+point	1 Gb in KiB
+comma	1 Gb in KiB
+point	1 GB in MiB
+comma	1 GB in MiB
+point	42 bytes in TiB
+comma	42 bytes in TiB
+point	60 GiB in b
+comma	60 GiB in b
+point	1234.5 GiB in MB
+comma	1234,5 GiB in MB
+point	10 b in Gb
+comma	10 b in Gb
+point	10 GB in TB
+comma	10 GB in TB
+point	100 MB in KiB
+comma	100 MB in KiB
+point	7 TB in bits
+comma	7 TB in bits
+point	42 B in GB
+comma	42 B in GB
+point	0.5 bits in KiB
+comma	0,5 bits in KiB
+point	0.25 GB in MB
+comma	0,25 GB in MB
+point	10 kB in MiB
+comma	10 kB in MiB
+point	12 bytes in GiB
+comma	12 bytes in GiB
+point	0.25 KiB in MiB
+comma	0,25 KiB in MiB
+point	100 KiB in bytes
+comma	100 KiB in bytes
+point	1234.5 GiB in B
+comma	1234,5 GiB in B
+point	100 bits in MB
+comma	100 bits in MB
+point	42 GiB in Gb
+comma	42 GiB in Gb
+point	0.5 KiB in TB
+comma	0,5 KiB in TB
+point	100 bytes in MiB
+comma	100 bytes in MiB
+point	2.5 TiB in Gb
+comma	2,5 TiB in Gb
+point	60 Mb in KiB
+comma	60 Mb in KiB
+point	100 Mb in B
+comma	100 Mb in B
+point	100 KiB in MB
+comma	100 KiB in MB
+point	10 B in Gb
+comma	10 B in Gb
+point	12 KiB in B
+comma	12 KiB in B
+point	0.25 MB in GiB
+comma	0,25 MB in GiB
+point	1 Gb in TB
+comma	1 Gb in TB
+point	3 TiB in B
+comma	3 TiB in B
+point	1234.5 TiB in bits
+comma	1234,5 TiB in bits
+point	1234.5 MB in TB
+comma	1234,5 MB in TB
+point	0.5 TiB in b
+comma	0,5 TiB in b
+point	2.5 Gb in B
+comma	2,5 Gb in B
+point	7 KiB in TiB
+comma	7 KiB in TiB
+point	7 TB in TiB
+comma	7 TB in TiB
+point	2.5 GB in bytes
+comma	2,5 GB in bytes
+point	7 Gb in TiB
+comma	7 Gb in TiB
+point	100 MB in MiB
+comma	100 MB in MiB
+point	10 GiB + 2.5 TB
+comma	10 GiB + 2,5 TB
+point	1234.5 Mb + 3 b
+comma	1234,5 Mb + 3 b
+point	100 Mb + 0.5 MiB
+comma	100 Mb + 0,5 MiB
+point	1234.5 bytes + 42 kB
+comma	1234,5 bytes + 42 kB
+point	42 GiB + 42 MiB
+comma	42 GiB + 42 MiB
+point	10 KiB + 2.5 GB
+comma	10 KiB + 2,5 GB
+point	100 kB + 12 TB
+comma	100 kB + 12 TB
+point	2.5 TB + 42 MiB
+comma	2,5 TB + 42 MiB
+point	60 Gb + 3 Mb
+comma	60 Gb + 3 Mb
+point	7 Gb + 42 kB
+comma	7 Gb + 42 kB
+point	12 MB + 1 bits
+comma	12 MB + 1 bits
+point	60 Gb + 100 GiB
+comma	60 Gb + 100 GiB
+point	100 GiB + 60 KiB
+comma	100 GiB + 60 KiB
+point	100 TiB + 100 GB
+comma	100 TiB + 100 GB
+point	2.5 MB + 0.25 Mb
+comma	2,5 MB + 0,25 Mb
+point	12 b
+comma	12 b
+point	12 bits
+comma	12 bits
+point	60 B
+comma	60 B
+point	7 bytes
+comma	7 bytes
+point	3 kB
+comma	3 kB
+point	1234.5 MB
+comma	1234,5 MB
+point	0.5 GB
+comma	0,5 GB
+point	3 TB
+comma	3 TB
+point	12 Mb
+comma	12 Mb
+point	1234.5 Gb
+comma	1234,5 Gb
+point	1 KiB
+comma	1 KiB
+point	100 MiB
+comma	100 MiB
+point	10 GiB
+comma	10 GiB
+point	100 TiB
+comma	100 TiB
+point	7 ms in years
+comma	7 ms in years
+point	100 months in s
+comma	100 months in s
+point	1234.5 seconds in wk
+comma	1234,5 seconds in wk
+point	12 hours in s
+comma	12 hours in s
+point	10 s in minutes
+comma	10 s in minutes
+point	7 days in ms
+comma	7 days in ms
+point	0.25 ms in min
+comma	0,25 ms in min
+point	10 min in weeks
+comma	10 min in weeks
+point	12 wk in s
+comma	12 wk in s
+point	3 minutes in months
+comma	3 minutes in months
+point	12 minutes in seconds
+comma	12 minutes in seconds
+point	1 months in minutes
+comma	1 months in minutes
+point	100 h in weeks
+comma	100 h in weeks
+point	60 months in wk
+comma	60 months in wk
+point	42 months in min
+comma	42 months in min
+point	1234.5 s in ms
+comma	1234,5 s in ms
+point	10 seconds in hours
+comma	10 seconds in hours
+point	1234.5 months in h
+comma	1234,5 months in h
+point	1 years in wk
+comma	1 years in wk
+point	3 h in minutes
+comma	3 h in minutes
+point	0.5 weeks in minutes
+comma	0,5 weeks in minutes
+point	60 s in wk
+comma	60 s in wk
+point	1234.5 ms in hours
+comma	1234,5 ms in hours
+point	42 s in h
+comma	42 s in h
+point	60 days in years
+comma	60 days in years
+point	0.5 months in hours
+comma	0,5 months in hours
+point	12 wk in days
+comma	12 wk in days
+point	0.25 minutes in ms
+comma	0,25 minutes in ms
+point	3 years in minutes
+comma	3 years in minutes
+point	7 minutes in hours
+comma	7 minutes in hours
+point	100 minutes in years
+comma	100 minutes in years
+point	100 years in weeks
+comma	100 years in weeks
+point	2.5 min in ms
+comma	2,5 min in ms
+point	12 months in seconds
+comma	12 months in seconds
+point	3 min in h
+comma	3 min in h
+point	12 h in s
+comma	12 h in s
+point	1 seconds in min
+comma	1 seconds in min
+point	100 minutes in s
+comma	100 minutes in s
+point	7 months in years
+comma	7 months in years
+point	1 years in months
+comma	1 years in months
+point	100 days in months
+comma	100 days in months
+point	7 s in hours
+comma	7 s in hours
+point	1 hours in years
+comma	1 hours in years
+point	7 hours in days
+comma	7 hours in days
+point	12 weeks in years
+comma	12 weeks in years
+point	2.5 s in min
+comma	2,5 s in min
+point	0.5 ms in seconds
+comma	0,5 ms in seconds
+point	0.25 seconds in h
+comma	0,25 seconds in h
+point	42 weeks in s
+comma	42 weeks in s
+point	100 hours in months
+comma	100 hours in months
+point	3 years in seconds
+comma	3 years in seconds
+point	1 h in wk
+comma	1 h in wk
+point	12 days in minutes
+comma	12 days in minutes
+point	10 minutes in weeks
+comma	10 minutes in weeks
+point	10 min in years
+comma	10 min in years
+point	2.5 wk in years
+comma	2,5 wk in years
+point	1234.5 weeks in h
+comma	1234,5 weeks in h
+point	1234.5 months in ms
+comma	1234,5 months in ms
+point	2.5 min in days
+comma	2,5 min in days
+point	0.5 seconds in months
+comma	0,5 seconds in months
+point	7 seconds in years
+comma	7 seconds in years
+point	0.5 wk in ms
+comma	0,5 wk in ms
+point	2.5 ms in wk
+comma	2,5 ms in wk
+point	1234.5 min in hours
+comma	1234,5 min in hours
+point	12 weeks in seconds
+comma	12 weeks in seconds
+point	0.25 days in weeks
+comma	0,25 days in weeks
+point	0.5 months in days
+comma	0,5 months in days
+point	0.25 days in wk
+comma	0,25 days in wk
+point	1234.5 minutes in days
+comma	1234,5 minutes in days
+point	100 seconds in days
+comma	100 seconds in days
+point	7 s in weeks
+comma	7 s in weeks
+point	12 h in ms
+comma	12 h in ms
+point	12 seconds in ms
+comma	12 seconds in ms
+point	0.25 hours in ms
+comma	0,25 hours in ms
+point	10 months in weeks
+comma	10 months in weeks
+point	42 s in months
+comma	42 s in months
+point	0.5 s in days
+comma	0,5 s in days
+point	10 wk in min
+comma	10 wk in min
+point	3 years in hours
+comma	3 years in hours
+point	10 wk in seconds
+comma	10 wk in seconds
+point	1 hours + 60 weeks
+comma	1 hours + 60 weeks
+point	7 hours + 100 wk
+comma	7 hours + 100 wk
+point	12 years + 7 ms
+comma	12 years + 7 ms
+point	1234.5 h + 1 years
+comma	1234,5 h + 1 years
+point	1 wk + 1234.5 minutes
+comma	1 wk + 1234,5 minutes
+point	60 days + 1 min
+comma	60 days + 1 min
+point	0.5 seconds + 10 weeks
+comma	0,5 seconds + 10 weeks
+point	100 hours + 7 minutes
+comma	100 hours + 7 minutes
+point	0.25 min + 60 seconds
+comma	0,25 min + 60 seconds
+point	60 seconds + 1234.5 minutes
+comma	60 seconds + 1234,5 minutes
+point	60 minutes + 42 wk
+comma	60 minutes + 42 wk
+point	42 ms + 1234.5 h
+comma	42 ms + 1234,5 h
+point	100 days + 60 seconds
+comma	100 days + 60 seconds
+point	1 days + 12 s
+comma	1 days + 12 s
+point	2.5 years + 0.5 h
+comma	2,5 years + 0,5 h
+point	1 h + 10 days
+comma	1 h + 10 days
+point	0.25 days + 2.5 h
+comma	0,25 days + 2,5 h
+point	100 wk + 42 hours
+comma	100 wk + 42 hours
+point	0.5 h + 12 months
+comma	0,5 h + 12 months
+point	12 ms + 0.25 s
+comma	12 ms + 0,25 s
+point	3 s
+comma	3 s
+point	7 seconds
+comma	7 seconds
+point	2.5 ms
+comma	2,5 ms
+point	1234.5 min
+comma	1234,5 min
+point	42 minutes
+comma	42 minutes
+point	12 h
+comma	12 h
+point	1 hours
+comma	1 hours
+point	2.5 days
+comma	2,5 days
+point	1 weeks
+comma	1 weeks
+point	1234.5 months
+comma	1234,5 months
+point	42 years
+comma	42 years
+point	0.25 wk
+comma	0,25 wk
+point	42 deg in radians
+comma	42 deg in radians
+point	42 deg in rad
+comma	42 deg in rad
+point	1234.5 rad in degrees
+comma	1234,5 rad in degrees
+point	3 degrees in radians
+comma	3 degrees in radians
+point	3 degrees + 0.5 rad
+comma	3 degrees + 0,5 rad
+point	0.5 rad + 7 deg
+comma	0,5 rad + 7 deg
+point	100 rad
+comma	100 rad
+point	0.5 radians
+comma	0,5 radians
+point	12 degrees
+comma	12 degrees
+point	100 deg
+comma	100 deg
+point	2.5 knots in mph
+comma	2,5 knots in mph
+point	7 mph in knots
+comma	7 mph in knots
+point	12 knots in km/h
+comma	12 knots in km/h
+point	12 kph in knots
+comma	12 kph in knots
+point	1234.5 m/s in knots
+comma	1234,5 m/s in knots
+point	60 knots in m/s
+comma	60 knots in m/s
+point	0.25 knots in kph
+comma	0,25 knots in kph
+point	10 km/h in mph
+comma	10 km/h in mph
+point	3 kph in m/s
+comma	3 kph in m/s
+point	1234.5 mph in km/h
+comma	1234,5 mph in km/h
+point	100 m/s in km/h
+comma	100 m/s in km/h
+point	2.5 mph in kph
+comma	2,5 mph in kph
+point	1234.5 m/s in mph
+comma	1234,5 m/s in mph
+point	7 km/h in knots
+comma	7 km/h in knots
+point	10 kph in mph
+comma	10 kph in mph
+point	12 km/h in m/s
+comma	12 km/h in m/s
+point	2.5 m/s + 0.25 kph
+comma	2,5 m/s + 0,25 kph
+point	42 mph + 1234.5 m/s
+comma	42 mph + 1234,5 m/s
+point	2.5 km/h
+comma	2,5 km/h
+point	0.5 mph
+comma	0,5 mph
+point	12 m/s
+comma	12 m/s
+point	1 knots
+comma	1 knots
+point	7 kph
+comma	7 kph
+point	12 mm in em
+comma	12 mm in em
+point	1 px in inch
+comma	1 px in inch
+point	60 inch in cm
+comma	60 inch in cm
+point	7 inch in pt
+comma	7 inch in pt
+point	2.5 em in pt
+comma	2,5 em in pt
+point	3 px in pt
+comma	3 px in pt
+point	60 px in em
+comma	60 px in em
+point	0.5 px in cm
+comma	0,5 px in cm
+point	12 inch in mm
+comma	12 inch in mm
+point	60 mm in inch
+comma	60 mm in inch
+point	7 pt in inch
+comma	7 pt in inch
+point	0.5 em in cm
+comma	0,5 em in cm
+point	2.5 mm in cm
+comma	2,5 mm in cm
+point	60 inch in em
+comma	60 inch in em
+point	1 px in mm
+comma	1 px in mm
+point	3 cm in px
+comma	3 cm in px
+point	60 mm in pt
+comma	60 mm in pt
+point	1234.5 em in px
+comma	1234,5 em in px
+point	60 pt in mm
+comma	60 pt in mm
+point	60 pt in cm
+comma	60 pt in cm
+point	1 em in inch
+comma	1 em in inch
+point	0.5 cm in pt
+comma	0,5 cm in pt
+point	60 cm in inch
+comma	60 cm in inch
+point	10 mm in px
+comma	10 mm in px
+point	7 cm + 100 em
+comma	7 cm + 100 em
+point	60 cm + 3 mm
+comma	60 cm + 3 mm
+point	12 pt + 60 px
+comma	12 pt + 60 px
+point	12 em + 0.25 mm
+comma	12 em + 0,25 mm
+point	1 pt + 60 em
+comma	1 pt + 60 em
+point	42 px
+comma	42 px
+point	1 pt
+comma	1 pt
+point	10 em
+comma	10 em
+point	3 inch
+comma	3 inch
+point	42 cm
+comma	42 cm
+point	12 mm
+comma	12 mm
+point	-40 K in fahrenheit
+comma	-40 K in fahrenheit
+point	100 fahrenheit in C
+comma	100 fahrenheit in C
+point	72 celsius in F
+comma	72 celsius in F
+point	20 fahrenheit in celsius
+comma	20 fahrenheit in celsius
+point	300 celsius in kelvin
+comma	300 celsius in kelvin
+point	37 kelvin in fahrenheit
+comma	37 kelvin in fahrenheit
+point	451 fahrenheit in celsius
+comma	451 fahrenheit in celsius
+point	37 C in K
+comma	37 C in K
+point	451 kelvin in fahrenheit
+comma	451 kelvin in fahrenheit
+point	72 K in celsius
+comma	72 K in celsius
+point	0 C in fahrenheit
+comma	0 C in fahrenheit
+point	100 C in kelvin
+comma	100 C in kelvin
+point	300 K in C
+comma	300 K in C
+point	451 C in kelvin
+comma	451 C in kelvin
+point	-40 F in K
+comma	-40 F in K
+point	72 fahrenheit in C
+comma	72 fahrenheit in C
+point	72 K in F
+comma	72 K in F
+point	-40 kelvin in fahrenheit
+comma	-40 kelvin in fahrenheit
+point	100 K in F
+comma	100 K in F
+point	37 K in F
+comma	37 K in F
+point	-40 C in F
+comma	-40 C in F
+point	300 C in kelvin
+comma	300 C in kelvin
+point	451 celsius in kelvin
+comma	451 celsius in kelvin
+point	300 C in K
+comma	300 C in K
+point	451 K in celsius
+comma	451 K in celsius
+point	37 F in celsius
+comma	37 F in celsius
+point	37 fahrenheit in K
+comma	37 fahrenheit in K
+point	100 fahrenheit in celsius
+comma	100 fahrenheit in celsius
+point	72 C in kelvin
+comma	72 C in kelvin
+point	37 K in C
+comma	37 K in C
+point	451 kelvin in celsius
+comma	451 kelvin in celsius
+point	100 celsius in F
+comma	100 celsius in F
+point	-40 kelvin in C
+comma	-40 kelvin in C
+point	7 GBP in USD
+comma	7 GBP in USD
+point	2.5 euro in €
+comma	2,5 euro in €
+point	3 RUB in EUR
+comma	3 RUB in EUR
+point	12 AUD in €
+comma	12 AUD in €
+point	2.5 RSD + 2.5 BTC
+comma	2,5 RSD + 2,5 BTC
+point	3 BTC + $3
+comma	3 BTC + $3
+point	1 BTC in dollars
+comma	1 BTC in dollars
+point	100 CHF + 100 GBP
+comma	100 CHF + 100 GBP
+point	€3 in EUR
+comma	€3 in EUR
+point	0.25 RUB in CAD
+comma	0,25 RUB in CAD
+point	1 CAD in CHF
+comma	1 CAD in CHF
+point	€2.5 + 2.5 CAD
+comma	€2,5 + 2,5 CAD
+point	12 CNY + 12 BTC
+comma	12 CNY + 12 BTC
+point	12 CNY + 12 CHF
+comma	12 CNY + 12 CHF
+point	0.5 euro in GBP
+comma	0,5 euro in GBP
+point	$1 + €1
+comma	$1 + €1
+point	12 AUD + 12 BTC
+comma	12 AUD + 12 BTC
+point	1234.5 euro in €
+comma	1234,5 euro in €
+point	1 CAD in RUB
+comma	1 CAD in RUB
+point	100 CNY in AUD
+comma	100 CNY in AUD
+point	£100 in $
+comma	£100 in $
+point	£2.5 in EUR
+comma	£2,5 in EUR
+point	3 JPY in AUD
+comma	3 JPY in AUD
+point	100 JPY + 100 CNY
+comma	100 JPY + 100 CNY
+point	0.5 AUD in EUR
+comma	0,5 AUD in EUR
+point	7 euro in RUB
+comma	7 euro in RUB
+point	10 dollars + 10 RUB
+comma	10 dollars + 10 RUB
+point	0.25 EUR + 0.25 euro
+comma	0,25 EUR + 0,25 euro
+point	£0.5 in CAD
+comma	£0,5 in CAD
+point	0.5 GBP in €
+comma	0,5 GBP in €
+point	$60 + 60 RUB
+comma	$60 + 60 RUB
+point	10 GBP + £10
+comma	10 GBP + £10
+point	60 euro in dollars
+comma	60 euro in dollars
+point	€10 in AUD
+comma	€10 in AUD
+point	7 AUD in JPY
+comma	7 AUD in JPY
+point	3 GBP in euro
+comma	3 GBP in euro
+point	60 RSD in €
+comma	60 RSD in €
+point	2.5 JPY in CAD
+comma	2,5 JPY in CAD
+point	3 CHF in EUR
+comma	3 CHF in EUR
+point	7 RUB in dollars
+comma	7 RUB in dollars
+point	€60 in GBP
+comma	€60 in GBP
+point	0.5 AUD in $
+comma	0,5 AUD in $
+point	€1234.5 + £1234.5
+comma	€1234,5 + £1234,5
+point	100 RSD + 100 EUR
+comma	100 RSD + 100 EUR
+point	£7 in EUR
+comma	£7 in EUR
+point	42 GBP + €42
+comma	42 GBP + €42
+point	1 BTC + £1
+comma	1 BTC + £1
+point	1234.5 RUB in £
+comma	1234,5 RUB in £
+point	£12 + 12 RUB
+comma	£12 + 12 RUB
+point	3 BTC in CAD
+comma	3 BTC in CAD
+point	1234.5 USD + 1234.5 CAD
+comma	1234,5 USD + 1234,5 CAD
+point	0.25 CAD + 0.25 CHF
+comma	0,25 CAD + 0,25 CHF
+point	1234.5 dollars in GBP
+comma	1234,5 dollars in GBP
+point	$0.25 in RUB
+comma	$0,25 in RUB
+point	60 RSD + 60 GBP
+comma	60 RSD + 60 GBP
+point	60 CHF in CAD
+comma	60 CHF in CAD
+point	1234.5 dollars in €
+comma	1234,5 dollars in €
+point	0.5 RUB in €
+comma	0,5 RUB in €
+point	1234.5 BTC + 1234.5 USD
+comma	1234,5 BTC + 1234,5 USD
+point	£0.25 in euro
+comma	£0,25 in euro
+point	3 RUB in £
+comma	3 RUB in £
+point	60 BTC in CAD
+comma	60 BTC in CAD
+point	£7 in AUD
+comma	£7 in AUD
+point	3 JPY in $
+comma	3 JPY in $
+point	100 BTC in €
+comma	100 BTC in €
+point	12 RSD in CAD
+comma	12 RSD in CAD
+point	12 RUB in CNY
+comma	12 RUB in CNY
+point	10 USD in CHF
+comma	10 USD in CHF
+point	42 CAD in RSD
+comma	42 CAD in RSD
+point	1 CAD in JPY
+comma	1 CAD in JPY
+point	42 dollars in £
+comma	42 dollars in £
+point	42 EUR + 42 JPY
+comma	42 EUR + 42 JPY
+point	£42 in GBP
+comma	£42 in GBP
+point	60 CHF in BTC
+comma	60 CHF in BTC
+point	0.25 CHF in CAD
+comma	0,25 CHF in CAD
+point	1 RSD in €
+comma	1 RSD in €
+point	12 CHF in AUD
+comma	12 CHF in AUD
+point	£60 in AUD
+comma	£60 in AUD
+point	0.25 RSD in CHF
+comma	0,25 RSD in CHF
+point	0.25 EUR in €
+comma	0,25 EUR in €
+point	1234.5 AUD in euro
+comma	1234,5 AUD in euro
+point	100 CHF in JPY
+comma	100 CHF in JPY
+point	0.5 RUB + 0.5 CNY
+comma	0,5 RUB + 0,5 CNY
+point	$7 in CNY
+comma	$7 in CNY
+point	12 AUD + 12 dollars
+comma	12 AUD + 12 dollars
+point	0.25 JPY in RSD
+comma	0,25 JPY in RSD
+point	€0.25 in RUB
+comma	€0,25 in RUB
+point	12 BTC in CNY
+comma	12 BTC in CNY
+point	42 GBP in CHF
+comma	42 GBP in CHF
+point	0.5 euro in CAD
+comma	0,5 euro in CAD
+point	12 euro in USD
+comma	12 euro in USD
+point	12 GBP in $
+comma	12 GBP in $
+point	7 EUR in JPY
+comma	7 EUR in JPY
+point	3 EUR in JPY
+comma	3 EUR in JPY
+point	42 CHF in €
+comma	42 CHF in €
+point	€12 in CAD
+comma	€12 in CAD
+point	42 EUR in £
+comma	42 EUR in £
+point	2.5 BTC in USD
+comma	2,5 BTC in USD
+point	10 CHF in BTC
+comma	10 CHF in BTC
+point	1 JPY + $1
+comma	1 JPY + $1
+point	1 GBP + $1
+comma	1 GBP + $1
+point	3 AUD in $
+comma	3 AUD in $
+point	0.25 dollars in €
+comma	0,25 dollars in €
+point	3 RSD in AUD
+comma	3 RSD in AUD
+point	1234.5 CAD in £
+comma	1234,5 CAD in £
+point	3 EUR in GBP
+comma	3 EUR in GBP
+point	1234.5 RSD in USD
+comma	1234,5 RSD in USD
+point	0.25 euro + $0.25
+comma	0,25 euro + $0,25
+point	1 GBP + 1 dollars
+comma	1 GBP + 1 dollars
+point	7 RUB in EUR
+comma	7 RUB in EUR
+point	€7 in EUR
+comma	€7 in EUR
+point	1234.5 USD in CHF
+comma	1234,5 USD in CHF
+point	100 CHF in dollars
+comma	100 CHF in dollars
+point	2.5 JPY in GBP
+comma	2,5 JPY in GBP
+point	€12 in £
+comma	€12 in £
+point	£100 + 100 dollars
+comma	£100 + 100 dollars
+point	0.25 USD + 0.25 EUR
+comma	0,25 USD + 0,25 EUR
+point	12 JPY in €
+comma	12 JPY in €
+point	€0.5 in AUD
+comma	€0,5 in AUD
+point	1234.5 EUR in CAD
+comma	1234,5 EUR in CAD
+point	2.5 dollars in $
+comma	2,5 dollars in $
+point	3 euro in EUR
+comma	3 euro in EUR
+point	$1 + 1 CHF
+comma	$1 + 1 CHF
+point	£1 in RSD
+comma	£1 in RSD
+point	1234.5 CHF in CAD
+comma	1234,5 CHF in CAD
+point	€100 + £100
+comma	€100 + £100
+point	7 EUR in £
+comma	7 EUR in £
+point	2.5 dollars + 2.5 USD
+comma	2,5 dollars + 2,5 USD
+point	60 EUR in CNY
+comma	60 EUR in CNY
+point	0.5 AUD in euro
+comma	0,5 AUD in euro
+point	12 CAD in CHF
+comma	12 CAD in CHF
+point	42 BTC in CAD
+comma	42 BTC in CAD
+point	0.5 RSD in €
+comma	0,5 RSD in €
+point	1234.5 JPY in USD
+comma	1234,5 JPY in USD
+point	12 RUB in RSD
+comma	12 RUB in RSD
+point	12 USD + 12 euro
+comma	12 USD + 12 euro
+point	1 euro + $1
+comma	1 euro + $1
+point	1234.5 BTC + $1234.5
+comma	1234,5 BTC + $1234,5
+point	42 BTC in €
+comma	42 BTC in €
+point	£42 + 42 CNY
+comma	£42 + 42 CNY
+point	1234.5 JPY in CAD
+comma	1234,5 JPY in CAD
+point	12 CAD in euro
+comma	12 CAD in euro
+point	60 EUR in RSD
+comma	60 EUR in RSD
+point	1 EUR in dollars
+comma	1 EUR in dollars
+point	42 GBP in USD
+comma	42 GBP in USD
+point	£1 in GBP
+comma	£1 in GBP
+point	100 CAD in £
+comma	100 CAD in £
+point	£42 + 42 RUB
+comma	£42 + 42 RUB
+point	€1 + 1 BTC
+comma	€1 + 1 BTC
+point	yesterday + 124 days
+comma	yesterday + 124 days
+point	tomorrow - 322 days
+comma	tomorrow - 322 days
+point	today - 81 week
+comma	today - 81 week
+point	today - 342 weeks
+comma	today - 342 weeks
+point	tomorrow + 259 day
+comma	tomorrow + 259 day
+point	yesterday - 240 days
+comma	yesterday - 240 days
+point	today + 74 days
+comma	today + 74 days
+point	today + 26 week
+comma	today + 26 week
+point	tomorrow - 13 week
+comma	tomorrow - 13 week
+point	tomorrow - 196 days
+comma	tomorrow - 196 days
+point	yesterday - 223 week
+comma	yesterday - 223 week
+point	tomorrow + 152 day
+comma	tomorrow + 152 day
+point	yesterday - 305 days
+comma	yesterday - 305 days
+point	today - 148 weeks
+comma	today - 148 weeks
+point	yesterday + 285 week
+comma	yesterday + 285 week
+point	yesterday + 213 weeks
+comma	yesterday + 213 weeks
+point	yesterday + 311 days
+comma	yesterday + 311 days
+point	tomorrow + 136 weeks
+comma	tomorrow + 136 weeks
+point	yesterday - 181 week
+comma	yesterday - 181 week
+point	yesterday - 235 weeks
+comma	yesterday - 235 weeks
+point	today + 28 week
+comma	today + 28 week
+point	yesterday - 275 weeks
+comma	yesterday - 275 weeks
+point	tomorrow - 108 weeks
+comma	tomorrow - 108 weeks
+point	today + 371 day
+comma	today + 371 day
+point	tomorrow - 301 week
+comma	tomorrow - 301 week
+point	yesterday - 357 days
+comma	yesterday - 357 days
+point	today + 353 week
+comma	today + 353 week
+point	today + 220 week
+comma	today + 220 week
+point	tomorrow - 371 day
+comma	tomorrow - 371 day
+point	today - 183 day
+comma	today - 183 day
+point	yesterday - 227 days
+comma	yesterday - 227 days
+point	tomorrow + 123 days
+comma	tomorrow + 123 days
+point	tomorrow + 168 days
+comma	tomorrow + 168 days
+point	yesterday + 353 week
+comma	yesterday + 353 week
+point	yesterday + 270 days
+comma	yesterday + 270 days
+point	tomorrow - 114 day
+comma	tomorrow - 114 day
+point	tomorrow - 273 weeks
+comma	tomorrow - 273 weeks
+point	tomorrow + 321 weeks
+comma	tomorrow + 321 weeks
+point	today - 76 week
+comma	today - 76 week
+point	tomorrow + 350 week
+comma	tomorrow + 350 week
+point	yesterday + 383 day
+comma	yesterday + 383 day
+point	tomorrow - 172 days
+comma	tomorrow - 172 days
+point	yesterday + 290 day
+comma	yesterday + 290 day
+point	today - 288 weeks
+comma	today - 288 weeks
+point	today + 204 week
+comma	today + 204 week
+point	yesterday + 113 days
+comma	yesterday + 113 days
+point	tomorrow + 195 day
+comma	tomorrow + 195 day
+point	tomorrow - 48 day
+comma	tomorrow - 48 day
+point	yesterday + 132 week
+comma	yesterday + 132 week
+point	yesterday + 233 week
+comma	yesterday + 233 week
+point	time in PST
+comma	time in PST
+point	time in New York
+comma	time in New York
+point	London time
+comma	London time
+point	time in London
+comma	time in London
+point	Tokyo time
+comma	Tokyo time
+point	time in Tokyo
+comma	time in Tokyo
+point	Belgrade time
+comma	Belgrade time
+point	time in Belgrade
+comma	time in Belgrade
+point	UTC time
+comma	UTC time
+point	time in UTC
+comma	time in UTC
+point	274 * 6 // note
+comma	274 * 6 // note
+point	Total cost: $83 + $229
+comma	Total cost: $83 + $229
+point	Item 8: 200 + 203
+comma	Item 8: 200 + 203
+point	Item 5: 238 + 6
+comma	Item 5: 238 + 6
+point	Item 9: 52 + 220
+comma	Item 9: 52 + 220
+point	Total cost: $82 + $76
+comma	Total cost: $82 + $76
+point	167 + 85 "for the rent"
+comma	167 + 85 "for the rent"
+point	Total cost: $123 + $270
+comma	Total cost: $123 + $270
+point	13 * 271 // note
+comma	13 * 271 // note
+point	Total cost: $139 + $102
+comma	Total cost: $139 + $102
+point	157 * 287 // note
+comma	157 * 287 // note
+point	261 * 194 // note
+comma	261 * 194 // note
+point	Total cost: $228 + $299
+comma	Total cost: $228 + $299
+point	Item 7: 205 + 170
+comma	Item 7: 205 + 170
+point	Item 9: 227 + 89
+comma	Item 9: 227 + 89
+point	173 + 93 "for the rent"
+comma	173 + 93 "for the rent"
+point	Item 6: 233 + 34
+comma	Item 6: 233 + 34
+point	Item 1: 240 + 98
+comma	Item 1: 240 + 98
+point	Item 3: 104 + 205
+comma	Item 3: 104 + 205
+point	Total cost: $79 + $275
+comma	Total cost: $79 + $275
+point	Total cost: $267 + $46
+comma	Total cost: $267 + $46
+point	188 * 47 // note
+comma	188 * 47 // note
+point	Total cost: $88 + $83
+comma	Total cost: $88 + $83
+point	171 * 241 // note
+comma	171 * 241 // note
+point	292 + 65 "for the rent"
+comma	292 + 65 "for the rent"
+point	Total cost: $107 + $60
+comma	Total cost: $107 + $60
+point	277 + 261 "for the rent"
+comma	277 + 261 "for the rent"
+point	Total cost: $203 + $66
+comma	Total cost: $203 + $66
+point	143 * 195 // note
+comma	143 * 195 // note
+point	199 * 199 // note
+comma	199 * 199 // note
+point	Total cost: $139 + $207
+comma	Total cost: $139 + $207
+point	Total cost: $23 + $25
+comma	Total cost: $23 + $25
+point	75 * 189 // note
+comma	75 * 189 // note
+point	263 + 27 "for the rent"
+comma	263 + 27 "for the rent"
+point	Item 5: 23 + 275
+comma	Item 5: 23 + 275
+point	Item 8: 185 + 83
+comma	Item 8: 185 + 83
+point	241 + 44 "for the rent"
+comma	241 + 44 "for the rent"
+point	Total cost: $144 + $78
+comma	Total cost: $144 + $78
+point	Total cost: $298 + $5
+comma	Total cost: $298 + $5
+point	27 * 238 // note
+comma	27 * 238 // note
+point	300 + 92 "for the rent"
+comma	300 + 92 "for the rent"
+point	Item 2: 220 + 215
+comma	Item 2: 220 + 215
+point	Item 9: 253 + 214
+comma	Item 9: 253 + 214
+point	19 + 235 "for the rent"
+comma	19 + 235 "for the rent"
+point	Item 9: 150 + 285
+comma	Item 9: 150 + 285
+point	139 + 67 "for the rent"
+comma	139 + 67 "for the rent"
+point	Total cost: $244 + $107
+comma	Total cost: $244 + $107
+point	Item 9: 43 + 290
+comma	Item 9: 43 + 290
+point	Total cost: $75 + $73
+comma	Total cost: $75 + $73
+point	143 * 220 // note
+comma	143 * 220 // note
+point	Total cost: $71 + $57
+comma	Total cost: $71 + $57
+point	259 + 278 "for the rent"
+comma	259 + 278 "for the rent"
+point	147 * 155 // note
+comma	147 * 155 // note
+point	Total cost: $275 + $60
+comma	Total cost: $275 + $60
+point	Total cost: $292 + $259
+comma	Total cost: $292 + $259
+point	Item 9: 50 + 146
+comma	Item 9: 50 + 146
+point	173 + 228 "for the rent"
+comma	173 + 228 "for the rent"
+point	Total cost: $15 + $39
+comma	Total cost: $15 + $39
+point	Item 6: 153 + 246
+comma	Item 6: 153 + 246
+point	222 + 22 "for the rent"
+comma	222 + 22 "for the rent"
+point	109 + 123 "for the rent"
+comma	109 + 123 "for the rent"
+point	Total cost: $6 + $45
+comma	Total cost: $6 + $45
+point	Total cost: $122 + $257
+comma	Total cost: $122 + $257
+point	Item 4: 168 + 199
+comma	Item 4: 168 + 199
+point	269 * 257 // note
+comma	269 * 257 // note
+point	Total cost: $24 + $1
+comma	Total cost: $24 + $1
+point	Total cost: $203 + $42
+comma	Total cost: $203 + $42
+point	243 * 37 // note
+comma	243 * 37 // note
+point	92 * 38 // note
+comma	92 * 38 // note
+point	276 + 129 "for the rent"
+comma	276 + 129 "for the rent"
+point	total_cost = 4
+comma	total_cost = 4
+point	rent = 661
+comma	rent = 661
+point	total_cost = 631
+comma	total_cost = 631
+point	total_cost = 313
+comma	total_cost = 313
+point	x = 52
+comma	x = 52
+point	v2 = 813
+comma	v2 = 813
+point	rent = 172
+comma	rent = 172
+point	x = 884
+comma	x = 884
+point	total_cost = 717
+comma	total_cost = 717
+point	v2 = 809
+comma	v2 = 809
+point	rent = 470
+comma	rent = 470
+point	a = 426
+comma	a = 426
+point	v2 = 269
+comma	v2 = 269
+point	rent = 253
+comma	rent = 253
+point	a = 528
+comma	a = 528
+point	a = 603
+comma	a = 603
+point	rent = 800
+comma	rent = 800
+point	a = 622
+comma	a = 622
+point	total_cost = 878
+comma	total_cost = 878
+point	v2 = 81
+comma	v2 = 81
+point	rent = 836
+comma	rent = 836
+point	a = 734
+comma	a = 734
+point	v2 = 34
+comma	v2 = 34
+point	a = 630
+comma	a = 630
+point	v2 = 149
+comma	v2 = 149
+point	rent = 610
+comma	rent = 610
+point	v2 = 145
+comma	v2 = 145
+point	v2 = 566
+comma	v2 = 566
+point	total_cost = 117
+comma	total_cost = 117
+point	rent = 386
+comma	rent = 386
+point	a = 157
+comma	a = 157
+point	v2 = 447
+comma	v2 = 447
+point	a = 141
+comma	a = 141
+point	x = 820
+comma	x = 820
+point	rent = 516
+comma	rent = 516
+point	x = 886
+comma	x = 886
+point	a = 420
+comma	a = 420
+point	v2 = 514
+comma	v2 = 514
+point	a = 111
+comma	a = 111
+point	a = 542
+comma	a = 542
+point	pi * 1
+comma	pi * 1
+point	e * 1
+comma	e * 1
+point	pi * 4
+comma	pi * 4
+point	e * 4
+comma	e * 4
+point	pi * 8
+comma	pi * 8
+point	e * 8
+comma	e * 8
+point	pi * 5
+comma	pi * 5
+point	e * 5
+comma	e * 5
+point	pi * 6
+comma	pi * 6
+point	e * 6
+comma	e * 6
+point	pi * 3
+comma	pi * 3
+point	e * 3
+comma	e * 3
+point	pi * 9
+comma	pi * 9
+point	e * 9
+comma	e * 9
+point	e * 2
+comma	e * 2
+point	pi * 7
+comma	pi * 7
+point	e * 7
+comma	e * 7
+point	foo bar
+comma	foo bar
+point	(2 + 3
+comma	(2 + 3
+point	* 3
+comma	* 3
+point	5 / 0
+comma	5 / 0
+point	abc + 1
+comma	abc + 1
+point	))
+comma	))
+point	in
+comma	in
+point	of
+comma	of
+point	+
+comma	+
+point	=
+comma	=
+point	2 in
+comma	2 in
+point	$
+comma	$
+point	€
+comma	€
+point	cm
+comma	cm
+point	kg in
+comma	kg in
+point	1 kg in m
+comma	1 kg in m
+point	1 m in kg
+comma	1 m in kg
+point	5 USD in kg
+comma	5 USD in kg
+point	3 h in m
+comma	3 h in m
+point	today in kg
+comma	today in kg

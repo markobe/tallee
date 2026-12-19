@@ -14,7 +14,14 @@ use tallee_engine::{DecimalSeparator, Options, evaluate_line};
 const USAGE: &str = "usage: tallee [-p PRECISION] [-l LOCALE] [--decimal ,|.] [--] EXPRESSION";
 
 fn parse_args(args: impl IntoIterator<Item = String>) -> Result<(Options, String), String> {
-    let mut options = Options::default();
+    // The engine never reads the clock; the CLI passes the current time in (UTC).
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64);
+    let mut options = Options {
+        now,
+        ..Options::default()
+    };
     let mut expr: Vec<String> = Vec::new();
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
