@@ -8,6 +8,7 @@
 // camera cutout or open keyboard), and the bars get the app's background.
 package app.tallee
 
+import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -19,6 +20,9 @@ class MainActivity : TauriActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
+
+    // Portrait only for now; landscape is issue #56.
+    requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
     // The graphite background behind the bars; light icons on top of it.
     window.decorView.setBackgroundColor(Color.parseColor("#14161B"))
