@@ -183,7 +183,7 @@ fn compound_units() {
     check("100 Mb/s in MB/s", "12.5 MB/s");
     check("100 MB/s * 1 min", "6000 MB");
     check("1 GB / 100 MB/s", "10 s");
-    check("1 / 1 ms", "1000 Hz");
+    check("1 / 1 ms", "1 kHz");
     check("1 / 50 Hz", "0.02 s");
     check("1 GB / 1 MB", "1000");
     check("2 m * 3 m", "6 m²");
@@ -325,4 +325,31 @@ fn clock_times_between_places_use_todays_offsets() {
     check_at(JAN_15_NOON, "2:30 pm New York in Berlin", "20:30");
     check_at(JULY_1_NOON, "2:30 pm London in New York", "09:30");
     check_at(JULY_1_NOON, "2:30 pm HKT in Berlin", "08:30");
+}
+
+#[test]
+fn inverting_a_prefixed_unit_keeps_the_prefix() {
+    check("1 / 1 GHz", "1 ns");
+    check("1 ÷ 1GHz", "1 ns");
+    check("2 / 1 kHz", "2 ms");
+    check("1 / 4 MHz", "0.25 µs");
+    check("1 / 1 rpm", "60 s");
+    check("1 / 1 µs", "1 MHz");
+    check("1 / 1 ns", "1 GHz");
+    check("60 / 1 min", "1 Hz");
+}
+
+#[test]
+fn time_prefixes_move_onto_data_rates() {
+    check("64 B / 1 ns", "64 GB/s");
+    check("64 B * 1 GHz", "64 GB/s");
+    check("1 GHz * 64 B", "64 GB/s");
+    check("64 B * 1 Hz", "64 B/s");
+    check("100 MB / 1 ms", "100 GB/s");
+    check("8 b * 2 GHz", "16 Gb/s");
+    check("1 GiB / 1 ms", "1000 GiB/s");
+    check("64 KiB / 1 µs", "61.04 GiB/s");
+    check("1 GB / 1 ns", "1 EB/s");
+    check("1 TB / 1 ns", "1000 EB/s");
+    check("1 GHz * 1 ns", "1");
 }
