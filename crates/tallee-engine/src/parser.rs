@@ -167,6 +167,7 @@ pub struct Parser<'a> {
     toks: &'a [Tok],
     pos: usize,
     vars: &'a dyn Fn(&str) -> bool,
+    modulo: bool,
 }
 
 fn lw(t: Option<&Tok>) -> Option<String> {
@@ -178,7 +179,38 @@ fn lw(t: Option<&Tok>) -> Option<String> {
 
 impl<'a> Parser<'a> {
     pub fn new(toks: &'a [Tok], vars: &'a dyn Fn(&str) -> bool) -> Self {
-        Parser { toks, pos: 0, vars }
+        Parser {
+            toks,
+            pos: 0,
+            vars,
+            modulo: false,
+        }
+    }
+
+    /// Read `%` before a value as modulo (spec: "Additions").
+    pub fn with_modulo(mut self, on: bool) -> Self {
+        self.modulo = on;
+        self
+    }
+
+    /// `%` at the current position is modulo: the setting is on and a value follows.
+    fn is_modulo(&self) -> bool {
+        if !self.modulo || !self.is_op("%") {
+            return false;
+        }
+        let value_at = |n: usize| match self.peek_at(n) {
+            Some(Tok::Num { .. } | Tok::Op("(") | Tok::Sym(_)) => true,
+            Some(Tok::Word(w)) => {
+                let l = w.to_lowercase();
+                FUNCS.contains(&l.as_str())
+                    || KEYWORDS.contains(&l.as_str())
+                    || l == "pi"
+                    || l == "e"
+                    || (self.vars)(w)
+            }
+            _ => false,
+        };
+        value_at(1) || (self.is_op_at(1, "-") && value_at(2))
     }
 
     fn peek(&self) -> Option<&Tok> {
@@ -454,6 +486,8 @@ impl<'a> Parser<'a> {
             }
             Some("divide") => Some(("/", 1)),
             Some("mod" | "modulo") => Some(("mod", 1)),
+            Some("div") => Some(("div", 1)),
+            _ if self.is_modulo() => Some(("pymod", 1)),
             _ => None,
         }
     }
@@ -515,7 +549,7 @@ impl<'a> Parser<'a> {
     fn parse_postfix(&mut self) -> PResult<Expr> {
         let mut e = self.parse_primary()?;
         loop {
-            if self.is_op("%") {
+            if self.is_op("%") && !self.is_modulo() {
                 // `%` followed by of/on/off/what or end or an operator is a percent
                 self.pos += 1;
                 e = Expr::Percent(Box::new(e));

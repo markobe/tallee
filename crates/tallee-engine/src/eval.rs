@@ -348,6 +348,32 @@ pub fn binop(op: &str, a: Val, b: Val) -> R<Val> {
             check_compound(&q)?;
             Ok(Q(q))
         }
+        // floor division and Python-style modulo (spec: "Additions")
+        (op @ ("div" | "pymod"), Q(a), Q(b)) => {
+            let (base, sci) = hint(&a, &b);
+            let (bv, keep) = if b.u.is_none() {
+                (b.v.clone(), a.u.clone())
+            } else if a.u.dims() == b.u.dims() {
+                (convert(&b.v, &b.u, &a.u)?, a.u.clone())
+            } else {
+                return Err(EvalErr);
+            };
+            if bv.is_zero() {
+                return Err(EvalErr);
+            }
+            let fl = (&a.v / &bv).floor();
+            let (v, u) = if op == "div" {
+                let u = if b.u.is_none() {
+                    keep
+                } else {
+                    UnitExpr::none()
+                };
+                (fl, u)
+            } else {
+                (&a.v - fl * &bv, keep)
+            };
+            Ok(Q(self::Q { v, u, base, sci }))
+        }
         ("mod", Q(a), Q(b)) => {
             if !b.u.is_none() || b.v.is_zero() {
                 return Err(EvalErr);
