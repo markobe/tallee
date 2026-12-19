@@ -120,6 +120,56 @@ describe('mountKeyboard', () => {
     });
   });
 
+  describe('holding backspace', () => {
+    const hold = (type: string, layer?: string) => {
+      if (layer) press(layer);
+      key('Backspace').dispatchEvent(
+        new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 2 }),
+      );
+    };
+    beforeEach(() => {
+      vi.useFakeTimers();
+      ed.setText('x'.repeat(100));
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('deletes once on press, then repeats, faster after 10 repeats', () => {
+      hold('pointerdown');
+      expect(ed.getText()).toHaveLength(99);
+      vi.advanceTimersByTime(399);
+      expect(ed.getText()).toHaveLength(99);
+      vi.advanceTimersByTime(1);
+      expect(ed.getText()).toHaveLength(98);
+      vi.advanceTimersByTime(900); // 9 more at 100 ms
+      expect(ed.getText()).toHaveLength(89);
+      vi.advanceTimersByTime(400); // after 10 repeats, every 40 ms
+      expect(ed.getText()).toHaveLength(79);
+    });
+
+    it('stops when the finger lifts or the touch is cancelled', () => {
+      hold('pointerdown');
+      vi.advanceTimersByTime(500);
+      hold('pointerup');
+      const len = ed.getText().length;
+      vi.advanceTimersByTime(2000);
+      expect(ed.getText()).toHaveLength(len);
+      hold('pointerdown');
+      hold('pointercancel');
+      vi.advanceTimersByTime(2000);
+      expect(ed.getText()).toHaveLength(len - 1);
+    });
+
+    it('repeats on the letter layer too, and stops on destroy', () => {
+      hold('pointerdown', 'Letters');
+      vi.advanceTimersByTime(400);
+      expect(ed.getText()).toHaveLength(98);
+      kb.destroy();
+      vi.advanceTimersByTime(2000);
+      expect(ed.getText()).toHaveLength(98);
+      kb = mountKeyboard(host, ed, { hand: 'right', decimalSeparator: 'point' });
+    });
+  });
+
   it('follows new options: hand and decimal separator', () => {
     kb.setOptions({ hand: 'left', decimalSeparator: 'comma' });
     press('1', 'Decimal comma', '5');
