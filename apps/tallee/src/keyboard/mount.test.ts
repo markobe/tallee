@@ -37,6 +37,13 @@ describe('mountKeyboard', () => {
     expect(ed.getText()).toBe('12 × 3.5\n4');
   });
 
+  it('draws the number layer with round keys, the letter layer without', () => {
+    expect(host.querySelector('.kb')!.classList.contains('kb-round')).toBe(true);
+    press('Divide', 'Letters');
+    expect(ed.getText()).toBe(' / ');
+    expect(host.querySelector('.kb')!.classList.contains('kb-round')).toBe(false);
+  });
+
   it('acts on pointerdown, once, and keeps focus off the keys', () => {
     const down = new PointerEvent('pointerdown', { bubbles: true, cancelable: true });
     key('7').dispatchEvent(down);
