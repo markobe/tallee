@@ -4,6 +4,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import './app/theme.css';
 
+import { watchRates } from './app/rates';
 import { createShell } from './app/shell';
 import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
@@ -116,6 +117,9 @@ async function start() {
   const keyboardOptions = (s: Settings) => ({ hand: s.keyboardHand, decimalSeparator: s.decimalSeparator });
   const keyboard = touch ? mountKeyboard(shell.keyboard, editor, keyboardOptions(settings)) : undefined;
   editor.focus();
+
+  // New rates (downloaded in the background) change currency results.
+  watchRates({ status: () => engine.ratesStatus() }, () => editor.setOptions(engineOptions(settings)));
 
   const info = await engine.engineInfo();
   const label = document.createElement('span');

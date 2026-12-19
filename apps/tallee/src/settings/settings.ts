@@ -72,7 +72,12 @@ export function saveSettings(settings: Settings, store: KeyValueStore = localSto
 
 /** The options the engine gets. The app always groups thousands. */
 export function engineOptions(s: Settings): EngineOptions {
-  return { decimalSeparator: s.decimalSeparator, precision: s.precision, groupThousands: true };
+  return {
+    decimalSeparator: s.decimalSeparator,
+    precision: s.precision,
+    groupThousands: true,
+    percentMeaning: s.percentMeaning,
+  };
 }
 
 /** Apply the settings that are pure styling (font size) as CSS variables. */

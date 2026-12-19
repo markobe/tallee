@@ -218,8 +218,14 @@ body {
 .settings-segmented legend {
   grid-column: 1 / -1;
 }
-.settings-rates[hidden] {
+.settings-rates[hidden],
+.settings-credit[hidden] {
   display: none;
+}
+.settings-credit {
+  color: var(--text-faint);
+  font-size: 12px;
+  margin-top: -10px;
 }
 
 /* Phone: settings fill the screen. */
