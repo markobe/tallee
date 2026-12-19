@@ -243,3 +243,58 @@ describe('SheetEditor copying', () => {
     expect(editor.copyAllText()).toBe('# A\n1+1 = 2');
   });
 });
+
+describe('SheetEditor copy lines', () => {
+  const text = '# Trip\nfuel = 40\nfood = 25 * 2\nfuel + food';
+  const ticks = (host: HTMLElement) =>
+    [...host.querySelectorAll<HTMLElement>('.cm-tl-pick')].map((el) => el.classList.contains('cm-tl-picked'));
+
+  it('picks every line a selection touches and copies them whole', async () => {
+    const onPicks = vi.fn();
+    const { editor, host } = sheet(text, { onPicks });
+    await editor.idle();
+    expect(editor.pickedLines()).toEqual([]);
+    // From the middle of "food" (line 3) to the middle of line 4.
+    const from = text.indexOf('od = 25');
+    editor.view.dispatch({ selection: EditorSelection.range(from, text.indexOf('+ food')) });
+    expect(editor.pickedLines()).toEqual([3, 4]);
+    expect(onPicks).toHaveBeenLastCalledWith(2);
+    expect(ticks(host)).toEqual([false, false, true, true]);
+    expect(editor.copyPickedText()).toBe('food = 25 * 2 = 50\nfuel + food = 90');
+  });
+
+  it('tapping a tick adds or drops that line', async () => {
+    const onPicks = vi.fn();
+    const { editor, host } = sheet(text, { onPicks });
+    await editor.idle();
+    editor.view.dispatch({ selection: EditorSelection.range(text.indexOf('fuel'), text.indexOf(' = 40')) });
+    expect(editor.pickedLines()).toEqual([2]);
+    const tick = (n: number) => host.querySelectorAll<HTMLElement>('.cm-tl-pick')[n - 1]!;
+    tick(4).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    tick(1).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    tick(2).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    expect(editor.pickedLines()).toEqual([1, 4]);
+    expect(onPicks).toHaveBeenLastCalledWith(2);
+    expect(editor.copyPickedText()).toBe('# Trip\nfuel + food = 90');
+  });
+
+  it('clears the ticks on typing, an empty selection, or clearPicks', async () => {
+    const onPicks = vi.fn();
+    const { editor, host } = sheet(text, { onPicks });
+    await editor.idle();
+    const select = () => editor.view.dispatch({ selection: EditorSelection.range(0, text.length) });
+    select();
+    expect(editor.pickedLines()).toEqual([1, 2, 3, 4]);
+    editor.view.dispatch({ selection: EditorSelection.cursor(3) });
+    expect(editor.pickedLines()).toEqual([]);
+    expect(onPicks).toHaveBeenLastCalledWith(0);
+    expect(ticks(host)).toEqual([]);
+    select();
+    editor.insertText('x');
+    expect(editor.pickedLines()).toEqual([]);
+    editor.view.dispatch({ selection: EditorSelection.range(0, 1) });
+    editor.clearPicks();
+    expect(editor.pickedLines()).toEqual([]);
+    expect(editor.view.state.selection.main.empty).toBe(true);
+  });
+});
