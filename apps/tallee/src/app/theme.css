@@ -33,6 +33,9 @@ body,
 }
 
 body {
+  /* An app screen, not a page: no double-tap or pinch zoom. */
+  touch-action: manipulation;
+  overscroll-behavior: none;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -41,6 +44,11 @@ body {
 .shell {
   display: grid;
   height: 100%;
+  /* Stay clear of status bars, notches and gesture areas. Android pads the
+     window itself (android/MainActivity.kt), so these are 0 there; they
+     matter on iOS and in phone browsers. */
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0)
+    env(safe-area-inset-left, 0);
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: auto 1fr auto auto;
   grid-template-areas:

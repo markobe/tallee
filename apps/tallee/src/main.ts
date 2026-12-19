@@ -6,6 +6,7 @@ import './app/theme.css';
 
 import { watchRates } from './app/rates';
 import { createShell } from './app/shell';
+import { displayTitle } from './app/title';
 import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
 import { mountKeyboard } from './keyboard';
@@ -72,7 +73,7 @@ async function start() {
 
   const title = document.createElement('span');
   title.className = 'title';
-  title.textContent = first.title || 'Tallee';
+  title.textContent = displayTitle(first.title);
 
   const panel = mountPanel(shell.panel, {
     sheets,
@@ -84,7 +85,7 @@ async function start() {
       const sheet = await sheets.open(id);
       editor.setText(sheet.text); // reports the line being left first
       currentId = id;
-      title.textContent = sheet.title || 'Tallee';
+      title.textContent = displayTitle(sheet.title);
       panel.refresh();
     },
   });
