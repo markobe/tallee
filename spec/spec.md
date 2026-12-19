@@ -42,6 +42,7 @@ One side panel holds two lists in tabs. On desktop it sits on the left and can b
 - **Search:** both lists have a filter box that matches text and results, ignoring case. Sheets match on title, text and last result; history matches on line text and result.
 - **History by day:** entries are grouped under Today, Yesterday, then the date (for example 14 Dec 2026), by the device's local time. Each entry shows the line text, the result in the results colour, and the source sheet's title with the time (HH:MM).
 - **Entry actions:** tapping a history entry inserts its result at the cursor. Its ⋯ button shows Insert expression, Open sheet (missing if that sheet was deleted) and Delete. A sheet's ⋯ button shows Rename, Duplicate and Delete. Delete of a sheet and Clear history ask for confirmation first.
+- **Autosave:** the open sheet is saved shortly after you stop typing, and before another sheet opens. Opening a sheet changes neither the sheet you leave nor the one you open (Marko, 2026-12-19: opening a sheet used to overwrite the one left with the opened sheet's text).
 - **Titles:** a sheet is titled by its first non-empty line until renamed; renaming to an empty name goes back to the first line. A duplicate of a renamed sheet is named “<name> copy”.
 - **Empty states:** no sheets shows a New sheet button only; no history says that a line with a result is saved when you press Enter or leave it.
 
