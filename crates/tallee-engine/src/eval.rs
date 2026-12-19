@@ -210,24 +210,102 @@ fn normalize(mut q: Q) -> Q {
             }
         }
     }
-    // 1/time -> Hz, 1/Hz -> s
+    // 1/time -> Hz, 1/Hz -> s, keeping an SI prefix (1/GHz = 1 ns, 1/ms = 1 kHz)
     if let [(u, -1)] = q.u.0.as_slice() {
         let def = &t.units[*u];
         let mut tdim = [0i8; crate::units::NDIM];
         tdim[2] = 1;
         let mut fdim = [0i8; crate::units::NDIM];
         fdim[2] = -1;
-        if def.dims == tdim {
-            let hz = t.by_sym("Hz").unwrap();
-            q.v /= def.factor.clone();
-            q.u = UnitExpr::one(hz);
+        let pairs = INVERSE_PREFIXED.iter();
+        let target = if def.dims == tdim {
+            pairs
+                .clone()
+                .find(|(a, _)| *a == def.sym)
+                .map(|(_, b)| *b)
+                .or(Some("Hz"))
         } else if def.dims == fdim {
-            let s = t.by_sym("s").unwrap();
-            q.v *= def.factor.clone();
-            q.u = UnitExpr::one(s);
+            pairs
+                .clone()
+                .find(|(_, b)| *b == def.sym)
+                .map(|(a, _)| *a)
+                .or(Some("s"))
+        } else {
+            None
+        };
+        if let Some(tu) = target.and_then(|s| t.by_sym(s)) {
+            q.v = &q.v / &def.factor / &t.units[tu].factor;
+            q.u = UnitExpr::one(tu);
         }
     }
+    move_time_prefix_to_data(&mut q);
     q
+}
+
+/// Times with an SI prefix and the frequency that is their inverse.
+const INVERSE_PREFIXED: [(&str, &str); 4] =
+    [("s", "Hz"), ("ms", "kHz"), ("µs", "MHz"), ("ns", "GHz")];
+
+/// Data over ms, µs or ns, or data times a frequency, is shown per second with
+/// the time's prefix moved onto the data unit: 64 B / 1 ns = 64 GB/s.
+fn move_time_prefix_to_data(q: &mut Q) {
+    let t = table();
+    let [(a, pa), (b, pb)] = q.u.0.as_slice() else {
+        return;
+    };
+    let is_data = |u: usize| t.units[u].dims == [0, 0, 0, 1, 0, 0, 0];
+    let (data, other, p) = if is_data(*a) && *pa == 1 {
+        (*a, *b, *pb)
+    } else if is_data(*b) && *pb == 1 {
+        (*b, *a, *pa)
+    } else {
+        return;
+    };
+    let osym = t.units[other].sym.as_str();
+    let shift: i32 = match (osym, p) {
+        ("ms", -1) | ("kHz", 1) => 3,
+        ("µs", -1) | ("MHz", 1) => 6,
+        ("ns", -1) | ("GHz", 1) => 9,
+        ("THz", 1) => 12,
+        ("Hz", 1) => 0,
+        _ => return,
+    };
+    let Some(sec) = t.by_sym("s") else { return };
+    let dsym = t.units[data].sym.clone();
+    let (prefix, letter) = dsym.split_at(dsym.len() - 1);
+    if letter != "b" && letter != "B" {
+        return;
+    }
+    const DEC: [&str; 7] = ["", "k", "M", "G", "T", "P", "E"];
+    const BIN: [&str; 7] = ["", "Ki", "Mi", "Gi", "Ti", "Pi", "Ei"];
+    let mut v = q.v.clone();
+    let unit = if let Some(i) = DEC
+        .iter()
+        .position(|x| *x == prefix || (prefix == "K" && *x == "k"))
+    {
+        // decimal: move the prefix up by the shift, as far as the ladder goes
+        let mut i = i + (shift / 3) as usize;
+        while i >= DEC.len() {
+            v *= num::int(1000);
+            i -= 1;
+        }
+        t.by_sym(&format!("{}{letter}", DEC[i]))
+    } else if let Some(mut i) = BIN.iter().position(|x| *x == prefix) {
+        // binary: per second in the same unit, then up while the number reaches 1024
+        v *= num_traits::pow(num::int(10), shift as usize);
+        let k = num::int(1024);
+        while i + 1 < BIN.len() && v.abs() >= k {
+            v /= k.clone();
+            i += 1;
+        }
+        t.by_sym(&format!("{}{letter}", BIN[i]))
+    } else {
+        None
+    };
+    if let Some(du) = unit {
+        q.v = v;
+        q.u = UnitExpr(vec![(du, 1), (sec, -1)]);
+    }
 }
 
 /// Base unit symbol per dimension slot, for collapsing compound units.

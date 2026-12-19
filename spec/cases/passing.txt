@@ -168,6 +168,44 @@ point	$25/h * 40 h
 comma	$25/h * 40 h
 point	50 €/h * 3 h
 comma	50 €/h * 3 h
+point	1 / 1 GHz
+comma	1 / 1 GHz
+point	1/1GHz
+comma	1/1GHz
+point	1 ÷ 1GHz
+comma	1 ÷ 1GHz
+point	2 / 1 kHz
+comma	2 / 1 kHz
+point	1 / 4 MHz
+comma	1 / 4 MHz
+point	1 / 1 Hz
+comma	1 / 1 Hz
+point	1 / 1 rpm
+comma	1 / 1 rpm
+point	1 / 1 µs
+comma	1 / 1 µs
+point	1 / 1 ns
+comma	1 / 1 ns
+point	64 B / 1 ns
+comma	64 B / 1 ns
+point	64 B * 1 GHz
+comma	64 B * 1 GHz
+point	1 GHz * 64 B
+comma	1 GHz * 64 B
+point	64 B * 1 Hz
+comma	64 B * 1 Hz
+point	100 MB / 1 ms
+comma	100 MB / 1 ms
+point	1 kB / 1 µs
+comma	1 kB / 1 µs
+point	8 b * 2 GHz
+comma	8 b * 2 GHz
+point	1 GiB / 1 ms
+comma	1 GiB / 1 ms
+point	64 KiB / 1 µs
+comma	64 KiB / 1 µs
+point	1 GHz * 1 ns
+comma	1 GHz * 1 ns
 point	2+2
 comma	2+2
 point	2 + 3 * 4
