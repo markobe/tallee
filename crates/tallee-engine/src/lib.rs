@@ -346,7 +346,8 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
     }
     let vars = &sheet.vars;
     let has_var = |n: &str| vars.contains_key(n);
-    let mut p = parser::Parser::new(&toks, &has_var);
+    let mut p = parser::Parser::new(&toks, &has_var)
+        .with_modulo(options.percent_meaning == PercentMeaning::Modulo);
     let Ok(expr) = p.parse_line() else {
         return with_spans(LineResult::error(EvalError::Syntax), ranges);
     };

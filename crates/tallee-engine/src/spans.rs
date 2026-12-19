@@ -20,6 +20,7 @@ const OPERATOR_WORDS: &[&str] = &[
     "divide",
     "divided",
     "mod",
+    "div",
     "modulo",
     "xor",
     "in",

@@ -213,6 +213,16 @@ point	10 mod 3
 comma	10 mod 3
 point	-10 mod 3
 comma	-10 mod 3
+point	7 div 2
+comma	7 div 2
+point	-7 div 2
+comma	-7 div 2
+point	7.5 div 2
+comma	7,5 div 2
+point	7 m div 2
+comma	7 m div 2
+point	1 div 0
+comma	1 div 0
 point	8 times 9
 comma	8 times 9
 point	6 (3)
