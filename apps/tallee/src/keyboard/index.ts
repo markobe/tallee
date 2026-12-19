@@ -1,9 +1,12 @@
 // Track 2 (phone keyboard B). Owns everything under src/keyboard/.
 import type { EditorCommands } from '../editor';
+import type { DecimalSeparator } from '../engine-bridge';
 
 export interface KeyboardOptions {
   /** Operator column on the right (default) or flipped to the left. */
   hand: 'right' | 'left';
+  /** What the decimal key types: `.` for point, `,` for comma (Settings.decimalSeparator). */
+  decimalSeparator: DecimalSeparator;
 }
 
 /** Mounts the custom keyboard into `host`. It edits the sheet only through `commands`. */
