@@ -3,5 +3,9 @@ export function displayTitle(title: string): string {
   return title.replace(/^#+\s*/, '').trim() || 'Tallee';
 }
 
-// Placeholder so the failing test compiles; the real one comes with the fix.
-export const showTitle = (_el: { textContent: string | null }) => (_meta: { title: string }) => {};
+/** Shows a sheet's title (from an open or an autosave) in the top bar element. */
+export const showTitle =
+  (el: { textContent: string | null }) =>
+  (meta: { title: string }): void => {
+    el.textContent = displayTitle(meta.title);
+  };
