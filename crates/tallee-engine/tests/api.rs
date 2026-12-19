@@ -180,3 +180,23 @@ fn rates_table_is_passed_in() {
     // a code missing from the table falls back to the built-in snapshot
     assert!(evaluate_line("$10 in GBP", &o).display.starts_with("£ 7.8"));
 }
+
+#[test]
+fn money_divided_by_money_is_a_ratio() {
+    let mut per_usd = BTreeMap::new();
+    per_usd.insert("EUR".to_string(), "0.9".to_string());
+    let o = Options {
+        rates: Some(Rates {
+            as_of: 1_766_000_000,
+            per_usd,
+        }),
+        ..Options::default()
+    };
+    assert_eq!(evaluate_line("$10 / $2", &o).display, "5");
+    assert_eq!(evaluate_line("10 EUR / 5 EUR", &o).display, "2");
+    // 6 USD is 5.4 EUR, and 0.895 / 5.4 = 0.1657…
+    assert_eq!(evaluate_line("€ 0.895 EUR ÷ 6 USD", &o).display, "0.17");
+    assert_eq!(evaluate_line("$9 / €9", &o).display, "0.9");
+    assert_eq!(evaluate_line("$10 / 2", &o).display, "$5");
+    assert_eq!(evaluate_line("$100 / 4 h", &o).display, "$25/h");
+}
