@@ -615,6 +615,10 @@ point	$10 * 3
 comma	$10 * 3
 point	$10 / $2
 comma	$10 / $2
+point	10 EUR / 5 EUR
+comma	10 EUR / 5 EUR
+point	€6 / €4
+comma	€6 / €4
 point	$10 / 2
 comma	$10 / 2
 point	today

@@ -403,19 +403,7 @@ pub fn binop(op: &str, a: Val, b: Val) -> R<Val> {
                 return Err(EvalErr);
             }
             let (base, sci) = hint(&a, &b);
-            // $10 / $2 is $5: dividing an amount of money by money keeps the currency
-            if let (Some(ca), Some(_)) = (a.u.currency(), b.u.currency()) {
-                let bv = convert(&b.v, &b.u, &a.u)?;
-                if bv.is_zero() {
-                    return Err(EvalErr);
-                }
-                return Ok(Q(self::Q {
-                    v: &a.v / bv,
-                    u: UnitExpr::one(ca),
-                    base,
-                    sci,
-                }));
-            }
+            // money / money (like GB / MB) cancels to a plain ratio in normalize()
             let u = a.u.mul(&b.u, -1);
             let q = normalize(self::Q {
                 v: &a.v / &b.v,
