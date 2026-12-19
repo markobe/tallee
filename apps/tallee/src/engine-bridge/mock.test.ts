@@ -74,3 +74,17 @@ describe('MockEngineBridge labels', () => {
     expect(r.spans[0]).toEqual({ start: 0, end: 5, kind: 'label' });
   });
 });
+
+describe('MockEngineBridge % as modulo', () => {
+  it('reads % between values as Python-style modulo only when asked', async () => {
+    const modulo = { ...point, percentMeaning: 'modulo' as const };
+    expect((await one('10 % 3', modulo)).display).toBe('1');
+    expect((await one('-7 % 3', modulo)).display).toBe('2');
+    expect((await one('7 % -3', modulo)).display).toBe('-2');
+    expect((await one('10 % 3')).kind).toBe('error');
+  });
+
+  it('implements API version 2', () => {
+    expect(ENGINE_API_VERSION).toBe(2);
+  });
+});

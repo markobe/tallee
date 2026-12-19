@@ -66,4 +66,22 @@ describe('settings dialog', () => {
     expect(refresh).toHaveBeenCalledOnce();
     dialog.remove();
   });
+
+  it('switches % between percent and modulo', () => {
+    const { dialog, onChange } = open();
+    expect(dialog.querySelector<HTMLInputElement>('input[name=percent][value=percent]')!.checked).toBe(true);
+    const modulo = dialog.querySelector<HTMLInputElement>('input[name=percent][value=modulo]')!;
+    modulo.checked = true;
+    modulo.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_SETTINGS, percentMeaning: 'modulo' });
+    dialog.remove();
+  });
+
+  it('credits the rates source', () => {
+    const { dialog } = open(vi.fn(), { status: async () => ({ asOf: null, source: 'builtin' }), refresh: vi.fn() });
+    const credit = dialog.querySelector<HTMLAnchorElement>('a[data-rates-credit]')!;
+    expect(credit.textContent).toBe('Rates by Exchange Rate API');
+    expect(credit.href).toBe('https://www.exchangerate-api.com/');
+    dialog.remove();
+  });
 });
