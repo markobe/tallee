@@ -26,6 +26,11 @@ arithmetic	1/0	error	cli-bug
 arithmetic	0/0	error	cli-bug
 arithmetic	10 mod 3
 arithmetic	-10 mod 3
+arithmetic	7 div 2	3	addition
+arithmetic	-7 div 2	-4	addition
+arithmetic	7.5 div 2	3	addition
+arithmetic	7 m div 2	3 m	addition
+arithmetic	1 div 0	error	addition
 arithmetic	8 times 9
 arithmetic	6 (3)	18	cli-bug
 arithmetic	(2)(3)	6	cli-bug
