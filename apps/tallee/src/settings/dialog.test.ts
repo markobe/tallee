@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { openSettings } from './dialog';
 import { DEFAULT_SETTINGS } from './settings';
 
-function open(onChange = vi.fn()) {
-  const dialog = openSettings(document.body, { ...DEFAULT_SETTINGS }, onChange);
+function open(onChange = vi.fn(), rates?: Parameters<typeof openSettings>[3]) {
+  const dialog = openSettings(document.body, { ...DEFAULT_SETTINGS }, onChange, rates);
   return { dialog, onChange };
 }
 
@@ -44,5 +44,26 @@ describe('settings dialog', () => {
     const { dialog } = open();
     dialog.querySelector<HTMLButtonElement>('button[data-action=close]')!.click();
     expect(document.body.contains(dialog)).toBe(false);
+  });
+
+  it('changes the font size', () => {
+    const { dialog, onChange } = open();
+    const large = dialog.querySelector<HTMLInputElement>('input[name=font][value=large]')!;
+    large.checked = true;
+    large.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_SETTINGS, fontSize: 'large' });
+    dialog.remove();
+  });
+
+  it('shows where rates come from and refreshes them', async () => {
+    const refresh = vi.fn(async () => ({ asOf: Date.UTC(2026, 11, 19, 9, 30) / 1000, source: 'live' as const }));
+    const { dialog } = open(vi.fn(), { status: async () => ({ asOf: null, source: 'builtin' }), refresh });
+    await vi.waitFor(() =>
+      expect(dialog.querySelector('[data-rates]')!.textContent).toContain('Built-in rates'),
+    );
+    dialog.querySelector<HTMLButtonElement>('button[data-action=refresh-rates]')!.click();
+    await vi.waitFor(() => expect(dialog.querySelector('[data-rates]')!.textContent).toContain('Updated'));
+    expect(refresh).toHaveBeenCalledOnce();
+    dialog.remove();
   });
 });

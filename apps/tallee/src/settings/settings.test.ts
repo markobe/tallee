@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, engineOptions, loadSettings, saveSettings } from './settings';
+import { applySettings, DEFAULT_SETTINGS, engineOptions, loadSettings, saveSettings } from './settings';
 
 class MemoryStorage {
   data = new Map<string, string>();
@@ -42,5 +42,26 @@ describe('settings', () => {
       precision: 3,
       groupThousands: true,
     });
+  });
+});
+
+describe('font size', () => {
+  it('defaults to medium and survives storage', () => {
+    expect(DEFAULT_SETTINGS.fontSize).toBe('medium');
+    const storage = new MemoryStorage();
+    saveSettings({ ...DEFAULT_SETTINGS, fontSize: 'large' }, storage);
+    expect(loadSettings(storage).fontSize).toBe('large');
+    storage.setItem('tallee.settings', JSON.stringify({ fontSize: 'huge' }));
+    expect(loadSettings(storage).fontSize).toBe('medium');
+  });
+
+  it('sets the sheet size and line height on the page', () => {
+    const style = new Map<string, string>();
+    const target = { setProperty: (k: string, v: string) => void style.set(k, v) };
+    applySettings({ ...DEFAULT_SETTINGS, fontSize: 'large' }, target);
+    expect(style.get('--sheet-size')).toBe('19px');
+    expect(style.get('--sheet-line')).toBe('32px');
+    applySettings({ ...DEFAULT_SETTINGS, fontSize: 'small' }, target);
+    expect(style.get('--sheet-size')).toBe('14px');
   });
 });
