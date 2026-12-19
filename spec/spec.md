@@ -114,9 +114,11 @@ Above it, two chip rows that scroll sideways:
 | ⌫ | Deletes the selection, or the character before the cursor |
 | ◀ ▶ ▲ ▼ | Move the cursor by a character or a line |
 
-**ABC layer:** ABC switches to letters: `qwertyuiop`, `asdfghjkl`, ⇧ `zxcvbnm` ⌫, then a bottom row of **123** (back to numbers), `:` (inserts `: `, for labels), space, `"` (for inline comments) and ⏎. ⇧ capitalises the next letter only. On the left hand the bottom row is mirrored. The keyboard opens on the number layer.
+**ABC layer:** ABC switches to letters: `qwertyuiop`, `asdfghjkl`, ⇧ `zxcvbnm` ⌫, then a bottom row of **123** (back to numbers), `:` (inserts `: `, for labels), space, `=` (assign, a word chip like the number layer's `=`), `"` (for inline comments) and ⏎. `=` always sits right next to space, on the operator side: right of space on the right hand, left of it on the left hand. ⇧ capitalises the next letter only. On the left hand the bottom row is mirrored.
 
-**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), ⏎ in the accent colour, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint). Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay.
+**Space bar as a cursor pad** (ABC layer), like the standard Android keyboard: sliding a finger sideways along space moves the cursor one character per 12 px of travel (left or right, following the finger), and holding space for 400 ms without moving also starts cursor mode, so a slide after it moves the cursor too. Once cursor mode starts, lifting the finger types nothing; a plain tap types one space when the finger lifts. While in cursor mode the space key is highlighted. Keyboard or screen-reader activation of space types a space. The keyboard opens on the number layer.
+
+**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), ⏎ in the accent colour, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint). Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay, except the ABC layer's space, which types on release so it can be a cursor pad.
 
 ### Platform shells (ours)
 
