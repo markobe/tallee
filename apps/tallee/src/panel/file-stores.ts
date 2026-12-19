@@ -1,5 +1,5 @@
 import type { Disk } from './disk';
-import { firstLine, matches, newId } from './memory-stores';
+import { freeUntitled, matches, newId, titleOf } from './memory-stores';
 import {
   HISTORY_LIMIT,
   type HistoryEntry,
@@ -23,6 +23,7 @@ interface IndexEntry {
   name: string;
   lastResult: string;
   updatedAt: number;
+  untitled: number;
 }
 
 interface LoadedSheet extends IndexEntry {
@@ -78,8 +79,11 @@ export class FileSheetStore implements SheetStore {
         name: typeof e.name === 'string' ? e.name : '',
         lastResult: typeof e.lastResult === 'string' ? e.lastResult : '',
         updatedAt: typeof e.updatedAt === 'number' ? e.updatedAt : file.modified,
+        untitled: typeof e.untitled === 'number' ? e.untitled : 0,
       });
     }
+    // Sheets from an older or rebuilt index get the next free numbers.
+    for (const s of sheets.values()) if (!s.untitled) s.untitled = freeUntitled(sheets.values());
     return sheets;
   }
 
@@ -90,14 +94,16 @@ export class FileSheetStore implements SheetStore {
   }
 
   private meta(id: string, s: LoadedSheet): SheetMeta {
-    return { id, title: s.name || firstLine(s.text), lastResult: s.lastResult, updatedAt: s.updatedAt };
+    return { id, title: titleOf(s), lastResult: s.lastResult, updatedAt: s.updatedAt };
   }
 
   /** Writes the sheet's text (if given) and then the index, in order. */
   private async persist(textOf?: { id: string; text: string }): Promise<void> {
     const sheets = await this.sheets();
     const index: Record<string, IndexEntry> = {};
-    for (const [id, { name, lastResult, updatedAt }] of sheets) index[id] = { name, lastResult, updatedAt };
+    for (const [id, { name, lastResult, updatedAt, untitled }] of sheets) {
+      index[id] = { name, lastResult, updatedAt, untitled };
+    }
     const data = JSON.stringify(index);
     await this.queue.run(async () => {
       if (textOf) await this.disk.write(sheetFile(textOf.id), textOf.text);
@@ -123,8 +129,15 @@ export class FileSheetStore implements SheetStore {
   }
   async create(text = ''): Promise<SheetMeta> {
     const id = newId();
-    const s: LoadedSheet = { text, name: '', lastResult: '', updatedAt: this.now() };
-    (await this.sheets()).set(id, s);
+    const sheets = await this.sheets();
+    const s: LoadedSheet = {
+      text,
+      name: '',
+      lastResult: '',
+      updatedAt: this.now(),
+      untitled: freeUntitled(sheets.values()),
+    };
+    sheets.set(id, s);
     await this.persist({ id, text });
     return this.meta(id, s);
   }
@@ -137,7 +150,12 @@ export class FileSheetStore implements SheetStore {
   async duplicate(id: string): Promise<SheetMeta> {
     const s = await this.get(id);
     const copyId = newId();
-    const copy: LoadedSheet = { ...s, name: s.name && `${s.name} copy`, updatedAt: this.now() };
+    const copy: LoadedSheet = {
+      ...s,
+      name: s.name && `${s.name} copy`,
+      updatedAt: this.now(),
+      untitled: freeUntitled((await this.sheets()).values()),
+    };
     (await this.sheets()).set(copyId, copy);
     await this.persist({ id: copyId, text: copy.text });
     return this.meta(copyId, copy);
