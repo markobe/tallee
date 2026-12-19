@@ -687,6 +687,24 @@ point	2 + (3
 comma	2 + (3
 point	empty
 comma	empty
+point	10^-3 * 1000
+comma	10^-3 * 1000
+point	2*10^-3 * 1000
+comma	2*10^-3 * 1000
+point	2 × 10^-3 * 1000
+comma	2 × 10^-3 * 1000
+point	2x10^3
+comma	2x10^3
+point	10⁻³ * 1000
+comma	10⁻³ * 1000
+point	6.4 × 10¹⁰
+comma	6,4 × 10¹⁰
+point	3²
+comma	3²
+point	(1+2)²
+comma	(1+2)²
+point	2 × 10³ + 1
+comma	2 × 10³ + 1
 point	10 / 765
 comma	10 / 765
 point	(549 / 815)
