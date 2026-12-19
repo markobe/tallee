@@ -7,7 +7,7 @@ import './app/theme.css';
 import { watchRates } from './app/rates';
 import { Autosave } from './app/autosave';
 import { createShell } from './app/shell';
-import { displayTitle } from './app/title';
+import { showTitle } from './app/title';
 import { toast } from './app/toast';
 import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
@@ -78,13 +78,22 @@ async function start() {
   const autosave = new Autosave(
     sheets,
     editor,
-    { delayMs: SAVE_DELAY_MS, lastResult: () => lastResult(results), onSaved: () => panel.refresh() },
+    {
+      delayMs: SAVE_DELAY_MS,
+      lastResult: () => lastResult(results),
+      // The top bar follows the title as you type (spec: "Phone screen layout").
+      onSaved: (meta) => {
+        if (meta.id === autosave.currentId) setTitle(meta);
+        panel.refresh();
+      },
+    },
     firstId,
   );
 
   const title = document.createElement('span');
   title.className = 'title';
-  title.textContent = displayTitle(first.title);
+  const setTitle = showTitle(title);
+  setTitle(first);
 
   const panel = mountPanel(shell.panel, {
     sheets,
@@ -93,7 +102,7 @@ async function start() {
     currentSheetId: () => autosave.currentId,
     openSheet: async (id) => {
       const sheet = await autosave.open(id); // saves the sheet being left first
-      title.textContent = displayTitle(sheet.title);
+      setTitle(sheet);
       panel.refresh();
     },
   });
