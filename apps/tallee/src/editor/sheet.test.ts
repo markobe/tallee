@@ -263,6 +263,19 @@ describe('SheetEditor copy lines', () => {
     expect(editor.copyPickedText()).toBe('Food: 25 * 2 = 50\n40 + 50 = 90');
   });
 
+  it('highlights ticked lines whole while picking', async () => {
+    const { editor, host } = sheet(text);
+    await editor.idle();
+    const highlighted = () =>
+      [...host.querySelectorAll('.cm-line')].map((el) => el.classList.contains('cm-tl-picked-line'));
+    editor.view.dispatch({ selection: EditorSelection.range(text.indexOf('od: 25'), text.indexOf('+ 50')) });
+    expect(highlighted()).toEqual([false, false, true, true]);
+    expect(host.querySelector('.cm-editor')!.classList.contains('cm-tl-picking')).toBe(true);
+    editor.clearPicks();
+    expect(highlighted()).toEqual([false, false, false, false]);
+    expect(host.querySelector('.cm-editor')!.classList.contains('cm-tl-picking')).toBe(false);
+  });
+
   it('tapping a tick adds or drops that line', async () => {
     const onPicks = vi.fn();
     const { editor, host } = sheet(text, { onPicks });
