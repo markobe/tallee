@@ -35,10 +35,11 @@ function button(className: string, text: string, onClick: () => void, attrs: Rec
   return b;
 }
 
-const isPhone = () => typeof matchMedia === 'function' && matchMedia('(max-width: 720px)').matches;
+const narrowScreen = () => typeof matchMedia === 'function' && matchMedia('(max-width: 720px)').matches;
 
 export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOptions = {}): PanelHandle {
   const now = options.now ?? Date.now;
+  const isPhone = options.phone ?? narrowScreen;
   let tab: Tab = 'sheets';
   const query: Record<Tab, string> = { sheets: '', history: '' };
   let sheets: SheetMeta[] = [];
@@ -58,6 +59,7 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
     query[tab] = search.value;
     void reload();
   });
+  const hint = el('p', { className: 'hint' });
   const list = el('div', { className: 'list' });
   const footer = el('div', { className: 'footer' });
   const root = el(
@@ -65,6 +67,7 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
     { className: 'panel' },
     el('div', { className: 'panel-head' }, el('div', { className: 'tabs' }, ...tabs), close),
     search,
+    hint,
     list,
     footer,
   );
@@ -113,6 +116,12 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
     draw();
   }
 
+  /** Opens a sheet; on the phone the panel gets out of the way. */
+  function openSheet(id: string) {
+    deps.openSheet(id);
+    if (isPhone()) hide();
+  }
+
   function insert(text: string) {
     deps.editor.insertChip(text);
     deps.editor.focus();
@@ -127,6 +136,10 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
     });
     search.placeholder = tab === 'sheets' ? 'Search sheets' : 'Search history';
     search.setAttribute('aria-label', search.placeholder);
+    hint.textContent =
+      tab === 'sheets'
+        ? 'Tap a sheet to open it.'
+        : 'Tap to insert the result. ⋯ inserts the expression or opens its sheet.';
     list.replaceChildren(...(tab === 'sheets' ? drawSheets() : drawHistory()));
     footer.replaceChildren(...drawFooter());
     host.querySelector<HTMLInputElement>('input.rename')?.focus();
@@ -160,10 +173,11 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
         input.addEventListener('blur', commit);
         item.append(input);
       } else {
-        const open = button('open', '', () => deps.openSheet(m.id));
+        const open = button('open', '', () => openSheet(m.id));
         open.append(
           el('span', { className: 'title', textContent: m.title || 'Untitled' }),
           el('span', { className: 'last', textContent: m.lastResult }),
+          el('span', { className: 'chevron', textContent: '›', ariaHidden: 'true' }),
         );
         item.append(
           el(
@@ -274,7 +288,7 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
                   () => {
                     menu = null;
                     draw();
-                    deps.openSheet(h.sheetId);
+                    openSheet(h.sheetId);
                   },
                   { 'data-action': 'open' },
                 ),
@@ -298,7 +312,7 @@ export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOpt
           () =>
             void act(async () => {
               const m = await deps.sheets.create('');
-              deps.openSheet(m.id);
+              openSheet(m.id);
             }),
         ),
       ];
