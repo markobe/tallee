@@ -133,6 +133,7 @@ Above it, two chip rows that scroll sideways:
 - **Android:** one sheet screen with our own keyboard (see Phone keyboard) instead of the system keyboard, the side panel, and a home-screen widget later.
 - **Phone screen layout:** the app is a screen, not a web page.
   - Everything stays inside the safe area: the top bar below the status bar and any camera cutout, the bottom bar and keyboard above the navigation buttons or gesture bar. The areas behind the system bars take the app's background, with light icons.
+  - Full-screen views (Settings, the side panel) scroll when they don't fit, so every control, Done included, can be reached above the navigation buttons (Marko, 2026-12-19: Done was cut off under them).
   - No pinch or double-tap zoom; text size is a setting instead.
   - The top bar shows the open sheet's title: its first non-empty line, without a leading `#` header mark (`# Rent` shows as `Rent`), or `Tallee` if there is none.
 - **Windows:** a small window with a global hotkey to show or hide it, and optionally a tray icon.
