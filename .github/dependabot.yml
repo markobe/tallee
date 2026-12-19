@@ -8,3 +8,14 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  - package-ecosystem: npm
+    directory: /apps/tallee
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: cargo
+    directory: /apps/tallee/src-tauri
+    schedule:
+      interval: monthly

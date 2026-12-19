@@ -1,0 +1,83 @@
+/* Original Tallee look: dark graphite, Inter + JetBrains Mono. */
+:root {
+  --bg: #14161b;
+  --bg-sheet: #181b21;
+  --bg-results: #121419;
+  --line: #23262e;
+  --line-strong: #2b2f3a;
+  --text: #e8e6e1;
+  --text-dim: #a9adb5;
+  --text-faint: #8e939c;
+  --result: #7fd6b0;
+  --accent: #f2a65a;
+  --syn-number: #f4f1ea;
+  --syn-unit: #7db7ff;
+  --syn-keyword: #c4a8ff;
+  --font-ui: Inter, system-ui, sans-serif;
+  --font-sheet: 'JetBrains Mono', ui-monospace, monospace;
+  --sheet-size: 16px;
+  --sheet-line: 28px;
+  --results-width: 260px;
+  --panel-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--panel-width) 1fr;
+  grid-template-rows: 1fr auto auto;
+  grid-template-areas:
+    'panel sheet'
+    'panel keyboard'
+    'status status';
+}
+
+.shell-panel {
+  grid-area: panel;
+  border-right: 1px solid var(--line);
+}
+.shell-sheet {
+  grid-area: sheet;
+  background: var(--bg-sheet);
+  overflow: auto;
+}
+.shell-keyboard {
+  grid-area: keyboard;
+}
+.shell-keyboard:empty {
+  display: none;
+}
+.shell-status {
+  grid-area: status;
+  padding: 4px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* Phone: the panel becomes an overlay (track 3), the keyboard sits at the bottom (track 2). */
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'sheet' 'keyboard' 'status';
+  }
+  .shell-panel {
+    display: none;
+  }
+}
