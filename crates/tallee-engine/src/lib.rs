@@ -40,7 +40,7 @@ impl DecimalSeparator {
 }
 
 /// The version of the engine-to-front-end contract in spec.md "Engine API".
-pub const API_VERSION: u32 = 1;
+pub const API_VERSION: u32 = 2;
 
 /// Settings that change how a line is read and how its result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -58,6 +58,20 @@ pub struct Options {
     pub utc_offset_minutes: i64,
     /// Currency rates; `None` uses the built-in snapshot.
     pub rates: Option<Rates>,
+    /// What `%` means when a value follows it.
+    pub percent_meaning: PercentMeaning,
+}
+
+/// What `%` means when a value follows it (spec: "Additions").
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum PercentMeaning {
+    /// Always a percentage, as in Numi: `10 % 3` is 10% times 3.
+    #[default]
+    Percent,
+    /// Python-style modulo before a value: `10 % 3` is 1.
+    Modulo,
 }
 
 impl Default for Options {
@@ -69,6 +83,7 @@ impl Default for Options {
             now: 0,
             utc_offset_minutes: 0,
             rates: None,
+            percent_meaning: PercentMeaning::Percent,
         }
     }
 }

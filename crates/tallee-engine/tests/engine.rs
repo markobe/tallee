@@ -243,3 +243,39 @@ fn time_minus_time_is_hours() {
     check("London time - New York time", "5 h");
     check("Tokyo time - London time", "9 h");
 }
+
+#[test]
+fn div_is_floor_division() {
+    check("7 div 2", "3");
+    check("-7 div 2", "-4");
+    check("7.5 div 2", "3");
+    check("7 m div 2", "3 m");
+    check("2 + 7 div 2", "5");
+    assert_eq!(evaluate_line("1 div 0", &point()).display(), "error");
+}
+
+fn modulo() -> Options {
+    Options {
+        percent_meaning: tallee_engine::PercentMeaning::Modulo,
+        ..Options::default()
+    }
+}
+
+#[test]
+fn percent_as_modulo_is_a_setting() {
+    let m = |s: &str| evaluate_line(s, &modulo()).display().to_string();
+    assert_eq!(m("10 % 3"), "1");
+    assert_eq!(m("-7 % 3"), "2");
+    assert_eq!(m("7 % -3"), "-2");
+    assert_eq!(m("2 + 10 % 4"), "4");
+    assert_eq!(m("10 % (2 + 1)"), "1");
+    // a percentage where no value follows, or a percent word does
+    assert_eq!(m("10%"), "10 %");
+    assert_eq!(m("5% of 20"), "1");
+    assert_eq!(m("$10 - 40%"), "$6");
+    assert_eq!(m("100 + 10%"), "110");
+    // mod keeps the reference behavior
+    assert_eq!(m("-10 mod 3"), "-1");
+    // with the default, % stays a percentage (the 3 is trailing junk)
+    check("10 % 3", "10 %");
+}

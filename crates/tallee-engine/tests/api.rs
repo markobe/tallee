@@ -24,8 +24,8 @@ fn pairs(v: &[(&str, SpanKind)]) -> Vec<(String, SpanKind)> {
 }
 
 #[test]
-fn api_version_is_one() {
-    assert_eq!(API_VERSION, 1);
+fn api_version_is_two() {
+    assert_eq!(API_VERSION, 2);
 }
 
 #[test]

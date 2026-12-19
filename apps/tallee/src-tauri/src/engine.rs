@@ -108,7 +108,7 @@ mod tests {
 
     #[test]
     fn info_reports_the_api_version() {
-        assert_eq!(engine_info().api_version, 1);
+        assert_eq!(engine_info().api_version, 2);
         let s = serde_json::to_value(rates_status()).unwrap();
         assert_eq!(s["source"], "builtin");
         assert_eq!(s["asOf"], serde_json::Value::Null);
