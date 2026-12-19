@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { displayTitle } from './title';
+import { displayTitle, showTitle } from './title';
 
 const root = resolve(__dirname, '../..');
 const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
@@ -51,5 +51,16 @@ describe('displayTitle', () => {
     expect(displayTitle('Budget')).toBe('Budget');
     expect(displayTitle('')).toBe('Tallee');
     expect(displayTitle('#')).toBe('Tallee');
+  });
+});
+
+describe('showTitle', () => {
+  it('puts a saved sheet\'s title in the top bar', () => {
+    const el = { textContent: '' as string | null };
+    const show = showTitle(el);
+    show({ title: 'Untitled-2' });
+    expect(el.textContent).toBe('Untitled-2');
+    show({ title: '# Budget' });
+    expect(el.textContent).toBe('Budget');
   });
 });
