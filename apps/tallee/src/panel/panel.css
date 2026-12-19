@@ -218,7 +218,7 @@
 }
 
 /* Phone: a full-height sheet over the editor, opened from ☰ or the clock. */
-@media (max-width: 720px) {
+@media (max-width: 720px), (pointer: coarse) and (max-height: 500px) {
   .shell-panel:not([hidden]) {
     display: block;
     position: fixed;

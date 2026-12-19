@@ -35,11 +35,14 @@ function button(className: string, text: string, onClick: () => void, attrs: Rec
   return b;
 }
 
-const narrowScreen = () => typeof matchMedia === 'function' && matchMedia('(max-width: 720px)').matches;
+/** Where the panel is a full-screen overlay: narrow screens, and a phone turned sideways. Same as panel.css. */
+export const PHONE_QUERY = '(max-width: 720px), (pointer: coarse) and (max-height: 500px)';
+
+export const isPhoneScreen = () => typeof matchMedia === 'function' && matchMedia(PHONE_QUERY).matches;
 
 export function mountPanel(host: HTMLElement, deps: PanelDeps, options: PanelOptions = {}): PanelHandle {
   const now = options.now ?? Date.now;
-  const isPhone = options.phone ?? narrowScreen;
+  const isPhone = options.phone ?? isPhoneScreen;
   let tab: Tab = 'sheets';
   const query: Record<Tab, string> = { sheets: '', history: '' };
   let sheets: SheetMeta[] = [];

@@ -9,7 +9,7 @@ export * from './types';
 export { MemoryHistoryStore, MemorySheetStore } from './memory-stores';
 export { FileHistoryStore, FileSheetStore } from './file-stores';
 export { type Disk, KeyValueDisk, MemoryDisk, TauriDisk } from './disk';
-export { mountPanel, type PanelOptions } from './panel';
+export { isPhoneScreen, mountPanel, PHONE_QUERY, type PanelOptions } from './panel';
 export { HistoryRecorder, type LineLeft } from './recorder';
 
 function defaultDisk(): Disk {
