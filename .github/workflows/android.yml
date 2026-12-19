@@ -62,6 +62,13 @@ jobs:
       - run: npm ci
       - name: Generate the Android project
         run: npx tauri android init --ci
+      # Our activity keeps the app inside the status and navigation bars.
+      - name: Use Tallee's MainActivity
+        run: |
+          target=$(find src-tauri/gen/android/app/src/main -name MainActivity.kt)
+          test "$(echo "$target" | wc -l)" = 1 && test -n "$target"
+          cp android/MainActivity.kt "$target"
+          echo "Replaced $target"
       - name: Build release APK
         run: |
           npx tauri android build --ci --apk --target aarch64 \
