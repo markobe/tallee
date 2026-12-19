@@ -10,7 +10,7 @@ mod num;
 mod parser;
 mod units;
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 
 use eval::{Env, Fmt, Val};
@@ -19,6 +19,8 @@ use eval::{Env, Fmt, Val};
 ///
 /// A user setting from day one (spec: "Decimal separator"), not tied to a locale.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
 pub enum DecimalSeparator {
     /// `1.5`, with `,` as the thousands separator.
     #[default]
@@ -36,16 +38,25 @@ impl DecimalSeparator {
     }
 }
 
+/// The version of the engine-to-front-end contract in spec.md "Engine API".
+pub const API_VERSION: u32 = 1;
+
 /// Settings that change how a line is read and how its result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase", default))]
 pub struct Options {
     pub decimal_separator: DecimalSeparator,
     /// Decimal places shown in results.
     pub precision: u32,
+    /// Group thousands in results: `1,234,567.89` (`.` in comma mode).
+    pub group_thousands: bool,
     /// The current time as Unix seconds. The engine never reads the clock itself.
     pub now: i64,
     /// The local time zone's offset from UTC, in minutes.
     pub utc_offset_minutes: i64,
+    /// Currency rates; `None` uses the built-in snapshot.
+    pub rates: Option<Rates>,
 }
 
 impl Default for Options {
@@ -53,14 +64,29 @@ impl Default for Options {
         Self {
             decimal_separator: DecimalSeparator::Point,
             precision: 2,
+            group_thousands: false,
             now: 0,
             utc_offset_minutes: 0,
+            rates: None,
         }
     }
 }
 
+/// A currency rates table, fetched and cached by the app.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
+pub struct Rates {
+    /// Unix seconds when the rates were fetched.
+    pub as_of: i64,
+    /// ISO code to units per 1 USD, as a decimal string (`"EUR"` to `"0.9359"`).
+    pub per_usd: BTreeMap<String, String>,
+}
+
 /// Why a line has no value.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
 pub enum EvalError {
     /// The line could not be read as an expression.
     Syntax,
@@ -80,29 +106,119 @@ impl fmt::Display for EvalError {
 
 impl std::error::Error for EvalError {}
 
-/// The result of one line of a sheet.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum LineResult {
-    /// Blank line: no result shown.
+/// What kind of line this is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum LineKind {
+    /// Blank line: no result shown; ends a block for `sum`.
     Empty,
     /// A `#` header line.
     Header,
     /// A `//` comment line.
     Comment,
-    /// A value, already formatted for display (for example `2500.5 km`).
-    Value(String),
-    /// The line could not be evaluated.
-    Error(EvalError),
+    /// A line with a value.
+    Value,
+    /// A line that could not be evaluated; the app shows nothing.
+    Error,
+}
+
+/// What kind of value a line produced.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum ValueKind {
+    Number,
+    Percent,
+    Date,
+    DateTime,
+    Time,
+}
+
+/// The raw result of a line, for copying, history and the app's own formatting.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
+pub struct Value {
+    pub kind: ValueKind,
+    /// Exact decimal with `.` as the mark and no grouping (`"1234.5"`); repeating
+    /// decimals are cut at 20 places.
+    pub number: Option<String>,
+    /// Display symbol of the unit (`"km/h"`, `"€"`, `"°C"`); `None` for plain numbers.
+    pub unit: Option<String>,
+    /// For dates and times: the instant as Unix seconds (a date is its midnight UTC).
+    pub unix: Option<i64>,
+}
+
+/// What a stretch of the line's text is, for syntax colouring.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum SpanKind {
+    Number,
+    Unit,
+    Currency,
+    Operator,
+    Keyword,
+    Function,
+    Constant,
+    Variable,
+    Label,
+    Comment,
+    Header,
+    Quoted,
+    Unknown,
+}
+
+/// A coloured stretch of a line, in UTF-16 code units from the start of the line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub struct Span {
+    pub start: u32,
+    pub end: u32,
+    pub kind: SpanKind,
+}
+
+/// The result of one line of a sheet.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
+pub struct LineResult {
+    pub kind: LineKind,
+    /// What the results column shows; empty unless `kind` is `Value`.
+    pub display: String,
+    /// Set only when `kind` is `Error`.
+    pub error: Option<EvalError>,
+    /// The raw value, when `kind` is `Value`.
+    pub value: Option<Value>,
+    /// Syntax colouring for the line's text.
+    pub spans: Vec<Span>,
 }
 
 impl LineResult {
+    fn of_kind(kind: LineKind) -> Self {
+        LineResult {
+            kind,
+            display: String::new(),
+            error: None,
+            value: None,
+            spans: Vec::new(),
+        }
+    }
+
+    fn error(e: EvalError) -> Self {
+        LineResult {
+            error: Some(e),
+            ..Self::of_kind(LineKind::Error)
+        }
+    }
+
     /// The text shown in the results column, matching the reference CLI's output
     /// (`error` for a line with no value).
     pub fn display(&self) -> &str {
-        match self {
-            LineResult::Empty | LineResult::Header | LineResult::Comment => "",
-            LineResult::Value(s) => s,
-            LineResult::Error(_) => "error",
+        match self.kind {
+            LineKind::Error => "error",
+            _ => &self.display,
         }
     }
 }
@@ -161,23 +277,23 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
     let src = match prepare(text) {
         Prepared::Empty => {
             sheet.block.clear();
-            return LineResult::Empty;
+            return LineResult::of_kind(LineKind::Empty);
         }
-        Prepared::Header => return LineResult::Header,
-        Prepared::Comment => return LineResult::Comment,
+        Prepared::Header => return LineResult::of_kind(LineKind::Header),
+        Prepared::Comment => return LineResult::of_kind(LineKind::Comment),
         Prepared::Expr(s) => s,
     };
     let Ok(toks) = lexer::lex(&src, options.decimal_separator.mark()) else {
-        return LineResult::Error(EvalError::Syntax);
+        return LineResult::error(EvalError::Syntax);
     };
     if toks.is_empty() {
-        return LineResult::Empty;
+        return LineResult::of_kind(LineKind::Empty);
     }
     let vars = &sheet.vars;
     let has_var = |n: &str| vars.contains_key(n);
     let mut p = parser::Parser::new(&toks, &has_var);
     let Ok(expr) = p.parse_line() else {
-        return LineResult::Error(EvalError::Syntax);
+        return LineResult::error(EvalError::Syntax);
     };
     let env = Env {
         vars: &sheet.vars,
@@ -187,7 +303,7 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         local_offset: options.utc_offset_minutes,
     };
     let Ok(val) = eval::eval(&expr, &env) else {
-        return LineResult::Error(EvalError::Math);
+        return LineResult::error(EvalError::Math);
     };
     if let parser::Expr::Assign(name, _) = &expr {
         match name.as_str() {
@@ -215,7 +331,10 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
     if !aggregate {
         sheet.block.push(val);
     }
-    LineResult::Value(shown)
+    LineResult {
+        display: shown,
+        ..LineResult::of_kind(LineKind::Value)
+    }
 }
 
 /// Evaluate a single line on its own, with no sheet context.
@@ -249,7 +368,10 @@ mod tests {
 
     #[test]
     fn blank_line_is_empty() {
-        assert_eq!(evaluate_line("   ", &Options::default()), LineResult::Empty);
+        assert_eq!(
+            evaluate_line("   ", &Options::default()).kind,
+            LineKind::Empty
+        );
     }
 
     #[test]
@@ -264,12 +386,12 @@ mod tests {
     fn errors_display_as_error() {
         assert_eq!(evaluate_line("1/0", &Options::default()).display(), "error");
         assert_eq!(
-            evaluate_line("1/0", &Options::default()),
-            LineResult::Error(EvalError::Math)
+            evaluate_line("1/0", &Options::default()).error,
+            Some(EvalError::Math)
         );
         assert_eq!(
-            evaluate_line("(2+3", &Options::default()),
-            LineResult::Error(EvalError::Syntax)
+            evaluate_line("(2+3", &Options::default()).error,
+            Some(EvalError::Syntax)
         );
     }
 
