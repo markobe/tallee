@@ -182,7 +182,7 @@ mod tests {
     #[test]
     fn results_serialize_to_the_contract() {
         let o = options(r#"{"decimalSeparator":"point","precision":2,"groupThousands":true}"#);
-        let r = evaluate("1234 * 2\n\n# h\n2 +* x", o, 0, None);
+        let r = evaluate("1234 * 2\n\n# h\n2 +* x", o, 0, 0, None);
         let json = serde_json::to_value(&r).unwrap();
         assert_eq!(json[0]["kind"], "value");
         assert_eq!(json[0]["display"], "2,468");
@@ -193,6 +193,21 @@ mod tests {
         assert_eq!(json[2]["kind"], "header");
         assert_eq!(json[3]["kind"], "error");
         assert_eq!(json[3]["error"], "syntax");
+    }
+
+    #[test]
+    fn local_time_uses_the_device_offset() {
+        // 1970-01-01 00:00 UTC; the device is 90 minutes ahead.
+        let utc = evaluate("time", Options::default(), 0, 0, None);
+        let local = evaluate("time", Options::default(), 0, 90, None);
+        assert!(utc[0].display.contains("00:00"), "{}", utc[0].display);
+        assert!(local[0].display.contains("01:30"), "{}", local[0].display);
+    }
+
+    #[test]
+    fn device_offset_is_whole_minutes_within_a_day() {
+        let m = local_offset_minutes(now_unix());
+        assert!((-14 * 60..=14 * 60).contains(&m), "{m}");
     }
 
     #[test]
@@ -223,7 +238,7 @@ mod tests {
         assert_eq!(state.status().source, RatesSource::Cache);
         assert_eq!(state.status().as_of, Some(1000));
         assert!(!state.is_stale(1000 + 60));
-        let r = evaluate("$10 in EUR", Options::default(), 0, state.rates());
+        let r = evaluate("$10 in EUR", Options::default(), 0, 0, state.rates());
         assert_eq!(r[0].display, "€ 5");
 
         state.set_live(Rates {
