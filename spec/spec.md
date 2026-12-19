@@ -286,7 +286,9 @@ All 72 cases for this are in cases\_compound.tsv.
 
 - `today`, `tomorrow`, `yesterday` give dates (`2026-12-17`); `now` and `time` give date and time (`2026-12-17 07:38:43`).
 - Dates plus or minus durations: `today + 3 days`. Date minus date gives a duration. Two times minus each other give the difference between their wall clocks in hours (Marko, 2026-12-19): `London time - New York time` is 5 h.
-- Time zones: a place or zone before or after `time` (`PST time`, `New York time`, `Time in Madrid`), and conversions like `2:30 pm HKT in Berlin`. The engine takes the current time and a time-zone database as inputs.
+- Time zones: a place or zone before or after `time` (`PST time`, `New York time`, `Time in Madrid`), and conversions like `2:30 pm HKT in Berlin`. The engine takes the current time as input and carries the IANA time-zone database (built in, so it works offline).
+- Places follow daylight saving at the current time. On 1 July 2026 at 12:00 UTC, `London time` is 13:00 (UTC+1) and `New York time` 08:00 (UTC−4); on 15 January 2026 at 12:00 UTC they are 12:00 and 07:00. `Sydney time` is UTC+11 in January and UTC+10 in July. Zone abbreviations are fixed offsets, whatever the season: `PST` is always UTC−8, `PDT` UTC−7, `CET` UTC+1, `CEST` UTC+2.
+- A clock time with a place (`2:30 pm New York in Berlin`) uses each place's offset on the current date: in July that is 20:30.
 - `fromunix(1446587186)` gives a date and time in UTC. The app formats dates by locale (the Mac shows 3. 11. 2015., 21:46); the test CLI prints 2015-11-03 21:46.
 
 ### Sheet context (multi-line)
