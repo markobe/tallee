@@ -54,3 +54,10 @@ fn css_units_read_em_and_ppi_variables() {
     assert_eq!(results("em = 20 px\n2 em in px"), ["20 px", "40 px"]);
     assert_eq!(results("ppi = 72\n1 inch in px"), ["72", "72 px"]);
 }
+
+#[test]
+fn bandwidth_from_a_clock_rate() {
+    // Marko's sheet from the phone, 2026-12-19
+    let sheet = "d = 64B\nT = 1 ÷ 1GHz\nbw = d ÷ T";
+    assert_eq!(results(sheet), ["64 B", "1 ns", "64 GB/s"]);
+}
