@@ -8,7 +8,7 @@ import { createShell } from './app/shell';
 import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
 import { mountKeyboard } from './keyboard';
-import { createStores } from './panel';
+import { createStores, HistoryRecorder, mountPanel } from './panel';
 import { engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
 
 const WELCOME = `# Welcome to Tallee
@@ -31,28 +31,86 @@ function lastResult(results: LineResult[]): string {
 async function start() {
   const shell = createShell(document.getElementById('app')!);
   const engine = createEngineBridge();
-  const { sheets } = createStores();
+  const { sheets, history } = createStores();
   let settings = loadSettings();
   // A touch screen gets our keyboard instead of the system one (spec: phone keyboard B).
   const touch = matchMedia('(pointer: coarse)').matches;
 
   // Open the last edited sheet, or start with the welcome sheet.
   const recent = (await sheets.list())[0];
-  const current = recent ? await sheets.open(recent.id) : { ...(await sheets.create(WELCOME)), text: WELCOME };
+  let currentId = recent ? recent.id : (await sheets.create(WELCOME)).id;
+  const first = await sheets.open(currentId);
   let results: LineResult[] = [];
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
+  let saveNow: (() => Promise<void>) | undefined;
+  const recorder = new HistoryRecorder(history);
 
   const editor = new SheetEditor(shell.sheet, {
     engine,
     options: engineOptions(settings),
-    text: current.text,
+    text: first.text,
     systemKeyboard: !touch,
     onResults: (r) => (results = r),
     onChange: (text) => {
+      const id = currentId;
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => void sheets.save(current.id, text, lastResult(results)), SAVE_DELAY_MS);
+      saveNow = async () => {
+        saveNow = undefined;
+        clearTimeout(saveTimer);
+        await sheets.save(id, text, lastResult(results));
+        panel.refresh();
+      };
+      saveTimer = setTimeout(() => void saveNow?.(), SAVE_DELAY_MS);
+    },
+    onLineLeave: (e) =>
+      void recorder
+        .lineLeft({ sheetId: currentId, lineKey: e.lineKey, text: e.text, result: e.result })
+        .then((entry) => entry && panel.refresh()),
+  });
+
+  const title = document.createElement('span');
+  title.className = 'title';
+  title.textContent = first.title || 'Tallee';
+
+  const panel = mountPanel(shell.panel, {
+    sheets,
+    history,
+    editor,
+    currentSheetId: () => currentId,
+    openSheet: async (id) => {
+      await saveNow?.();
+      const sheet = await sheets.open(id);
+      editor.setText(sheet.text); // reports the line being left first
+      currentId = id;
+      title.textContent = sheet.title || 'Tallee';
+      panel.refresh();
     },
   });
+  const wide = matchMedia('(min-width: 721px)');
+  if (wide.matches) panel.show('sheets');
+
+  // Top bar: ☰ toggles Sheets, the clock opens History (spec: side panel).
+  const button = (label: string, text: string, onClick: () => void) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'icon-button';
+    b.setAttribute('aria-label', label);
+    b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  };
+  const toggle = (tab: 'sheets' | 'history') => () => {
+    if (!shell.panel.hidden && shell.panel.dataset.tab === tab) panel.hide();
+    else {
+      panel.show(tab);
+      shell.panel.dataset.tab = tab;
+    }
+  };
+  shell.topbar.append(
+    button('Sheets', '☰', toggle('sheets')),
+    title,
+    button('History', '🕘', toggle('history')),
+  );
 
   const keyboardOptions = (s: Settings) => ({ hand: s.keyboardHand, decimalSeparator: s.decimalSeparator });
   const keyboard = touch ? mountKeyboard(shell.keyboard, editor, keyboardOptions(settings)) : undefined;
