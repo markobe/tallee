@@ -77,6 +77,18 @@ describe('settings dialog', () => {
     dialog.remove();
   });
 
+  it('switches the number format between auto, scientific and engineering', () => {
+    const { dialog, onChange } = open();
+    expect(dialog.querySelector<HTMLInputElement>('input[name=format][value=auto]')!.checked).toBe(true);
+    for (const value of ['scientific', 'engineering', 'auto'] as const) {
+      const radio = dialog.querySelector<HTMLInputElement>(`input[name=format][value=${value}]`)!;
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+      expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_SETTINGS, numberFormat: value });
+    }
+    dialog.remove();
+  });
+
   it('credits the rates source', () => {
     const { dialog } = open(vi.fn(), { status: async () => ({ asOf: null, source: 'builtin' }), refresh: vi.fn() });
     const credit = dialog.querySelector<HTMLAnchorElement>('a[data-rates-credit]')!;

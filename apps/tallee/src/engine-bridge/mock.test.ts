@@ -84,7 +84,7 @@ describe('MockEngineBridge % as modulo', () => {
     expect((await one('10 % 3')).kind).toBe('error');
   });
 
-  it('implements API version 2', () => {
-    expect(ENGINE_API_VERSION).toBe(2);
+  it('implements API version 3', () => {
+    expect(ENGINE_API_VERSION).toBe(3);
   });
 });
