@@ -190,6 +190,15 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         return LineResult::Error(EvalError::Math);
     };
     if let parser::Expr::Assign(name, _) = &expr {
+        match name.as_str() {
+            "ppi" => {
+                if let Val::Q(q) = &val {
+                    eval::set_css(Some(q.v.clone()), None);
+                }
+            }
+            "em" => eval::set_css(None, eval::em_in_px(&val)),
+            _ => {}
+        }
         sheet.vars.insert(name.clone(), val.clone());
     }
     let f = Fmt {
@@ -198,18 +207,40 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
     };
     let shown = eval::format(&val, &f);
     sheet.prev = Some(val.clone());
-    sheet.block.push(val);
+    // aggregate lines don't feed later sums (spec: "Sheet context")
+    let aggregate = matches!(
+        expr,
+        parser::Expr::Keyword("sum" | "total" | "average" | "avg")
+    );
+    if !aggregate {
+        sheet.block.push(val);
+    }
     LineResult::Value(shown)
 }
 
 /// Evaluate a single line on its own, with no sheet context.
 pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
+    eval::set_css(None, None);
     let mut sheet = Sheet {
         vars: HashMap::new(),
         prev: None,
         block: Vec::new(),
     };
     eval_one(text, options, &mut sheet)
+}
+
+/// Evaluate a whole sheet, one result per line. Later lines see variables,
+/// `prev` and `sum` from the lines above (spec: "Sheet context").
+pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult> {
+    eval::set_css(None, None);
+    let mut sheet = Sheet {
+        vars: HashMap::new(),
+        prev: None,
+        block: Vec::new(),
+    };
+    text.lines()
+        .map(|l| eval_one(l, options, &mut sheet))
+        .collect()
 }
 
 #[cfg(test)]
