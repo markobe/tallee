@@ -11,7 +11,10 @@ pub fn run() {
     tauri::Builder::default()
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
-            app.manage(storage::Storage::new(dir));
+            let storage = storage::Storage::new(dir);
+            app.manage(engine::RatesState::load(&storage));
+            app.manage(storage);
+            engine::refresh_if_stale(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
