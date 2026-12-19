@@ -1,4 +1,17 @@
+import type { RatesStatus } from '../engine-bridge';
 import type { Settings } from './settings';
+
+/** Where currency rates come from, and a way to refresh them (EngineBridge). */
+export interface RatesControl {
+  status(): Promise<RatesStatus>;
+  refresh(): Promise<RatesStatus>;
+}
+
+function describeRates(r: RatesStatus): string {
+  if (r.source === 'builtin' || r.asOf === null) return 'Built-in rates (no download yet)';
+  const when = new Date(r.asOf * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return `${r.source === 'live' ? 'Updated' : 'Cached, updated'} ${when}`;
+}
 
 /**
  * The settings sheet (spec: "Settings"). Changes apply at once; `onChange`
@@ -11,6 +24,7 @@ export function openSettings(
   host: HTMLElement,
   current: Settings,
   onChange: (settings: Settings) => void,
+  rates?: RatesControl,
 ): HTMLElement {
   let settings = { ...current };
   const dialog = document.createElement('div');
@@ -28,21 +42,33 @@ export function openSettings(
       <label class="settings-row">Decimal places
         <input type="number" name="precision" min="0" max="20" step="1" inputmode="numeric">
       </label>
+      <fieldset class="settings-segmented">
+        <legend>Text size</legend>
+        <label><input type="radio" name="font" value="small"> Small</label>
+        <label><input type="radio" name="font" value="medium"> Medium</label>
+        <label><input type="radio" name="font" value="large"> Large</label>
+      </fieldset>
       <fieldset>
         <legend>Phone keyboard operators</legend>
         <label><input type="radio" name="hand" value="right"> Right</label>
         <label><input type="radio" name="hand" value="left"> Left</label>
       </fieldset>
+      <div class="settings-row settings-rates" ${rates ? '' : 'hidden'}>
+        <span data-rates>Currency rates…</span>
+        <button type="button" class="icon-button" data-action="refresh-rates">Refresh</button>
+      </div>
       <button type="button" data-action="close">Done</button>
     </div>`;
   const input = (sel: string) => dialog.querySelector<HTMLInputElement>(sel)!;
   input(`input[name=decimal][value=${settings.decimalSeparator}]`).checked = true;
   input(`input[name=hand][value=${settings.keyboardHand}]`).checked = true;
+  input(`input[name=font][value=${settings.fontSize}]`).checked = true;
   input('input[name=precision]').value = String(settings.precision);
 
   dialog.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'decimal') settings = { ...settings, decimalSeparator: t.value as Settings['decimalSeparator'] };
+    if (t.name === 'font') settings = { ...settings, fontSize: t.value as Settings['fontSize'] };
     if (t.name === 'hand') settings = { ...settings, keyboardHand: t.value as Settings['keyboardHand'] };
     if (t.name === 'precision') {
       const n = Math.min(20, Math.max(0, Math.round(Number(t.value) || 0)));
@@ -51,6 +77,18 @@ export function openSettings(
     }
     onChange(settings);
   });
+  if (rates) {
+    const label = dialog.querySelector<HTMLElement>('[data-rates]')!;
+    const button = dialog.querySelector<HTMLButtonElement>('[data-action=refresh-rates]')!;
+    const show = (p: Promise<RatesStatus>) =>
+      p.then((r) => (label.textContent = describeRates(r))).catch(() => (label.textContent = 'Rates unavailable'));
+    void show(rates.status());
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      label.textContent = 'Refreshing…';
+      void show(rates.refresh()).finally(() => (button.disabled = false));
+    });
+  }
   const close = () => dialog.remove();
   dialog.querySelector('[data-action=close]')!.addEventListener('click', close);
   dialog.addEventListener('click', (e) => e.target === dialog && close());

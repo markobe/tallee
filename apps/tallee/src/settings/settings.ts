@@ -9,13 +9,25 @@ export interface Settings {
   percentMeaning: 'percent' | 'modulo';
   /** Which side the phone keyboard's operator column sits on. */
   keyboardHand: 'right' | 'left';
+  /** Size of the sheet's text. */
+  fontSize: FontSize;
 }
+
+export type FontSize = 'small' | 'medium' | 'large';
+
+/** Sheet text size and line height for each font size. */
+const FONT_SIZES: Record<FontSize, { size: number; line: number }> = {
+  small: { size: 14, line: 24 },
+  medium: { size: 16, line: 28 },
+  large: { size: 19, line: 32 },
+};
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   decimalSeparator: 'point',
   precision: 2,
   percentMeaning: 'percent',
   keyboardHand: 'right',
+  fontSize: 'medium',
 });
 
 const KEY = 'tallee.settings';
@@ -50,6 +62,7 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     precision,
     percentMeaning: oneOf(raw.percentMeaning, ['percent', 'modulo'], d.percentMeaning),
     keyboardHand: oneOf(raw.keyboardHand, ['right', 'left'], d.keyboardHand),
+    fontSize: oneOf(raw.fontSize, ['small', 'medium', 'large'], d.fontSize),
   };
 }
 
@@ -60,4 +73,14 @@ export function saveSettings(settings: Settings, store: KeyValueStore = localSto
 /** The options the engine gets. The app always groups thousands. */
 export function engineOptions(s: Settings): EngineOptions {
   return { decimalSeparator: s.decimalSeparator, precision: s.precision, groupThousands: true };
+}
+
+/** Apply the settings that are pure styling (font size) as CSS variables. */
+export function applySettings(
+  s: Settings,
+  style: Pick<CSSStyleDeclaration, 'setProperty'> = document.documentElement.style,
+): void {
+  const { size, line } = FONT_SIZES[s.fontSize];
+  style.setProperty('--sheet-size', `${size}px`);
+  style.setProperty('--sheet-line', `${line}px`);
 }

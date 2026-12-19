@@ -9,7 +9,7 @@ import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
 import { mountKeyboard } from './keyboard';
 import { createStores, HistoryRecorder, mountPanel } from './panel';
-import { engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
+import { applySettings, engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
 
 const WELCOME = `# Welcome to Tallee
 // Type on the left, results appear on the right. Tap a result to copy it.
@@ -33,6 +33,7 @@ async function start() {
   const engine = createEngineBridge();
   const { sheets, history } = createStores();
   let settings = loadSettings();
+  applySettings(settings);
   // A touch screen gets our keyboard instead of the system one (spec: phone keyboard B).
   const touch = matchMedia('(pointer: coarse)').matches;
 
@@ -124,12 +125,18 @@ async function start() {
   gear.type = 'button';
   gear.textContent = 'Settings';
   gear.addEventListener('click', () =>
-    openSettings(document.body, settings, (next) => {
-      settings = next;
-      saveSettings(settings);
-      editor.setOptions(engineOptions(settings));
-      keyboard?.setOptions(keyboardOptions(settings));
-    }),
+    openSettings(
+      document.body,
+      settings,
+      (next) => {
+        settings = next;
+        saveSettings(settings);
+        applySettings(settings);
+        editor.setOptions(engineOptions(settings));
+        keyboard?.setOptions(keyboardOptions(settings));
+      },
+      { status: () => engine.ratesStatus(), refresh: () => engine.refreshRates() },
+    ),
   );
   shell.status.append(label, gear);
 }

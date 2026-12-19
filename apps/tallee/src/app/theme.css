@@ -118,7 +118,6 @@ body {
 @media (max-width: 720px) {
   :root {
     --results-width: 120px;
-    --sheet-size: 15px;
   }
 }
 
@@ -211,4 +210,34 @@ body {
 .shell > * {
   min-width: 0;
   min-height: 0;
+}
+
+.settings-segmented {
+  grid-template-columns: repeat(3, 1fr);
+}
+.settings-segmented legend {
+  grid-column: 1 / -1;
+}
+.settings-rates[hidden] {
+  display: none;
+}
+
+/* Phone: settings fill the screen. */
+@media (max-width: 720px) {
+  .settings {
+    place-items: stretch;
+  }
+  .settings-card {
+    width: 100%;
+    border-radius: 0;
+    border: none;
+    align-content: start;
+    padding: 24px 20px;
+  }
+  .settings label {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 }
