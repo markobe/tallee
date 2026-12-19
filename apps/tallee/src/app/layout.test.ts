@@ -29,6 +29,14 @@ describe('phone layout', () => {
   });
 });
 
+describe('selection', () => {
+  it('lets only the sheet text be selected', () => {
+    const css = read('src/app/theme.css');
+    expect(css).toMatch(/body\s*{[^}]*user-select:\s*none/);
+    expect(css).toMatch(/\.cm-content\s*{[^}]*user-select:\s*text/);
+  });
+});
+
 describe('displayTitle', () => {
   it('drops the header mark and trims', () => {
     expect(displayTitle('# Welcome to Tallee')).toBe('Welcome to Tallee');
