@@ -61,3 +61,14 @@ fn bandwidth_from_a_clock_rate() {
     let sheet = "d = 64B\nT = 1 ÷ 1GHz\nbw = d ÷ T";
     assert_eq!(results(sheet), ["64 B", "1 ns", "64 GB/s"]);
 }
+
+#[test]
+fn variables_can_take_a_unit_name() {
+    // Marko's sheet from the phone, 2026-12-19
+    let sheet = "d = 64\ng = 32\nK = 256\n16 × K\nC = 16 × 32 × K";
+    assert_eq!(results(sheet), ["64", "32", "256", "4096", "131072"]);
+    // after a number the name is still the unit
+    assert_eq!(results("K = 2\n300 K in °C\nK * 3"), ["2", "26.85 °C", "6"]);
+    assert_eq!(results("B = 4\n8 b in B\nB + 1"), ["4", "1 B", "5"]);
+    assert_eq!(results("m = 5\n2 m\nm * 2"), ["5", "2 m", "10"]);
+}
