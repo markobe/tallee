@@ -3,6 +3,7 @@ import { EditorSelection, EditorState, type Extension } from '@codemirror/state'
 import { EditorView, keymap } from '@codemirror/view';
 import type { EngineBridge, EngineOptions, LineResult } from '../engine-bridge';
 import type { CursorDirection, EditorCommands } from './commands';
+import { sheetWithResults } from './copy';
 import { chipText, lineAt, moveTarget } from './motion';
 import { lineKey, lineKeysField, lineWithKey } from './line-keys';
 import { copyResult, currentResults, resultsField, setResults } from './results';
@@ -104,6 +105,11 @@ export class SheetEditor implements EditorCommands {
 
   get results(): LineResult[] {
     return currentResults(this.view.state);
+  }
+
+  /** The sheet with each line's result, for Copy all (spec: "Results column"). */
+  copyAllText(): string {
+    return sheetWithResults(this.view.state.doc.toString(), this.results);
   }
 
   /** Waits until the latest edit's results are shown. */

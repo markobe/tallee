@@ -36,6 +36,10 @@ body {
   /* An app screen, not a page: no double-tap or pinch zoom. */
   touch-action: manipulation;
   overscroll-behavior: none;
+  /* Only the sheet's text can be selected (see .cm-content below). */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
@@ -254,4 +258,27 @@ body {
     align-items: center;
     gap: 8px;
   }
+}
+
+.cm-content {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--line-strong);
+  color: var(--text);
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 30;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

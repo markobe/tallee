@@ -1,6 +1,10 @@
 import { type EditorState, Facet, type Range, StateEffect, StateField, type Text } from '@codemirror/state';
 import { Decoration, type DecorationSet, EditorView, WidgetType } from '@codemirror/view';
 import type { LineResult } from '../engine-bridge';
+import { lineWithResult } from './copy';
+
+/** How long a press on a result must last to copy the whole line. */
+const LONG_PRESS_MS = 500;
 
 /** New results for the whole sheet, one per line, from the engine. */
 export const setResults = StateEffect.define<LineResult[]>();
@@ -20,11 +24,33 @@ class ResultWidget extends WidgetType {
     el.textContent = this.display;
     el.title = 'Copy';
     el.addEventListener('mousedown', (e) => e.preventDefault()); // keep the cursor where it is
-    el.addEventListener('click', () => {
-      const copy = view.state.facet(copyResult);
-      copy(this.display);
+    const copied = (text: string) => {
+      view.state.facet(copyResult)(text);
       el.classList.add('cm-tl-copied');
       setTimeout(() => el.classList.remove('cm-tl-copied'), 600);
+    };
+    // A tap copies the result; holding copies the whole line with it.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let longPressed = false;
+    el.addEventListener('pointerdown', () => {
+      longPressed = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        longPressed = true;
+        const line = view.state.doc.lineAt(view.posAtDOM(el));
+        copied(lineWithResult(line.text, currentResults(view.state)[line.number - 1]));
+      }, LONG_PRESS_MS);
+    });
+    for (const end of ['pointerup', 'pointercancel', 'pointerleave']) {
+      el.addEventListener(end, () => clearTimeout(timer));
+    }
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('click', () => {
+      if (longPressed) {
+        longPressed = false;
+        return;
+      }
+      copied(this.display);
     });
     return el;
   }

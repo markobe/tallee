@@ -7,6 +7,7 @@ import './app/theme.css';
 import { watchRates } from './app/rates';
 import { createShell } from './app/shell';
 import { displayTitle } from './app/title';
+import { toast } from './app/toast';
 import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
 import { mountKeyboard } from './keyboard';
@@ -14,7 +15,8 @@ import { createStores, HistoryRecorder, mountPanel } from './panel';
 import { applySettings, engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
 
 const WELCOME = `# Welcome to Tallee
-// Type on the left, results appear on the right. Tap a result to copy it.
+// Type on the left, results appear on the right.
+// Tap a result to copy it; hold it to copy the whole line.
 Rent: 1200 * 12
 Groceries: 85 * 52
 sum
@@ -28,6 +30,14 @@ const SAVE_DELAY_MS = 400;
 /** The result shown in the sheet list: the last line that has one. */
 function lastResult(results: LineResult[]): string {
   return [...results].reverse().find((r) => r.kind === 'value')?.display ?? '';
+}
+
+/** Copy to the clipboard and say what was copied. */
+function copyText(text: string): void {
+  void navigator.clipboard
+    ?.writeText(text)
+    .then(() => toast(`Copied ${text.includes('\n') ? 'the sheet' : text}`))
+    .catch(() => toast('Could not copy'));
 }
 
 async function start() {
@@ -53,6 +63,7 @@ async function start() {
     options: engineOptions(settings),
     text: first.text,
     systemKeyboard: !touch,
+    copy: copyText,
     onResults: (r) => (results = r),
     onChange: (text) => {
       const id = currentId;
@@ -143,7 +154,14 @@ async function start() {
       { status: () => engine.ratesStatus(), refresh: () => engine.refreshRates() },
     ),
   );
-  shell.status.append(label, gear);
+  const copyAll = document.createElement('button');
+  copyAll.className = 'icon-button';
+  copyAll.type = 'button';
+  copyAll.textContent = 'Copy all';
+  copyAll.addEventListener('click', () => copyText(editor.copyAllText()));
+  const actions = document.createElement('span');
+  actions.append(copyAll, gear);
+  shell.status.append(label, actions);
 }
 
 void start();
