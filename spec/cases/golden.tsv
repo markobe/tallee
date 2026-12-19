@@ -142,8 +142,10 @@ point	compound	10 1/s in Hz	10 Hz	addition
 comma	compound	10 1/s in Hz	10 Hz	addition
 point	compound	120 rpm in Hz	2 Hz	addition
 comma	compound	120 rpm in Hz	2 Hz	addition
-point	compound	1 Hz + 1 kHz	1.001 kHz	addition
-comma	compound	1 Hz + 1 kHz	1,001 kHz	addition
+point	compound	1 Hz + 1 kHz	1 kHz	addition
+comma	compound	1 Hz + 1 kHz	1 kHz	addition
+point	compound	1 Hz + 1 kHz in Hz	1001 Hz	addition
+comma	compound	1 Hz + 1 kHz in Hz	1001 Hz	addition
 point	compound	100 Hz * 1 min	6000	addition
 comma	compound	100 Hz * 1 min	6000	addition
 point	compound	100 km / 2 h	50 km/h	addition
@@ -343,8 +345,8 @@ point	functions	sqrt(16)	4.00
 comma	functions	sqrt(16)	4,00	
 point	functions	cbrt 8	2	
 comma	functions	cbrt 8	2	
-point	functions	root 2 (8)	2	
-comma	functions	root 2 (8)	2	
+point	functions	root 2 (8)	2.83	cli-bug
+comma	functions	root 2 (8)	2,83	cli-bug
 point	functions	root 3 (27)	3	
 comma	functions	root 3 (27)	3	
 point	functions	abs(-4)	4	
@@ -569,10 +571,10 @@ point	currency	$10 / 2	$5	volatile
 comma	currency	$10 / 2	$5	volatile
 point	datetime	today	2026-12-19	volatile
 comma	datetime	today	2026-12-19	volatile
-point	datetime	now	2026-12-19 09:42:16	volatile
-comma	datetime	now	2026-12-19 09:42:16	volatile
-point	datetime	time	2026-12-19 09:42:16	volatile
-comma	datetime	time	2026-12-19 09:42:16	volatile
+point	datetime	now	2026-12-19 09:56:44	volatile
+comma	datetime	now	2026-12-19 09:56:44	volatile
+point	datetime	time	2026-12-19 09:56:44	volatile
+comma	datetime	time	2026-12-19 09:56:44	volatile
 point	datetime	today + 3 days	2026-12-22	volatile
 comma	datetime	today + 3 days	2026-12-22	volatile
 point	datetime	today + 1 week	2026-12-26	volatile
@@ -581,18 +583,18 @@ point	datetime	tomorrow	2026-12-20	volatile
 comma	datetime	tomorrow	2026-12-20	volatile
 point	datetime	yesterday	2026-12-18	volatile
 comma	datetime	yesterday	2026-12-18	volatile
-point	datetime	PST time	2026-12-19 09:42:15	volatile
-comma	datetime	PST time	2026-12-19 09:42:15	volatile
-point	datetime	New York time	2026-12-19 09:42:15	volatile
-comma	datetime	New York time	2026-12-19 09:42:15	volatile
-point	datetime	Time in Madrid	2026-12-19 09:42:15	volatile
-comma	datetime	Time in Madrid	2026-12-19 09:42:15	volatile
+point	datetime	PST time	2026-12-19 09:56:43	volatile
+comma	datetime	PST time	2026-12-19 09:56:43	volatile
+point	datetime	New York time	2026-12-19 09:56:43	volatile
+comma	datetime	New York time	2026-12-19 09:56:43	volatile
+point	datetime	Time in Madrid	2026-12-19 09:56:43	volatile
+comma	datetime	Time in Madrid	2026-12-19 09:56:43	volatile
 point	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 comma	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 point	datetime	3pm in UTC	error	volatile
 comma	datetime	3pm in UTC	error	volatile
-point	datetime	London time - New York time	2026-12-19 09:42:15	volatile
-comma	datetime	London time - New York time	2026-12-19 09:42:15	volatile
+point	datetime	London time - New York time	2026-12-19 09:56:43	volatile
+comma	datetime	London time - New York time	2026-12-19 09:56:43	volatile
 point	format	$275 for the "Model 227"	$275	cli-bug
 comma	format	$275 for the "Model 227"	$275	cli-bug
 point	format	Price: $11 + $34.45	$45.45	
@@ -623,6 +625,8 @@ point	misc	  2 + 2  	4
 comma	misc	  2 + 2  	4	
 point	misc	2+	2	
 comma	misc	2+	2	
+point	misc	2 +	2	
+comma	misc	2 +	2	
 point	misc	(2+3	error	
 comma	misc	(2+3	error	
 point	misc	2 + (3	error	cli-bug
@@ -2293,8 +2297,8 @@ point	numerals	0o113673 in hex	0x97bb
 comma	numerals	0o113673 in hex	0x97bb	
 point	numerals	91687 in hex	0x16627	
 comma	numerals	91687 in hex	0x16627	
-point	numerals	0x15a05 + 48	48 a	
-comma	numerals	0x15a05 + 48	48 a	
+point	numerals	0x15a05 + 48	0x15a35	cli-bug
+comma	numerals	0x15a05 + 48	0x15a35	cli-bug
 point	numerals	0o250155 in hex	0x1506d	
 comma	numerals	0o250155 in hex	0x1506d	
 point	numerals	0o225504 in hex	0x12b44	
@@ -2323,8 +2327,8 @@ point	numerals	18651 in binary	0b100100011011011
 comma	numerals	18651 in binary	0b100100011011011	
 point	numerals	80724 in hex	0x13b54	
 comma	numerals	80724 in hex	0x13b54	
-point	numerals	0x501f + 65	65 F	
-comma	numerals	0x501f + 65	65 F	
+point	numerals	0x501f + 65	0x5060	cli-bug
+comma	numerals	0x501f + 65	0x5060	cli-bug
 point	numerals	72669 in hex	0x11bdd	
 comma	numerals	72669 in hex	0x11bdd	
 point	numerals	0x109bf in octal	0o204677	cli-bug
@@ -2367,10 +2371,10 @@ point	numerals	0x8c67 in octal	0o106147	cli-bug
 comma	numerals	0x8c67 in octal	0o106147	cli-bug
 point	numerals	87735 in binary	0b10101011010110111	
 comma	numerals	87735 in binary	0b10101011010110111	
-point	numerals	0x14084 + 67	67	
-comma	numerals	0x14084 + 67	67	
-point	numerals	0xa556 + 90	90	
-comma	numerals	0xa556 + 90	90	
+point	numerals	0x14084 + 67	0x140c7	cli-bug
+comma	numerals	0x14084 + 67	0x140c7	cli-bug
+point	numerals	0xa556 + 90	0xa5b0	cli-bug
+comma	numerals	0xa556 + 90	0xa5b0	cli-bug
 point	numerals	67819 in hex	0x108eb	
 comma	numerals	67819 in hex	0x108eb	
 point	numerals	0x4ece in octal	0o47316	cli-bug
@@ -2381,8 +2385,8 @@ point	numerals	23181 in hex	0x5a8d
 comma	numerals	23181 in hex	0x5a8d	
 point	numerals	95583 in binary	0b10111010101011111	
 comma	numerals	95583 in binary	0b10111010101011111	
-point	numerals	0x56d0 + 49	49 day	
-comma	numerals	0x56d0 + 49	49 day	
+point	numerals	0x56d0 + 49	0x5701	cli-bug
+comma	numerals	0x56d0 + 49	0x5701	cli-bug
 point	numerals	96161 in octal	0o273641	
 comma	numerals	96161 in octal	0o273641	
 point	numerals	74729 in binary	0b10010001111101001	
@@ -2393,8 +2397,8 @@ point	numerals	2733 in binary	0b101010101101
 comma	numerals	2733 in binary	0b101010101101	
 point	numerals	37391 in binary	0b1001001000001111	
 comma	numerals	37391 in binary	0b1001001000001111	
-point	numerals	0x107ef + 82	82	
-comma	numerals	0x107ef + 82	82	
+point	numerals	0x107ef + 82	0x10841	cli-bug
+comma	numerals	0x107ef + 82	0x10841	cli-bug
 point	numerals	37360 in octal	0o110760	
 comma	numerals	37360 in octal	0o110760	
 point	numerals	3431 in octal	0o6547	
@@ -2403,14 +2407,14 @@ point	numerals	0x17148 in octal	0o270510	cli-bug
 comma	numerals	0x17148 in octal	0o270510	cli-bug
 point	numerals	60276 in octal	0o165564	
 comma	numerals	60276 in octal	0o165564	
-point	numerals	0x2a8f + 46	46 a	
-comma	numerals	0x2a8f + 46	46 a	
+point	numerals	0x2a8f + 46	0x2abd	cli-bug
+comma	numerals	0x2a8f + 46	0x2abd	cli-bug
 point	numerals	0xb92e in octal	0o134456	cli-bug
 comma	numerals	0xb92e in octal	0o134456	cli-bug
 point	numerals	13653 in binary	0b11010101010101	
 comma	numerals	13653 in binary	0b11010101010101	
-point	numerals	0x17b89 + 24	24 b	
-comma	numerals	0x17b89 + 24	24 b	
+point	numerals	0x17b89 + 24	0x17ba1	cli-bug
+comma	numerals	0x17b89 + 24	0x17ba1	cli-bug
 point	numerals	27451 in hex	0x6b3b	
 comma	numerals	27451 in hex	0x6b3b	
 point	numerals	74038 in binary	0b10010000100110110	
@@ -2419,8 +2423,8 @@ point	numerals	0b110001000101 in hex	0xc45
 comma	numerals	0b110001000101 in hex	0xc45	
 point	numerals	41550 in octal	0o121116	
 comma	numerals	41550 in octal	0o121116	
-point	numerals	0xd6bf + 83	83	
-comma	numerals	0xd6bf + 83	83	
+point	numerals	0xd6bf + 83	0xd712	cli-bug
+comma	numerals	0xd6bf + 83	0xd712	cli-bug
 point	numerals	79769 in binary	0b10011011110011001	
 comma	numerals	79769 in binary	0b10011011110011001	
 point	numerals	428 in octal	0o654	
@@ -2443,8 +2447,8 @@ point	numerals	0o274336 in hex	0x178de
 comma	numerals	0o274336 in hex	0x178de	
 point	numerals	4681 in octal	0o11111	
 comma	numerals	4681 in octal	0o11111	
-point	numerals	0xa35 + 95	95	
-comma	numerals	0xa35 + 95	95	
+point	numerals	0xa35 + 95	0xa94	cli-bug
+comma	numerals	0xa35 + 95	0xa94	cli-bug
 point	numerals	0o126774 in hex	0xadfc	
 comma	numerals	0o126774 in hex	0xadfc	
 point	numerals	87182 in binary	0b10101010010001110	
@@ -2465,14 +2469,14 @@ point	numerals	50643 in octal	0o142723
 comma	numerals	50643 in octal	0o142723	
 point	numerals	0o235376 in hex	0x13afe	
 comma	numerals	0o235376 in hex	0x13afe	
-point	numerals	0x15dd1 + 38	38	
-comma	numerals	0x15dd1 + 38	38	
+point	numerals	0x15dd1 + 38	0x15df7	cli-bug
+comma	numerals	0x15dd1 + 38	0x15df7	cli-bug
 point	numerals	99469 in hex	0x1848d	
 comma	numerals	99469 in hex	0x1848d	
 point	numerals	30385 in binary	0b111011010110001	
 comma	numerals	30385 in binary	0b111011010110001	
-point	numerals	0x61f2 + 66	66 F	
-comma	numerals	0x61f2 + 66	66 F	
+point	numerals	0x61f2 + 66	0x6234	cli-bug
+comma	numerals	0x61f2 + 66	0x6234	cli-bug
 point	numerals	61593 in octal	0o170231	
 comma	numerals	61593 in octal	0o170231	
 point	numerals	91377 in octal	0o262361	
@@ -2483,8 +2487,8 @@ point	numerals	0xc9f6 in octal	0o144766	cli-bug
 comma	numerals	0xc9f6 in octal	0o144766	cli-bug
 point	numerals	22510 in octal	0o53756	
 comma	numerals	22510 in octal	0o53756	
-point	numerals	0x5e0d + 61	6.1e1 day	
-comma	numerals	0x5e0d + 61	6,1e1 day	
+point	numerals	0x5e0d + 61	0x5e4a	cli-bug
+comma	numerals	0x5e0d + 61	0x5e4a	cli-bug
 point	numerals	0x78c3 in octal	0o74303	cli-bug
 comma	numerals	0x78c3 in octal	0o74303	cli-bug
 point	numerals	24953 in octal	0o60571	
@@ -2529,8 +2533,8 @@ point	numerals	0o102436 in hex	0x851e
 comma	numerals	0o102436 in hex	0x851e	
 point	numerals	0o124320 in hex	0xa8d0	
 comma	numerals	0o124320 in hex	0xa8d0	
-point	numerals	0x9570 + 8	8	
-comma	numerals	0x9570 + 8	8	
+point	numerals	0x9570 + 8	0x9578	cli-bug
+comma	numerals	0x9570 + 8	0x9578	cli-bug
 point	numerals	0o221775 in hex	0x123fd	
 comma	numerals	0o221775 in hex	0x123fd	
 point	numerals	67073 in octal	0o203001	
@@ -2547,16 +2551,16 @@ point	numerals	0x9b03 in octal	0o115403	cli-bug
 comma	numerals	0x9b03 in octal	0o115403	cli-bug
 point	numerals	0x1425a in octal	0o241132	cli-bug
 comma	numerals	0x1425a in octal	0o241132	cli-bug
-point	numerals	0x1299e + 40	40	
-comma	numerals	0x1299e + 40	40	
+point	numerals	0x1299e + 40	0x129c6	cli-bug
+comma	numerals	0x1299e + 40	0x129c6	cli-bug
 point	numerals	0x140aa in octal	0o240252	cli-bug
 comma	numerals	0x140aa in octal	0o240252	cli-bug
 point	numerals	0o223107 in hex	0x12647	
 comma	numerals	0o223107 in hex	0x12647	
 point	numerals	80341 in binary	0b10011100111010101	
 comma	numerals	80341 in binary	0b10011100111010101	
-point	numerals	0x2398 + 45	45	
-comma	numerals	0x2398 + 45	45	
+point	numerals	0x2398 + 45	0x23c5	cli-bug
+comma	numerals	0x2398 + 45	0x23c5	cli-bug
 point	numerals	0x2601 in octal	0o23001	cli-bug
 comma	numerals	0x2601 in octal	0o23001	cli-bug
 point	numerals	23902 in binary	0b101110101011110	
@@ -2567,8 +2571,8 @@ point	numerals	63059 in octal	0o173123
 comma	numerals	63059 in octal	0o173123	
 point	numerals	0x1aab in octal	0o15253	cli-bug
 comma	numerals	0x1aab in octal	0o15253	cli-bug
-point	numerals	0xd7f6 + 43	49 F	
-comma	numerals	0xd7f6 + 43	49 F	
+point	numerals	0xd7f6 + 43	0xd821	cli-bug
+comma	numerals	0xd7f6 + 43	0xd821	cli-bug
 point	numerals	31632 in octal	0o75620	
 comma	numerals	31632 in octal	0o75620	
 point	numerals	0x998a in octal	0o114612	cli-bug
@@ -5947,26 +5951,26 @@ point	datetime	yesterday + 132 week	2029-06-29	volatile
 comma	datetime	yesterday + 132 week	2029-06-29	volatile
 point	datetime	yesterday + 233 week	2031-06-06	volatile
 comma	datetime	yesterday + 233 week	2031-06-06	volatile
-point	datetime	time in PST	2026-12-19 09:42:16	volatile
-comma	datetime	time in PST	2026-12-19 09:42:16	volatile
-point	datetime	time in New York	2026-12-19 09:42:16	volatile
-comma	datetime	time in New York	2026-12-19 09:42:16	volatile
-point	datetime	London time	2026-12-19 09:42:15	volatile
-comma	datetime	London time	2026-12-19 09:42:15	volatile
-point	datetime	time in London	2026-12-19 09:42:16	volatile
-comma	datetime	time in London	2026-12-19 09:42:16	volatile
-point	datetime	Tokyo time	2026-12-19 09:42:15	volatile
-comma	datetime	Tokyo time	2026-12-19 09:42:15	volatile
-point	datetime	time in Tokyo	2026-12-19 09:42:16	volatile
-comma	datetime	time in Tokyo	2026-12-19 09:42:16	volatile
-point	datetime	Belgrade time	2026-12-19 09:42:15	volatile
-comma	datetime	Belgrade time	2026-12-19 09:42:15	volatile
-point	datetime	time in Belgrade	2026-12-19 09:42:16	volatile
-comma	datetime	time in Belgrade	2026-12-19 09:42:16	volatile
-point	datetime	UTC time	2026-12-19 09:42:15	volatile
-comma	datetime	UTC time	2026-12-19 09:42:15	volatile
-point	datetime	time in UTC	2026-12-19 09:42:16	volatile
-comma	datetime	time in UTC	2026-12-19 09:42:16	volatile
+point	datetime	time in PST	2026-12-19 09:56:44	volatile
+comma	datetime	time in PST	2026-12-19 09:56:44	volatile
+point	datetime	time in New York	2026-12-19 09:56:44	volatile
+comma	datetime	time in New York	2026-12-19 09:56:44	volatile
+point	datetime	London time	2026-12-19 09:56:43	volatile
+comma	datetime	London time	2026-12-19 09:56:43	volatile
+point	datetime	time in London	2026-12-19 09:56:44	volatile
+comma	datetime	time in London	2026-12-19 09:56:44	volatile
+point	datetime	Tokyo time	2026-12-19 09:56:43	volatile
+comma	datetime	Tokyo time	2026-12-19 09:56:43	volatile
+point	datetime	time in Tokyo	2026-12-19 09:56:44	volatile
+comma	datetime	time in Tokyo	2026-12-19 09:56:44	volatile
+point	datetime	Belgrade time	2026-12-19 09:56:43	volatile
+comma	datetime	Belgrade time	2026-12-19 09:56:43	volatile
+point	datetime	time in Belgrade	2026-12-19 09:56:44	volatile
+comma	datetime	time in Belgrade	2026-12-19 09:56:44	volatile
+point	datetime	UTC time	2026-12-19 09:56:43	volatile
+comma	datetime	UTC time	2026-12-19 09:56:43	volatile
+point	datetime	time in UTC	2026-12-19 09:56:44	volatile
+comma	datetime	time in UTC	2026-12-19 09:56:44	volatile
 point	format	274 * 6 // note	1644	
 comma	format	274 * 6 // note	1644	
 point	format	Total cost: $83 + $229	$312	
@@ -6225,8 +6229,6 @@ point	errors	foo bar	error
 comma	errors	foo bar	error	
 point	errors	(2 + 3	error	
 comma	errors	(2 + 3	error	
-point	errors	2 +	error	cli-bug
-comma	errors	2 +	error	cli-bug
 point	errors	* 3	error	
 comma	errors	* 3	error	
 point	errors	5 / 0	error	cli-bug

@@ -104,7 +104,7 @@ constants	2 pi
 functions	sqrt 16
 functions	sqrt(16)
 functions	cbrt 8
-functions	root 2 (8)
+functions	root 2 (8)	2.83	cli-bug
 functions	root 3 (27)
 functions	abs(-4)
 functions	log 2 (10)	3.32	cli-bug
@@ -276,6 +276,7 @@ misc	half of 30
 misc	two plus two
 misc	  2 + 2  
 misc	2+
+misc	2 +	2
 misc	(2+3
 misc	2 + (3	error	cli-bug
 misc	empty

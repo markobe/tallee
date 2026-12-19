@@ -116,7 +116,7 @@ Adding values with compatible units converts to the unit of the last operand (co
 
 ### Errors
 
-An unparseable line, an unknown word with nothing to evaluate, unbalanced parentheses and division by zero are all errors. A trailing operator is ignored, as on the Mac: 2+ is 2. The engine returns an error value and the front end shows nothing. numi-cli instead crashes on `1/0` and silently drops trailing junk (`2+` gives 2).
+An unparseable line, an unknown word with nothing to evaluate, unbalanced parentheses and division by zero are all errors. A trailing operator is ignored, as on the Mac: `2+` and `2 +` are both 2. The engine returns an error value and the front end shows nothing. numi-cli instead crashes on `1/0` and silently drops trailing junk (`2+` gives 2).
 
 ### Planned additions (not in Numi)
 
@@ -132,11 +132,12 @@ Arithmetic is exact decimal, not binary floating point: `0.1 + 0.2` is 0.3 and `
 ### Number formatting
 
 - Display rounds half away from zero to the precision setting (default 2) and drops trailing zeros, as the Mac app does: `10% of 200` is 20, `sqrt 16` is 4, `2.5 + 2.5` is 5, `1/3` is 0.33, `0.005` is 0.01. (numi-cli pads to 20.00; the harness ignores trailing zeros.)
-- Results that would round to zero switch to scientific form with a capital E: `1.5e-3 * 2` is 3E-3. This rule is inferred from one Mac result and needs more checks.
+- Results that would round to zero switch to scientific form with a capital E when the input used e-notation: `1.5e-3 * 2` is 3E-3. Plain input that rounds to zero shows 0 (`(376 / 225) / 524` is 0), as the generated cases expect. This rule is inferred from one Mac result and needs more checks.
+- A number typed in e-notation with a whole mantissa is shown back that way: `1e3` is 1e3. With a fractional mantissa it is shown plainly: `1.5e3` is 1500.
 - The app groups thousands by locale: `1234567.891` shows as 1,234,567.89 and `1.5M` as 1,500,000. Grouping is a display setting; the test CLI prints without grouping.
 - Bases: `in hex`, `in binary`/`in bin`, `in octal`/`in oct` print `0x63ae3`, `0b1010`, `0o377` (lowercase). The result takes the base of the last operand that has one: `0xff + 1` is 0x100, `0b1010 + 0x10` is 0x1a.
 - `in sci` / `in scientific`: `5 300 in sci` is 5.3e3, `1234567 in sci` is 1.234567e6.
-- Units and currency: value then unit symbol with a space (`2.54 cm`, `11.02 lb`, `€ 28.13`), except `$` and `£` which go before with no space (`$45.45`).
+- Units and currency: value then unit symbol with a space (`2.54 cm`, `11.02 lb`, `€ 28.13`), except that `$` goes before with no space (`$45.45`) and `€`, `£` and `¥` (yen) go before with a space (`€ 28.13`, `£ 11.58`). Other dollars add their code: `$18.51 CAD`.
 
 ### Decimal separator (setting, from day one)
 
@@ -175,7 +176,7 @@ The decimal mark is a setting, not tied to English or to the UI language. It def
 
 ### Functions
 
-Called with or without parentheses: `sqrt 16` or `sqrt(16)`. Multi-argument functions take the extra argument first: `root 3 (27)` is 3, `log 2 (10)` is log base 2 of 10.
+Called with or without parentheses: `sqrt 16` or `sqrt(16)`. Multi-argument functions take the extra argument first: `root 3 (27)` is 3, `root 2 (8)` is 2.83 (numi-cli returns the first argument here), `log 2 (10)` is log base 2 of 10.
 
 | Group | Functions |
 | --- | --- |
@@ -218,7 +219,7 @@ Every unit is a scale factor times a dimension vector (length, mass, time, data,
 - **Data ladder:** bits `b`, `kb`, `Mb`, `Gb`, `Tb`, `Pb`; bytes `B`, `kB` (also `KB`), `MB`, `GB`, `TB`, `PB`, all ×1000; binary `Kib`…`Pib` and `KiB`, `MiB`, `GiB`, `TiB`, `PiB`, all ×1024. 1 B = 8 b. `Mbps` and `Gbps` mean Mb/s and Gb/s.
 - **Rates:** dividing by a time builds a rate in the operands’ own units: `10 GB / 2 s` is 5 GB/s, `10 GB / 2 min` is 5 GB/min. Rates convert like any unit: `100 Mb/s in MB/s` is 12.5 MB/s.
 - **Back to data or time:** `100 MB/s * 1 min` is 6000 MB, and `1 GB / 100 MB/s` is 10 s.
-- **Frequency:** `Hz` is 1/s, with `kHz`, `MHz`, `GHz` and `rpm`. A plain number divided by a time shows in Hz (`1 / 1 ms` is 1000 Hz), and `1 / 50 Hz` is 0.02 s.
+- **Frequency:** `Hz` is 1/s, with `kHz`, `MHz`, `GHz` and `rpm`. A plain number divided by a time shows in Hz (`1 / 1 ms` is 1000 Hz), and `1 / 50 Hz` is 0.02 s. Sums follow the usual precision: `1 Hz + 1 kHz` is 1 kHz at 2 decimals (1001 Hz in Hz).
 - **Cancelling:** same-dimension division gives a plain number (`1 GB / 1 MB` is 1000), and `2 m * 3 m` is 6 m².
 - **Mixed sums:** adding compatible compound units uses the last operand’s unit (`5 GB/s + 500 MB/s` is 5500 MB/s). Incompatible sums like `1 GB + 1 s` are errors.
 
@@ -310,6 +311,8 @@ Examples of numi-cli bugs:
 | SI prefix case | `2 picometers` | 2 Pm | 2 pm |
 | Time zones | `New York time` | local time, zone ignored | New York time |
 | Trailing junk | `2+` | 2 | 2 (the Mac does the same, so not a bug) |
+| Hex plus decimal | `0x56d0 + 49` | 49 day | 0x5701 (result takes the last base) |
+| Roots | `root 2 (8)` | 2 | 2.83 |
 
 The full list is in the cases file.
 
