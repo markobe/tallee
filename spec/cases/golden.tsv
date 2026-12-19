@@ -122,8 +122,8 @@ point	compound	1 kHz in Hz	1000 Hz	addition
 comma	compound	1 kHz in Hz	1000 Hz	addition
 point	compound	2.4 GHz in MHz	2400 MHz	addition
 comma	compound	2,4 GHz in MHz	2400 MHz	addition
-point	compound	1 / 1 ms	1000 Hz	addition
-comma	compound	1 / 1 ms	1000 Hz	addition
+point	compound	1 / 1 ms	1 kHz	addition
+comma	compound	1 / 1 ms	1 kHz	addition
 point	compound	1 / 2 s	0.5 Hz	addition
 comma	compound	1 / 2 s	0,5 Hz	addition
 point	compound	60 / 1 min	1 Hz	addition
@@ -168,6 +168,44 @@ point	compound	$25/h * 40 h	$1000	addition
 comma	compound	$25/h * 40 h	$1000	addition
 point	compound	50 €/h * 3 h	€ 150	addition
 comma	compound	50 €/h * 3 h	€ 150	addition
+point	compound	1 / 1 GHz	1 ns	addition
+comma	compound	1 / 1 GHz	1 ns	addition
+point	compound	1/1GHz	1 ns	addition
+comma	compound	1/1GHz	1 ns	addition
+point	compound	1 ÷ 1GHz	1 ns	addition
+comma	compound	1 ÷ 1GHz	1 ns	addition
+point	compound	2 / 1 kHz	2 ms	addition
+comma	compound	2 / 1 kHz	2 ms	addition
+point	compound	1 / 4 MHz	0.25 µs	addition
+comma	compound	1 / 4 MHz	0,25 µs	addition
+point	compound	1 / 1 Hz	1 s	addition
+comma	compound	1 / 1 Hz	1 s	addition
+point	compound	1 / 1 rpm	60 s	addition
+comma	compound	1 / 1 rpm	60 s	addition
+point	compound	1 / 1 µs	1 MHz	addition
+comma	compound	1 / 1 µs	1 MHz	addition
+point	compound	1 / 1 ns	1 GHz	addition
+comma	compound	1 / 1 ns	1 GHz	addition
+point	compound	64 B / 1 ns	64 GB/s	addition
+comma	compound	64 B / 1 ns	64 GB/s	addition
+point	compound	64 B * 1 GHz	64 GB/s	addition
+comma	compound	64 B * 1 GHz	64 GB/s	addition
+point	compound	1 GHz * 64 B	64 GB/s	addition
+comma	compound	1 GHz * 64 B	64 GB/s	addition
+point	compound	64 B * 1 Hz	64 B/s	addition
+comma	compound	64 B * 1 Hz	64 B/s	addition
+point	compound	100 MB / 1 ms	100 GB/s	addition
+comma	compound	100 MB / 1 ms	100 GB/s	addition
+point	compound	1 kB / 1 µs	1 GB/s	addition
+comma	compound	1 kB / 1 µs	1 GB/s	addition
+point	compound	8 b * 2 GHz	16 Gb/s	addition
+comma	compound	8 b * 2 GHz	16 Gb/s	addition
+point	compound	1 GiB / 1 ms	1000 GiB/s	addition
+comma	compound	1 GiB / 1 ms	1000 GiB/s	addition
+point	compound	64 KiB / 1 µs	61.04 GiB/s	addition
+comma	compound	64 KiB / 1 µs	61,04 GiB/s	addition
+point	compound	1 GHz * 1 ns	1	addition
+comma	compound	1 GHz * 1 ns	1	addition
 point	arithmetic	2+2	4	
 comma	arithmetic	2+2	4	
 point	arithmetic	2 + 3 * 4	14	
@@ -581,10 +619,10 @@ point	currency	$10 / 2	$5	volatile
 comma	currency	$10 / 2	$5	volatile
 point	datetime	today	2026-12-19	volatile
 comma	datetime	today	2026-12-19	volatile
-point	datetime	now	2026-12-19 14:26:41	volatile
-comma	datetime	now	2026-12-19 14:26:41	volatile
-point	datetime	time	2026-12-19 14:26:42	volatile
-comma	datetime	time	2026-12-19 14:26:42	volatile
+point	datetime	now	2026-12-19 16:05:42	volatile
+comma	datetime	now	2026-12-19 16:05:42	volatile
+point	datetime	time	2026-12-19 16:05:43	volatile
+comma	datetime	time	2026-12-19 16:05:43	volatile
 point	datetime	today + 3 days	2026-12-22	volatile
 comma	datetime	today + 3 days	2026-12-22	volatile
 point	datetime	today + 1 week	2026-12-26	volatile
@@ -593,12 +631,12 @@ point	datetime	tomorrow	2026-12-20	volatile
 comma	datetime	tomorrow	2026-12-20	volatile
 point	datetime	yesterday	2026-12-18	volatile
 comma	datetime	yesterday	2026-12-18	volatile
-point	datetime	PST time	2026-12-19 14:26:40	volatile
-comma	datetime	PST time	2026-12-19 14:26:40	volatile
-point	datetime	New York time	2026-12-19 14:26:40	volatile
-comma	datetime	New York time	2026-12-19 14:26:40	volatile
-point	datetime	Time in Madrid	2026-12-19 14:26:40	volatile
-comma	datetime	Time in Madrid	2026-12-19 14:26:40	volatile
+point	datetime	PST time	2026-12-19 16:05:42	volatile
+comma	datetime	PST time	2026-12-19 16:05:42	volatile
+point	datetime	New York time	2026-12-19 16:05:42	volatile
+comma	datetime	New York time	2026-12-19 16:05:42	volatile
+point	datetime	Time in Madrid	2026-12-19 16:05:42	volatile
+comma	datetime	Time in Madrid	2026-12-19 16:05:42	volatile
 point	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 comma	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 point	datetime	3pm in UTC	error	volatile
@@ -5963,26 +6001,26 @@ point	datetime	yesterday + 132 week	2029-06-29	volatile
 comma	datetime	yesterday + 132 week	2029-06-29	volatile
 point	datetime	yesterday + 233 week	2031-06-06	volatile
 comma	datetime	yesterday + 233 week	2031-06-06	volatile
-point	datetime	time in PST	2026-12-19 14:26:42	volatile
-comma	datetime	time in PST	2026-12-19 14:26:42	volatile
-point	datetime	time in New York	2026-12-19 14:26:42	volatile
-comma	datetime	time in New York	2026-12-19 14:26:42	volatile
-point	datetime	London time	2026-12-19 14:26:40	volatile
-comma	datetime	London time	2026-12-19 14:26:40	volatile
-point	datetime	time in London	2026-12-19 14:26:42	volatile
-comma	datetime	time in London	2026-12-19 14:26:42	volatile
-point	datetime	Tokyo time	2026-12-19 14:26:40	volatile
-comma	datetime	Tokyo time	2026-12-19 14:26:40	volatile
-point	datetime	time in Tokyo	2026-12-19 14:26:42	volatile
-comma	datetime	time in Tokyo	2026-12-19 14:26:42	volatile
-point	datetime	Belgrade time	2026-12-19 14:26:40	volatile
-comma	datetime	Belgrade time	2026-12-19 14:26:40	volatile
-point	datetime	time in Belgrade	2026-12-19 14:26:42	volatile
-comma	datetime	time in Belgrade	2026-12-19 14:26:42	volatile
-point	datetime	UTC time	2026-12-19 14:26:40	volatile
-comma	datetime	UTC time	2026-12-19 14:26:40	volatile
-point	datetime	time in UTC	2026-12-19 14:26:42	volatile
-comma	datetime	time in UTC	2026-12-19 14:26:42	volatile
+point	datetime	time in PST	2026-12-19 16:05:43	volatile
+comma	datetime	time in PST	2026-12-19 16:05:43	volatile
+point	datetime	time in New York	2026-12-19 16:05:43	volatile
+comma	datetime	time in New York	2026-12-19 16:05:43	volatile
+point	datetime	London time	2026-12-19 16:05:42	volatile
+comma	datetime	London time	2026-12-19 16:05:42	volatile
+point	datetime	time in London	2026-12-19 16:05:43	volatile
+comma	datetime	time in London	2026-12-19 16:05:43	volatile
+point	datetime	Tokyo time	2026-12-19 16:05:42	volatile
+comma	datetime	Tokyo time	2026-12-19 16:05:42	volatile
+point	datetime	time in Tokyo	2026-12-19 16:05:43	volatile
+comma	datetime	time in Tokyo	2026-12-19 16:05:43	volatile
+point	datetime	Belgrade time	2026-12-19 16:05:42	volatile
+comma	datetime	Belgrade time	2026-12-19 16:05:42	volatile
+point	datetime	time in Belgrade	2026-12-19 16:05:43	volatile
+comma	datetime	time in Belgrade	2026-12-19 16:05:43	volatile
+point	datetime	UTC time	2026-12-19 16:05:42	volatile
+comma	datetime	UTC time	2026-12-19 16:05:42	volatile
+point	datetime	time in UTC	2026-12-19 16:05:43	volatile
+comma	datetime	time in UTC	2026-12-19 16:05:43	volatile
 point	format	274 * 6 // note	1644	
 comma	format	274 * 6 // note	1644	
 point	format	Total cost: $83 + $229	$312	
