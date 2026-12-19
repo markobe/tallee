@@ -1,4 +1,5 @@
 import type { CursorDirection, EditorCommands } from './commands';
+import { chipText, lineAt, moveTarget } from './motion';
 
 /**
  * EditorCommands over a plain string. The reference for how each command
@@ -6,11 +7,10 @@ import type { CursorDirection, EditorCommands } from './commands';
  * Positions are UTF-16 indices, like CodeMirror's.
  */
 export class TextEditorCommands implements EditorCommands {
-  /** Selection, anchor <= head not required. Collapsed when equal. */
   anchor: number;
   head: number;
-  /** Column the cursor tries to keep on up/down moves. */
-  private goalColumn: number | null = null;
+  /** Column the cursor keeps on up/down moves. */
+  private goal: number | null = null;
 
   constructor(
     public text = '',
@@ -33,7 +33,7 @@ export class TextEditorCommands implements EditorCommands {
     const to = Math.max(this.anchor, this.head);
     this.text = this.text.slice(0, from) + insert + this.text.slice(to);
     this.anchor = this.head = from + insert.length;
-    this.goalColumn = null;
+    this.goal = null;
   }
 
   insertText(text: string): void {
@@ -41,10 +41,7 @@ export class TextEditorCommands implements EditorCommands {
   }
 
   insertChip(word: string): void {
-    const from = Math.min(this.anchor, this.head);
-    const before = this.text[from - 1];
-    const needsSpace = before !== undefined && before !== '\n' && before !== ' ' && before !== '(';
-    this.replaceSelection(`${needsSpace ? ' ' : ''}${word} `);
+    this.replaceSelection(chipText(this.text[Math.min(this.anchor, this.head) - 1], word));
   }
 
   deleteBackward(): void {
@@ -61,70 +58,20 @@ export class TextEditorCommands implements EditorCommands {
     this.replaceSelection('\n');
   }
 
-  private lineStartOf(pos: number): number {
-    return this.text.lastIndexOf('\n', pos - 1) + 1;
-  }
-
-  private lineEndOf(pos: number): number {
-    const end = this.text.indexOf('\n', pos);
-    return end === -1 ? this.text.length : end;
-  }
-
   moveCursor(direction: CursorDirection): void {
-    let pos = this.head;
-    const start = this.lineStartOf(pos);
-    const goal = this.goalColumn ?? pos - start;
-    let keepGoal = false;
-    switch (direction) {
-      case 'left':
-        pos = this.anchor !== this.head ? Math.min(this.anchor, this.head) : Math.max(0, pos - 1);
-        break;
-      case 'right':
-        pos =
-          this.anchor !== this.head
-            ? Math.max(this.anchor, this.head)
-            : Math.min(this.text.length, pos + 1);
-        break;
-      case 'lineStart':
-        pos = start;
-        break;
-      case 'lineEnd':
-        pos = this.lineEndOf(pos);
-        break;
-      case 'up':
-        if (start === 0) {
-          pos = 0;
-        } else {
-          const prevStart = this.lineStartOf(start - 1);
-          pos = Math.min(prevStart + goal, start - 1);
-          keepGoal = true;
-        }
-        break;
-      case 'down': {
-        const end = this.lineEndOf(pos);
-        if (end === this.text.length) {
-          pos = end;
-        } else {
-          pos = Math.min(end + 1 + goal, this.lineEndOf(end + 1));
-          keepGoal = true;
-        }
-        break;
-      }
-    }
+    const { pos, goal } = moveTarget(this.text, this.anchor, this.head, this.goal, direction);
     this.anchor = this.head = pos;
-    this.goalColumn = keepGoal ? goal : null;
+    this.goal = goal;
   }
 
   currentLine(): { text: string; number: number } {
-    const start = this.lineStartOf(this.head);
-    const number = this.text.slice(0, start).split('\n').length - 1;
-    return { text: this.text.slice(start, this.lineEndOf(this.head)), number };
+    return lineAt(this.text, this.head);
   }
 
   setText(text: string): void {
     this.text = text;
     this.anchor = this.head = text.length;
-    this.goalColumn = null;
+    this.goal = null;
   }
 
   getText(): string {

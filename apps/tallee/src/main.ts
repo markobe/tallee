@@ -5,24 +5,38 @@ import '@fontsource/jetbrains-mono/700.css';
 import './app/theme.css';
 
 import { createShell } from './app/shell';
+import { SheetEditor } from './editor';
 import { createEngineBridge } from './engine-bridge';
 import { engineOptions, loadSettings } from './settings';
 
-const SAMPLE = '# Tallee\n12 * 3\n(1200 + 34) / 4\n// the editor lands next';
+const WELCOME = `# Welcome to Tallee
+// Type on the left, results appear on the right. Click a result to copy it.
+Rent: 1200 * 12
+Groceries: 85 * 52
+sum
+
+5 km in miles
+20% of 340
+`;
+
+// Until the Sheets panel (track 3) stores sheets, one scratch sheet is kept here.
+const SCRATCH_KEY = 'tallee.scratch';
 
 async function start() {
   const shell = createShell(document.getElementById('app')!);
   const engine = createEngineBridge();
   const settings = loadSettings();
+  const phone = matchMedia('(pointer: coarse)').matches;
 
-  // Placeholder until the CodeMirror sheet lands: show the sample and its results.
-  const results = await engine.evaluateSheet(SAMPLE, engineOptions(settings));
-  const pre = document.createElement('pre');
-  pre.style.cssText = 'margin:0;padding:16px;font:var(--sheet-size)/var(--sheet-line) var(--font-sheet)';
-  pre.textContent = SAMPLE.split('\n')
-    .map((line, i) => `${line.padEnd(32)}${results[i]?.display ?? ''}`)
-    .join('\n');
-  shell.sheet.append(pre);
+  const editor = new SheetEditor(shell.sheet, {
+    engine,
+    options: engineOptions(settings),
+    text: localStorage.getItem(SCRATCH_KEY) ?? WELCOME,
+    onChange: (text) => localStorage.setItem(SCRATCH_KEY, text),
+    // The phone keyboard (track 2) replaces the system keyboard once it lands.
+    systemKeyboard: true,
+  });
+  if (!phone) editor.focus();
 
   const info = await engine.engineInfo();
   shell.status.textContent = `engine ${info.engineVersion} · API ${info.apiVersion}`;

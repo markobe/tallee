@@ -40,7 +40,8 @@ body {
 
 .shell {
   display: grid;
-  grid-template-columns: var(--panel-width) 1fr;
+  height: 100%;
+  grid-template-columns: auto 1fr;
   grid-template-rows: 1fr auto auto;
   grid-template-areas:
     'panel sheet'
@@ -50,7 +51,11 @@ body {
 
 .shell-panel {
   grid-area: panel;
+  width: var(--panel-width);
   border-right: 1px solid var(--line);
+}
+.shell-panel:empty {
+  display: none;
 }
 .shell-sheet {
   grid-area: sheet;
@@ -79,5 +84,16 @@ body {
   }
   .shell-panel {
     display: none;
+  }
+}
+
+.shell-sheet .cm-editor {
+  height: 100%;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --results-width: 120px;
+    --sheet-size: 15px;
   }
 }
