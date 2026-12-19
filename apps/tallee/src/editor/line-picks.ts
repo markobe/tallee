@@ -83,15 +83,23 @@ class TickWidget extends WidgetType {
   }
 }
 
+const pickedLine = Decoration.line({ class: 'cm-tl-picked-line' });
+
 const tickDecorations = EditorView.decorations.compute([picksField], (state): DecorationSet => {
   const picks = state.field(picksField);
   if (!picks) return Decoration.none;
   const builder = new RangeSetBuilder<Decoration>();
   for (let n = 1; n <= state.doc.lines; n++) {
     const from = state.doc.line(n).from;
+    if (picks.includes(n)) builder.add(from, from, pickedLine);
     builder.add(from, from, Decoration.widget({ widget: new TickWidget(n, picks.includes(n)), side: -1 }));
   }
   return builder.finish();
 });
 
-export const linePicks: Extension = [picksField, tickDecorations];
+/** `cm-tl-picking` on the editor while picking, so the theme can hide the partial text highlight. */
+const pickingClass = EditorView.editorAttributes.compute([picksField], (state) =>
+  state.field(picksField) ? { class: 'cm-tl-picking' } : ({} as Record<string, string>),
+);
+
+export const linePicks: Extension = [picksField, tickDecorations, pickingClass];

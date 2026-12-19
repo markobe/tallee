@@ -43,6 +43,9 @@ export const sheetTheme = EditorView.theme(
       overflow: 'hidden',
       textOverflow: 'ellipsis',
       cursor: 'copy',
+      // Results are never part of a text selection (spec: "Copy lines").
+      userSelect: 'none',
+      WebkitUserSelect: 'none',
     },
     '.cm-tl-result:hover': { color: 'var(--accent)' },
 
@@ -59,6 +62,15 @@ export const sheetTheme = EditorView.theme(
       cursor: 'pointer',
       userSelect: 'none',
       WebkitUserSelect: 'none',
+    },
+    // While picking, ticked lines are highlighted whole (into the results
+    // column, via the shadow) and the partial text highlight is hidden.
+    '.cm-tl-picked-line': {
+      backgroundColor: 'rgba(242, 166, 90, 0.16)',
+      boxShadow: 'calc(var(--results-width) + 16px) 0 0 0 rgba(242, 166, 90, 0.16)',
+    },
+    '&.cm-tl-picking ::selection, &.cm-tl-picking .cm-selectionBackground': {
+      backgroundColor: 'transparent !important',
     },
     '.cm-tl-pick.cm-tl-picked': {
       borderColor: 'var(--accent)',
