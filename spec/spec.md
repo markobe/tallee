@@ -26,7 +26,7 @@ The app is a plain-text sheet: you type on the left, and each line’s result ap
 
 ### Side panel: saved sheets and history
 
-One side panel holds two lists in tabs. On desktop it sits on the left and can be hidden; on the phone the Notes button in the top bar opens it as a full-height sheet.
+One side panel holds two lists in tabs. On desktop it sits on the left and can be hidden; on the phone it opens as a full-height sheet from the top bar: ☰ opens it on the Sheets tab, and the clock icon opens it on the History tab.
 
 |  | Sheets | History |
 | --- | --- | --- |
@@ -39,7 +39,18 @@ One side panel holds two lists in tabs. On desktop it sits on the left and can b
 
 - **When history records:** when you leave a line that has a result, by pressing Enter, moving to another line or switching sheets. Not on every keystroke.
 - **No duplicates:** editing a line that already has an entry replaces that line’s latest entry instead of adding another one.
-- **Search:** both lists have a filter box that matches text and results.
+- **Search:** both lists have a filter box that matches text and results, ignoring case. Sheets match on title, text and last result; history matches on line text and result.
+- **History by day:** entries are grouped under Today, Yesterday, then the date (for example 14 Dec 2026), by the device's local time. Each entry shows the line text, the result in the results colour, and the source sheet's title with the time (HH:MM).
+- **Entry actions:** tapping a history entry inserts its result at the cursor. Its ⋯ button shows Insert expression, Open sheet (missing if that sheet was deleted) and Delete. A sheet's ⋯ button shows Rename, Duplicate and Delete. Delete of a sheet and Clear history ask for confirmation first.
+- **Titles:** a sheet is titled by its first non-empty line until renamed; renaming to an empty name goes back to the first line. A duplicate of a renamed sheet is named “<name> copy”.
+- **Empty states:** no sheets shows a New sheet button only; no history says that a line with a result is saved when you press Enter or leave it.
+
+#### Storage on the device
+
+- Sheets are plain UTF-8 `.numi` files in the app's data folder, `sheets/<id>.numi`, so they stay readable outside the app. `sheets/index.json` holds each sheet's name, last result and last-edited time.
+- If the index is missing or broken, the app rebuilds it from the `.numi` files (titled by first line, ordered by file time); index entries whose file is gone are dropped.
+- History is `history.json` in the same folder, newest first, at most 1,000 entries. It is never synced or sent anywhere.
+- Every write goes to a temporary file that then replaces the old one, so a crash never leaves a half-written file.
 
 ### Line types
 
@@ -344,6 +355,18 @@ invoke('refresh_rates'): Promise<{ asOf: number | null, source: 'live' | 'cache'
 
 - The front end calls `evaluate_sheet` on every edit, debounced to one call per animation frame, and draws `display` on each line's row and `spans` as CodeMirror decorations.
 - Sheets, history and settings storage are app commands too, owned by the app and specified with the side panel; they don't touch the engine.
+
+```ts
+// Storage: files in the app's data folder. `name` is a relative path of one or
+// two parts joined by '/', each made of letters, digits, '-', '_' and '.' and not
+// starting with '.' (e.g. 'sheets/ab12.numi'); anything else is rejected.
+invoke('storage_read', { name: string }): Promise<string | null>        // null if missing
+invoke('storage_write', { name: string, data: string }): Promise<void>  // atomic replace
+invoke('storage_delete', { name: string }): Promise<void>               // missing is fine
+invoke('storage_list', { dir: string }): Promise<{ name: string, modified: number }[]>  // modified: Unix ms
+```
+
+The front end keeps the sheet and history logic (`src/panel`) and uses these four commands as a disk, so the same store code runs over browser storage in the dev build and over these files in the app.
 - The engine crate gets an optional `serde` feature so the app serializes these types directly instead of copying them.
 
 ### Test CLI and determinism
