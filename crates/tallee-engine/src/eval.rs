@@ -962,7 +962,7 @@ fn convert_to(v: Val, target: &Target, env: &Env) -> R<Val> {
             }))
         }
         (Val::Q(q), Target::Sci) => Ok(Val::Q(Q {
-            sci: 1,
+            sci: 3,
             base: None,
             ..q
         })),
@@ -995,12 +995,17 @@ pub struct Fmt {
     pub dec: char,
     /// Thousands separator for display, if grouping is on.
     pub group: Option<char>,
+    /// Scientific or engineering display instead of plain decimals.
+    pub number_format: crate::NumberFormat,
 }
 
 pub fn format(v: &Val, f: &Fmt) -> String {
     match v {
         Val::Q(q) => format_q(q, f),
-        Val::Pct(p) => format!("{} %", grouped(num::fixed(p, f.precision, f.dec), f)),
+        Val::Pct(p) => match pow10_step(f) {
+            Some(step) => format!("{} %", num::times_pow10(p, f.precision, f.dec, step)),
+            None => format!("{} %", grouped(num::fixed(p, f.precision, f.dec), f)),
+        },
         Val::Date(d) => format_date(*d),
         Val::DateTime(t, off, sec) => {
             let local = t + off * 60;
@@ -1025,11 +1030,26 @@ pub fn format(v: &Val, f: &Fmt) -> String {
     }
 }
 
+fn pow10_step(f: &Fmt) -> Option<i32> {
+    match f.number_format {
+        crate::NumberFormat::Auto => None,
+        crate::NumberFormat::Scientific => Some(1),
+        crate::NumberFormat::Engineering => Some(3),
+    }
+}
+
 fn format_number(q: &Q, f: &Fmt) -> String {
     if let Some(b) = q.base {
         if q.v.is_integer() && b != 10 {
             return num::radix(&q.v.to_integer(), b);
         }
+    }
+    // `in sci` (3) keeps e-notation whatever the number format
+    if q.sci == 3 {
+        return num::sci(&q.v, f.precision, f.dec, 'e');
+    }
+    if let Some(step) = pow10_step(f) {
+        return num::times_pow10(&q.v, f.precision, f.dec, step);
     }
     if q.sci == 1 {
         return num::sci(&q.v, f.precision, f.dec, 'e');

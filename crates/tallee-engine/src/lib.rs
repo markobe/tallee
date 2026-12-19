@@ -397,6 +397,7 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         group: options
             .group_thousands
             .then_some(if mark == '.' { ',' } else { '.' }),
+        number_format: options.number_format,
     };
     let shown = eval::format(&val, &f);
     let value = raw_value(&val, options);

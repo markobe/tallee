@@ -197,3 +197,47 @@ pub fn radix(n: &BigInt, base: u32) -> String {
         n.abs().to_str_radix(base)
     )
 }
+
+/// `m × 10ⁿ` with a superscript exponent. `step` is 1 for scientific form
+/// (mantissa 1 to under 10) and 3 for engineering form (exponent a multiple of 3).
+/// A zero exponent shows the mantissa alone.
+pub fn times_pow10(r: &Rat, dp: u32, dec: char, step: i32) -> String {
+    if r.is_zero() {
+        return "0".into();
+    }
+    let mut e = exponent10(r).div_euclid(step) * step;
+    let mut s = fixed(&scale10(r, -e), dp, dec);
+    let int_digits = |s: &str| {
+        s.trim_start_matches('-')
+            .split(dec)
+            .next()
+            .map_or(0, |x| x.len())
+    };
+    if int_digits(&s) as i32 > step {
+        e += step;
+        s = fixed(&scale10(r, -e), dp, dec);
+    }
+    if e == 0 {
+        return s;
+    }
+    format!("{s} × 10{}", superscript(e))
+}
+
+fn superscript(n: i32) -> String {
+    n.to_string()
+        .chars()
+        .map(|c| match c {
+            '-' => '⁻',
+            '0' => '⁰',
+            '1' => '¹',
+            '2' => '²',
+            '3' => '³',
+            '4' => '⁴',
+            '5' => '⁵',
+            '6' => '⁶',
+            '7' => '⁷',
+            '8' => '⁸',
+            _ => '⁹',
+        })
+        .collect()
+}

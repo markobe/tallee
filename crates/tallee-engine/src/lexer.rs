@@ -30,8 +30,36 @@ fn is_word_char(c: char) -> bool {
     (c.is_alphanumeric() || c == '_') && !is_super(c)
 }
 
+/// A run of superscript digits, with an optional ⁻ or ⁺ in front, starting at `i`:
+/// (negative, value, index after the run).
+fn superscript_exponent(cs: &[char], i: usize) -> Option<(bool, u32, usize)> {
+    const DIGITS: &str = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+    let mut j = i;
+    let neg = match cs.get(j) {
+        Some('⁻') => {
+            j += 1;
+            true
+        }
+        Some('⁺') => {
+            j += 1;
+            false
+        }
+        _ => false,
+    };
+    let start = j;
+    let mut n: u32 = 0;
+    while let Some(d) = cs.get(j).and_then(|c| DIGITS.chars().position(|x| x == *c)) {
+        n = n.checked_mul(10)?.checked_add(d as u32)?;
+        j += 1;
+    }
+    (j > start).then_some((neg, n, j))
+}
+
 fn is_super(c: char) -> bool {
-    matches!(c, '²' | '³' | '¹')
+    matches!(
+        c,
+        '⁰' | '¹' | '²' | '³' | '⁴' | '⁵' | '⁶' | '⁷' | '⁸' | '⁹' | '⁻' | '⁺'
+    )
 }
 
 /// Tokens of `src`, each with its char range.
@@ -60,6 +88,34 @@ pub fn lex_spanned(src: &str, dec: char) -> Result<Vec<(Tok, usize, usize)>, Lex
             continue;
         }
         tok_start = i;
+        // a superscript exponent right after a number or `)` is a power: 10⁻³, (1+2)²
+        let after_value = i > 0
+            && !cs[i - 1].is_whitespace()
+            && matches!(out.last(), Some(Tok::Num { .. }) | Some(Tok::Op(")")));
+        if after_value && let Some((neg, n, j)) = superscript_exponent(&cs, i) {
+            out.push(Tok::Op("^"));
+            ranges.push((i, i));
+            if neg {
+                out.push(Tok::Op("-"));
+                ranges.push((i, i));
+            }
+            out.push(Tok::Num {
+                val: Rat::from_integer(BigInt::from(n)),
+                base: None,
+                sci: 0,
+            });
+            i = j;
+            continue;
+        }
+        // `2x10^3`: x between a number and digits is the multiply word
+        if c == 'x'
+            && matches!(out.last(), Some(Tok::Num { .. }))
+            && cs.get(i + 1).is_some_and(|d| d.is_ascii_digit())
+        {
+            out.push(Tok::Word("x".into()));
+            i += 1;
+            continue;
+        }
         let starts_num =
             c.is_ascii_digit() || (c == dec && cs.get(i + 1).is_some_and(|d| d.is_ascii_digit()));
         if starts_num {
