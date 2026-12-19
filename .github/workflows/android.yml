@@ -1,27 +1,33 @@
 name: Android
 
-# Builds the Android app. On main it signs the APK and publishes it as a
+# Builds and signs the Android app. On main it also publishes the APK as a
 # GitHub release, which Obtainium on the phone picks up as an update.
 on:
   push:
     branches: [main]
     paths: ["apps/**", "crates/tallee-engine/**", ".github/workflows/android.yml"]
+  # The same paths as main, so a PR runs every check main will run.
   pull_request:
-    paths: ["apps/tallee/src-tauri/**", "apps/tallee/package*.json", ".github/workflows/android.yml"]
+    paths: ["apps/**", "crates/tallee-engine/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
   contents: write # create releases
 
 concurrency:
-  group: android-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push to a PR cancels its older run. Every commit on main gets
+  # its own group, so main's runs always finish and never show as cancelled.
+  group: android-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
   # 0.1.<build> as the version name; the build number is the versionCode,
   # so every build installs over the previous one.
   APP_VERSION: 0.1.${{ github.run_number }}
+  # SHA-256 of the release certificate. A build signed with any other key
+  # couldn't update the installed app, so it fails here instead.
+  RELEASE_CERT_SHA256: 9be871e1ccc91468f28573fcb946fa6296e33ad1adaabe800e98210fccb05df4
 
 jobs:
   apk:
@@ -62,12 +68,16 @@ jobs:
             --config "{\"version\":\"$APP_VERSION\",\"bundle\":{\"android\":{\"versionCode\":${{ github.run_number }}}}}"
           find src-tauri/gen/android/app/build/outputs/apk -name '*.apk'
 
+      # Pull requests sign too, so a bad key or secret shows up before merge.
       - name: Sign
-        if: github.event_name != 'pull_request'
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_BASE64" ] && [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo "::notice::No signing secrets for this PR (Dependabot or a fork); skipping the signing check."
+            exit 0
+          fi
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "::error::Add the ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD secrets (see apps/tallee/README.md, Android)."
             exit 1
@@ -78,7 +88,9 @@ jobs:
           "$tools/zipalign" -f -p 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/tallee.p12" --ks-type PKCS12 \
             --ks-pass env:KEYSTORE_PASSWORD --out "$RUNNER_TEMP/tallee-$APP_VERSION.apk" "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" verify --print-certs "$RUNNER_TEMP/tallee-$APP_VERSION.apk"
+          "$tools/apksigner" verify --print-certs "$RUNNER_TEMP/tallee-$APP_VERSION.apk" | tee "$RUNNER_TEMP/certs.txt"
+          grep -q "certificate SHA-256 digest: $RELEASE_CERT_SHA256" "$RUNNER_TEMP/certs.txt" \
+            || { echo "::error::The APK is not signed with the release key ($RELEASE_CERT_SHA256)."; exit 1; }
           rm "$RUNNER_TEMP/tallee.p12"
 
       - name: Publish release

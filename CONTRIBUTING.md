@@ -83,6 +83,6 @@ python3 -I tools/harness/numi_diff.py --oracle /tmp/numi/numi-cli \
 
 - Branch from `main`; one topic per branch.
 - Commit messages: imperative summary under 72 characters (`Add data unit ladder up to PiB`), body says why. Reference the spec section when behavior changes.
-- Open a PR with the template filled in. CI must be green before merge.
+- Open a PR with the template filled in. CI must be green before merge: every check on the PR's head (CI, App and Android, which run the same jobs as main) has passed, and the latest commit on `main` is green too. Branch protection isn't available on this private repo's plan, so whoever merges checks this by hand; nothing merges on a red or running check.
 - PRs are squash-merged into `main`.
 - Spec changes that alter behavior Marko decided on need his OK in the PR or the project thread.

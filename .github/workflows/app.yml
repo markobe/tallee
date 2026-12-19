@@ -12,8 +12,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: app-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push to a PR cancels its older run. Every commit on main gets
+  # its own group, so main's runs always finish and never show as cancelled.
+  group: app-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
