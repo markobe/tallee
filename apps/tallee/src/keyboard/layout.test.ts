@@ -1,0 +1,152 @@
+// Spec: Front end → Phone keyboard. The layout as data, before any DOM.
+import { describe, expect, it } from 'vitest';
+import { buildLayout, type KeyboardState } from './layout';
+
+const base: KeyboardState = { layer: 'numbers', hand: 'right', decimalSeparator: 'point', shift: false };
+const labels = (s: Partial<KeyboardState> = {}) =>
+  buildLayout({ ...base, ...s }).keyRows.map((row) => row.map((k) => k.label));
+const chipLabels = (s: Partial<KeyboardState> = {}) =>
+  buildLayout({ ...base, ...s }).chipRows.map((row) => row.map((c) => c.label));
+
+describe('number layer, right hand', () => {
+  it('puts numbers in the centre, + − × ÷ on the right and other ops on the left', () => {
+    expect(labels()).toEqual([
+      ['(', '7', '8', '9', '÷'],
+      [')', '4', '5', '6', '×'],
+      ['%', '1', '2', '3', '−'],
+      ['=', '.', '0', '⏎', '+'],
+      ['ABC', '◀', '▲', '▼', '▶', '⌫'],
+    ]);
+  });
+
+  it('keeps 0 normal width with ⏎ next to it, and makes ⌫ wide', () => {
+    const rows = buildLayout(base).keyRows;
+    const zero = rows[3].find((k) => k.label === '0')!;
+    const enter = rows[3].find((k) => k.label === '⏎')!;
+    expect(zero.flex).toBe(rows[0].find((k) => k.label === '8')!.flex);
+    expect(enter.flex).toBe(zero.flex);
+    const back = rows[4].find((k) => k.label === '⌫')!;
+    const left = rows[4].find((k) => k.label === '◀')!;
+    expect(back.flex).toBeGreaterThan(left.flex);
+  });
+
+  it('has two chip rows: functions and words, then money and units', () => {
+    expect(chipLabels()).toEqual([
+      ['sqrt', 'round', '^', 'pi', 'k', 'M', 'div', 'mod', 'in', '%', 'of', 'off', 'on', 'sum', 'prev'],
+      ['$', '€', '£', 'EUR', 'USD', 'GBP', 'CHF', 'km', 'm', 'cm', 'mi', 'kg', 'g', 'lb', 'h', 'min', 'GB', 'MB'],
+    ]);
+  });
+
+  it('gives every key an accessible name', () => {
+    const keys = buildLayout(base).keyRows.flat();
+    const aria = Object.fromEntries(keys.map((k) => [k.label, k.aria]));
+    expect(aria['.']).toBe('Decimal point');
+    expect(aria['⏎']).toBe('New line');
+    expect(aria['⌫']).toBe('Backspace');
+    expect(aria['◀']).toBe('Cursor left');
+    expect(aria['▲']).toBe('Line up');
+    expect(aria['÷']).toBe('Divide');
+    expect(aria['ABC']).toBe('Letters');
+    for (const k of keys) expect(k.aria).not.toBe('');
+  });
+});
+
+describe('decimal key follows the setting', () => {
+  it('shows and types a comma in comma mode', () => {
+    const dec = buildLayout({ ...base, decimalSeparator: 'comma' }).keyRows[3][1];
+    expect(dec.label).toBe(',');
+    expect(dec.aria).toBe('Decimal comma');
+    expect(dec.action).toEqual({ kind: 'text', text: ',' });
+  });
+
+  it('types a point in point mode', () => {
+    expect(buildLayout(base).keyRows[3][1].action).toEqual({ kind: 'text', text: '.' });
+  });
+});
+
+describe('left hand', () => {
+  it('mirrors the operator columns', () => {
+    expect(labels({ hand: 'left' }).slice(0, 4)).toEqual([
+      ['÷', '7', '8', '9', '('],
+      ['×', '4', '5', '6', ')'],
+      ['−', '1', '2', '3', '%'],
+      ['+', '.', '0', '⏎', '='],
+    ]);
+  });
+
+  it('swaps the ends of the navigation row but keeps the arrows in order', () => {
+    expect(labels({ hand: 'left' })[4]).toEqual(['⌫', '◀', '▲', '▼', '▶', 'ABC']);
+  });
+
+  it('mirrors the bottom row of the letter layer', () => {
+    expect(labels({ layer: 'letters', hand: 'left' })[3]).toEqual(['⏎', '"', 'space', ':', '123']);
+  });
+});
+
+describe('what keys insert', () => {
+  const action = (label: string, s: Partial<KeyboardState> = {}) =>
+    buildLayout({ ...base, ...s }).keyRows.flat().find((k) => k.label === label)!.action;
+  const chip = (label: string) =>
+    buildLayout(base).chipRows.flat().find((c) => c.label === label)!.action;
+
+  it('spaces the basic operators', () => {
+    expect(action('×')).toEqual({ kind: 'text', text: ' × ' });
+    expect(action('−')).toEqual({ kind: 'text', text: ' − ' });
+  });
+
+  it('types ( ) % bare and = as a word chip', () => {
+    expect(action('(')).toEqual({ kind: 'text', text: '(' });
+    expect(action('%')).toEqual({ kind: 'text', text: '%' });
+    expect(action('=')).toEqual({ kind: 'chip', word: '=' });
+  });
+
+  it('maps navigation keys to editor commands and layers', () => {
+    expect(action('⏎')).toEqual({ kind: 'enter' });
+    expect(action('⌫')).toEqual({ kind: 'delete' });
+    expect(action('◀')).toEqual({ kind: 'move', direction: 'left' });
+    expect(action('▼')).toEqual({ kind: 'move', direction: 'down' });
+    expect(action('ABC')).toEqual({ kind: 'layer', layer: 'letters' });
+    expect(action('123', { layer: 'letters' })).toEqual({ kind: 'layer', layer: 'numbers' });
+  });
+
+  it('inserts words, symbols and functions by chip kind', () => {
+    expect(chip('in')).toEqual({ kind: 'chip', word: 'in' });
+    expect(chip('km')).toEqual({ kind: 'chip', word: 'km' });
+    expect(chip('EUR')).toEqual({ kind: 'chip', word: 'EUR' });
+    expect(chip('$')).toEqual({ kind: 'text', text: '$' });
+    expect(chip('€')).toEqual({ kind: 'text', text: '€' });
+    expect(chip('k')).toEqual({ kind: 'text', text: 'k' });
+    expect(chip('sqrt')).toEqual({ kind: 'function', name: 'sqrt' });
+  });
+
+  it('colours chips by syntax class', () => {
+    const chips = buildLayout(base).chipRows.flat();
+    const tone = (l: string) => chips.find((c) => c.label === l)!.tone;
+    expect(tone('in')).toBe('keyword');
+    expect(tone('km')).toBe('unit');
+    expect(tone('EUR')).toBe('money');
+  });
+});
+
+describe('letter layer', () => {
+  it('has qwerty rows with shift, backspace and a bottom row', () => {
+    expect(labels({ layer: 'letters' })).toEqual([
+      'qwertyuiop'.split(''),
+      'asdfghjkl'.split(''),
+      ['⇧', ...'zxcvbnm'.split(''), '⌫'],
+      ['123', ':', 'space', '"', '⏎'],
+    ]);
+  });
+
+  it('shows capitals while shift is on', () => {
+    expect(labels({ layer: 'letters', shift: true })[0][0]).toBe('Q');
+    const q = buildLayout({ ...base, layer: 'letters', shift: true }).keyRows[0][0];
+    expect(q.action).toEqual({ kind: 'text', text: 'Q' });
+  });
+
+  it('types ": " for labels and a plain space', () => {
+    const keys = buildLayout({ ...base, layer: 'letters' }).keyRows.flat();
+    expect(keys.find((k) => k.label === ':')!.action).toEqual({ kind: 'text', text: ': ' });
+    expect(keys.find((k) => k.label === 'space')!.action).toEqual({ kind: 'text', text: ' ' });
+  });
+});
