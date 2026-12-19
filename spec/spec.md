@@ -111,7 +111,7 @@ Above it, two chip rows that scroll sideways:
 | Symbol chips (`$`, `€`, `£`, `%`, `^`, `k`, `M`) | The symbol, no spaces |
 | Function chips (`sqrt`, `round`) | The name and `(`, with a space before it by the chip rule and none after |
 | ⏎ | A new line at the cursor |
-| ⌫ | Deletes the selection, or the character before the cursor |
+| ⌫ | Deletes the selection, or the character before the cursor. Holding it keeps deleting, like the standard Android keyboard: one delete on press, then after 400 ms a delete every 100 ms, speeding up to every 40 ms after 10 repeats, until the finger lifts. Same on both layers. |
 | ◀ ▶ ▲ ▼ | Move the cursor by a character or a line |
 
 **ABC layer:** ABC switches to letters: `qwertyuiop`, `asdfghjkl`, ⇧ `zxcvbnm` ⌫, then a bottom row of **123** (back to numbers), `:` (inserts `: `, for labels), space, `=` (assign, a word chip like the number layer's `=`), `"` (for inline comments) and ⏎. `=` always sits right next to space, on the operator side: right of space on the right hand, left of it on the left hand. ⇧ capitalises the next letter only. On the left hand the bottom row is mirrored.
