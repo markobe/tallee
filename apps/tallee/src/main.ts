@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/700.css';
 import './app/theme.css';
 
 import { watchRates } from './app/rates';
+import { Autosave } from './app/autosave';
 import { createShell } from './app/shell';
 import { displayTitle } from './app/title';
 import { toast } from './app/toast';
@@ -51,11 +52,9 @@ async function start() {
 
   // Open the last edited sheet, or start with the welcome sheet.
   const recent = (await sheets.list())[0];
-  let currentId = recent ? recent.id : (await sheets.create(WELCOME)).id;
-  const first = await sheets.open(currentId);
+  const firstId = recent ? recent.id : (await sheets.create(WELCOME)).id;
+  const first = await sheets.open(firstId);
   let results: LineResult[] = [];
-  let saveTimer: ReturnType<typeof setTimeout> | undefined;
-  let saveNow: (() => Promise<void>) | undefined;
   const recorder = new HistoryRecorder(history);
 
   // Set once the bottom bar exists: shows Copy N lines while lines are ticked.
@@ -68,22 +67,20 @@ async function start() {
     copy: (text) => copyText(text),
     onPicks: (n) => showPicks(n),
     onResults: (r) => (results = r),
-    onChange: (text) => {
-      const id = currentId;
-      clearTimeout(saveTimer);
-      saveNow = async () => {
-        saveNow = undefined;
-        clearTimeout(saveTimer);
-        await sheets.save(id, text, lastResult(results));
-        panel.refresh();
-      };
-      saveTimer = setTimeout(() => void saveNow?.(), SAVE_DELAY_MS);
-    },
+    onChange: (text) => autosave.edited(text),
     onLineLeave: (e) =>
       void recorder
-        .lineLeft({ sheetId: currentId, lineKey: e.lineKey, text: e.text, result: e.result })
+        .lineLeft({ sheetId: autosave.currentId, lineKey: e.lineKey, text: e.text, result: e.result })
         .then((entry) => entry && panel.refresh()),
   });
+
+  // Saves as you type, and never writes one sheet's text into another (spec: "Autosave").
+  const autosave = new Autosave(
+    sheets,
+    editor,
+    { delayMs: SAVE_DELAY_MS, lastResult: () => lastResult(results), onSaved: () => panel.refresh() },
+    firstId,
+  );
 
   const title = document.createElement('span');
   title.className = 'title';
@@ -93,12 +90,9 @@ async function start() {
     sheets,
     history,
     editor,
-    currentSheetId: () => currentId,
+    currentSheetId: () => autosave.currentId,
     openSheet: async (id) => {
-      await saveNow?.();
-      const sheet = await sheets.open(id);
-      editor.setText(sheet.text); // reports the line being left first
-      currentId = id;
+      const sheet = await autosave.open(id); // saves the sheet being left first
       title.textContent = displayTitle(sheet.title);
       panel.refresh();
     },
