@@ -288,6 +288,7 @@ All 72 cases for this are in cases\_compound.tsv.
 - `rates_status` reports `live` after a successful fetch in this run, `cache` when the table came from `rates.json`, and `builtin` when there is neither. `asOf` is when the table was fetched.
 - The rates code lives in `crates/tallee-rates`: parsing, merging and the cache file are plain functions with tests; the HTTP fetch is behind its `fetch` feature, which the app enables.
 - Mixed currencies convert to the last operand’s currency: `$30 CAD + 5 USD - 7EUR` is in euros.
+- Money divided by money is a plain ratio, like any same-dimension division (Marko, 2026-12-19): `$10 / $2` is 5, and `€ 0.895 EUR ÷ 6 USD` converts dollars to euros first, so it is about 0.16 at €0.9 per dollar. numi-cli keeps the currency (`$10 / $2` = $5). Money divided by a plain number or a time keeps its unit (`$10 / 2` = $5, `$100 / 4 h` = $25/h).
 
 ### Dates and time
 
