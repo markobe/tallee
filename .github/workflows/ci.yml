@@ -53,7 +53,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # unit tests and the spec-example tests in tests/engine.rs and tests/sheet.rs
-      - run: cargo test --workspace --lib --bins --test engine --test sheet --test api
+      - run: cargo test --workspace --lib --bins --test engine --test sheet --test api --test rates
       - run: cargo test --workspace --doc
 
   spec-cases:

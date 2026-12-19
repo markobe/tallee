@@ -1,0 +1,21 @@
+[package]
+name = "tallee-rates"
+description = "Live currency rates for Tallee: parse, merge and cache the rates table the engine takes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+tallee-engine = { path = "../tallee-engine", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3", optional = true }
+
+[features]
+# The HTTP fetch (the app enables it; tests and CI don't need the network).
+fetch = ["dep:ureq"]
+
+[lints]
+workspace = true
