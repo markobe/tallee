@@ -282,3 +282,9 @@ body {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Copy lines in the bottom bar (spec: "Results column"). */
+.icon-button.accent {
+  color: var(--accent);
+  font-weight: 600;
+}

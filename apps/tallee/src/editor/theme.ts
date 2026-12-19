@@ -45,6 +45,26 @@ export const sheetTheme = EditorView.theme(
       cursor: 'copy',
     },
     '.cm-tl-result:hover': { color: 'var(--accent)' },
+
+    // Copy lines: a tick at the start of each line while picking.
+    '.cm-tl-pick': {
+      display: 'inline-block',
+      width: '1.1em',
+      height: '1.1em',
+      marginRight: '0.5em',
+      verticalAlign: '-0.15em',
+      border: '2px solid var(--muted, #8a8f98)',
+      borderRadius: '4px',
+      boxSizing: 'border-box',
+      cursor: 'pointer',
+      userSelect: 'none',
+      WebkitUserSelect: 'none',
+    },
+    '.cm-tl-pick.cm-tl-picked': {
+      borderColor: 'var(--accent)',
+      background: 'var(--accent)',
+      boxShadow: 'inset 0 0 0 2px var(--bg, #14161B)',
+    },
     '.cm-tl-result.cm-tl-copied': { color: 'var(--text)' },
 
     '.cm-tl-header-line': { fontFamily: 'var(--font-ui)', fontWeight: '600', color: 'var(--text)' },
