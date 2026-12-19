@@ -157,6 +157,10 @@ describe('mountKeyboard', () => {
       hold('pointercancel');
       vi.advanceTimersByTime(2000);
       expect(ed.getText()).toHaveLength(len - 1);
+      hold('pointerdown');
+      hold('lostpointercapture');
+      vi.advanceTimersByTime(2000);
+      expect(ed.getText()).toHaveLength(len - 2);
     });
 
     it('repeats on the letter layer too, and stops on destroy', () => {
