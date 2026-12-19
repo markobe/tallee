@@ -45,6 +45,8 @@ jobs:
       - run: npx tauri android init --ci
       - name: Use Tallee's MainActivity
         run: cp android/MainActivity.kt "$(find src-tauri/gen/android/app/src/main -name MainActivity.kt)"
+      - name: Install the app icons
+        run: cp -R src-tauri/icons/android/. src-tauri/gen/android/app/src/main/res/
       - name: Build debug APK (x86_64)
         run: |
           npx tauri android build --ci --debug --apk --target x86_64
