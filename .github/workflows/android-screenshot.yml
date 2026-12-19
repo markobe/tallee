@@ -49,6 +49,14 @@ jobs:
         run: |
           npx tauri android build --ci --debug --apk --target x86_64
           cp "$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n1)" "$RUNNER_TEMP/tallee.apk"
+      # The emulator needs several GB for its data partition, and the
+      # Rust and Gradle builds leave too little free on the runner.
+      - name: Free disk space for the emulator
+        working-directory: .
+        run: |
+          rm -rf apps/tallee/src-tauri/target apps/tallee/src-tauri/gen/android/app/build ~/.gradle/caches
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/node_modules /opt/hostedtoolcache/CodeQL
+          df -h /
       - name: Enable KVM
         working-directory: .
         run: |
@@ -62,6 +70,7 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_7
+          disk-size: 3000M
           working-directory: apps/tallee
           script: |
             adb install -r "$RUNNER_TEMP/tallee.apk"
