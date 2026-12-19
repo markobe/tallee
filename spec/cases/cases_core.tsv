@@ -243,7 +243,9 @@ currency	10 roubles		volatile
 currency	1 BTC in USD		volatile
 currency	100 JPY in USD		volatile
 currency	$10 * 3		volatile
-currency	$10 / $2		volatile
+currency	$10 / $2	5	cli-bug
+currency	10 EUR / 5 EUR	2	cli-bug
+currency	€6 / €4	1.5	cli-bug
 currency	$10 / 2		volatile
 
 # --- datetime ---
