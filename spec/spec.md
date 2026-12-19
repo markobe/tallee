@@ -97,7 +97,7 @@ Above it, two chip rows that scroll sideways:
 | `( ) %` | The character, no spaces |
 | `=` (assign) | A word chip: `=` |
 | Word, unit and currency-code chips (`in`, `km`, `EUR`, `div`) | The word as a chip: a space before it unless the cursor is at a line start, after a space or after `(`, and one space after it |
-| Symbol chips (`$`, `£`, `%`, `^`, `k`, `M`) | The symbol, no spaces |
+| Symbol chips (`$`, `€`, `£`, `%`, `^`, `k`, `M`) | The symbol, no spaces |
 | Function chips (`sqrt`, `round`) | The name and `(`, with a space before it by the chip rule and none after |
 | ⏎ | A new line at the cursor |
 | ⌫ | Deletes the selection, or the character before the cursor |
