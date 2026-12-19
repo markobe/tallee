@@ -239,3 +239,55 @@ describe('mountKeyboard', () => {
     kb = mountKeyboard(host, ed, { hand: 'right', decimalSeparator: 'point' });
   });
 });
+
+describe('mountKeyboard in landscape', () => {
+  type Listener = (e: { matches: boolean }) => void;
+  let listeners: Listener[];
+  let matches: boolean;
+  let queries: string[];
+  const realMatchMedia = window.matchMedia;
+
+  beforeEach(() => {
+    listeners = [];
+    queries = [];
+    matches = true;
+    window.matchMedia = ((query: string) => {
+      queries.push(query);
+      return {
+        get matches() {
+          return matches;
+        },
+        media: query,
+        addEventListener: (_: string, l: Listener) => listeners.push(l),
+        removeEventListener: (_: string, l: Listener) => (listeners = listeners.filter((x) => x !== l)),
+      };
+    }) as unknown as typeof window.matchMedia;
+    host = document.createElement('div');
+    document.body.append(host);
+    ed = new TextEditorCommands('');
+  });
+  afterEach(() => {
+    window.matchMedia = realMatchMedia;
+    host.remove();
+  });
+
+  it('is compact with one chip row on a phone held sideways', () => {
+    const kb = mountKeyboard(host, ed, { hand: 'right', decimalSeparator: 'point' });
+    expect(queries).toContain('(pointer: coarse) and (orientation: landscape)');
+    expect(host.querySelector('.kb')!.classList.contains('kb-compact')).toBe(true);
+    expect(host.querySelectorAll('.kb-chips')).toHaveLength(1);
+    kb.destroy();
+  });
+
+  it('switches when the phone turns, keeping the layer, and stops listening on destroy', () => {
+    const kb = mountKeyboard(host, ed, { hand: 'right', decimalSeparator: 'point' });
+    host.querySelector<HTMLButtonElement>('button[aria-label="Letters"]')!.click();
+    matches = false;
+    listeners.forEach((l) => l({ matches: false }));
+    expect(host.querySelector('.kb')!.classList.contains('kb-compact')).toBe(false);
+    expect(host.querySelectorAll('.kb-chips')).toHaveLength(2);
+    expect(host.querySelector('button[aria-label="Numbers"]')).not.toBeNull();
+    kb.destroy();
+    expect(listeners).toHaveLength(0);
+  });
+});

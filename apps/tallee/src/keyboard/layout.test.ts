@@ -173,3 +173,17 @@ describe('letter layer', () => {
     expect(keys.find((k) => k.label === 'space')!.action).toEqual({ kind: 'text', text: ' ' });
   });
 });
+
+describe('landscape (compact)', () => {
+  it('joins the two chip rows into one, in the same order', () => {
+    const rows = buildLayout({ ...base, compact: true }).chipRows;
+    expect(rows).toHaveLength(1);
+    expect(rows[0].map((c) => c.label)).toEqual(buildLayout(base).chipRows.flat().map((c) => c.label));
+  });
+
+  it('keeps the same keys on both layers', () => {
+    for (const layer of ['numbers', 'letters'] as const) {
+      expect(labels({ layer, compact: true })).toEqual(labels({ layer }));
+    }
+  });
+});
