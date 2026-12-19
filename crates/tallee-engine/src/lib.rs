@@ -1,14 +1,19 @@
 //! Tallee's calculation engine.
 //!
-//! A pure library with no I/O: the app shells and the test CLI hand it text and a
-//! context, and get one result per line back. The behavior it must have is written
+//! A pure library with no I/O: the app shells and the test CLI hand it text and
+//! options, and get one result per line back. The behavior it must have is written
 //! down in `spec/spec.md` and pinned by the cases in `spec/cases/`.
-//!
-//! This is the bootstrap stub. Every line evaluates to [`LineResult::Error`] with
-//! [`EvalError::NotImplemented`] until the engine is built, test first, against the
-//! spec cases.
 
+mod eval;
+mod lexer;
+mod num;
+mod parser;
+mod units;
+
+use std::collections::HashMap;
 use std::fmt;
+
+use eval::{Env, Fmt, Val};
 
 /// Which character separates the integer and fractional parts of a number.
 ///
@@ -22,12 +27,25 @@ pub enum DecimalSeparator {
     Comma,
 }
 
+impl DecimalSeparator {
+    fn mark(self) -> char {
+        match self {
+            DecimalSeparator::Point => '.',
+            DecimalSeparator::Comma => ',',
+        }
+    }
+}
+
 /// Settings that change how a line is read and how its result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Options {
     pub decimal_separator: DecimalSeparator,
     /// Decimal places shown in results.
     pub precision: u32,
+    /// The current time as Unix seconds. The engine never reads the clock itself.
+    pub now: i64,
+    /// The local time zone's offset from UTC, in minutes.
+    pub utc_offset_minutes: i64,
 }
 
 impl Default for Options {
@@ -35,6 +53,8 @@ impl Default for Options {
         Self {
             decimal_separator: DecimalSeparator::Point,
             precision: 2,
+            now: 0,
+            utc_offset_minutes: 0,
         }
     }
 }
@@ -42,14 +62,18 @@ impl Default for Options {
 /// Why a line has no value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum EvalError {
-    /// The engine does not handle this input yet.
-    NotImplemented,
+    /// The line could not be read as an expression.
+    Syntax,
+    /// The expression is well formed but has no value (division by zero,
+    /// incompatible units, unknown variable, and so on).
+    Math,
 }
 
 impl fmt::Display for EvalError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            EvalError::NotImplemented => f.write_str("not implemented"),
+            EvalError::Syntax => f.write_str("cannot read this line"),
+            EvalError::Math => f.write_str("no value"),
         }
     }
 }
@@ -65,7 +89,7 @@ pub enum LineResult {
     Header,
     /// A `//` comment line.
     Comment,
-    /// A value, already formatted for display (for example `2,500.5 km`).
+    /// A value, already formatted for display (for example `2500.5 km`).
     Value(String),
     /// The line could not be evaluated.
     Error(EvalError),
@@ -83,12 +107,109 @@ impl LineResult {
     }
 }
 
-/// Evaluate a single line on its own, with no sheet context.
-pub fn evaluate_line(text: &str, _options: &Options) -> LineResult {
-    if text.trim().is_empty() {
+enum Prepared {
+    Empty,
+    Header,
+    Comment,
+    Expr(String),
+}
+
+/// Drop headers, comments, quoted text and labels (spec: "Line types").
+fn prepare(text: &str) -> Prepared {
+    let t = text.trim();
+    if t.is_empty() {
+        return Prepared::Empty;
+    }
+    if t.starts_with('#') {
+        return Prepared::Header;
+    }
+    if t.starts_with("//") {
+        return Prepared::Comment;
+    }
+    let mut s = String::new();
+    let mut in_quote = false;
+    for c in t.chars() {
+        if c == '"' || c == '“' || c == '”' {
+            in_quote = !in_quote;
+            continue;
+        }
+        if !in_quote {
+            s.push(c);
+        }
+    }
+    if let Some(i) = s.find("//") {
+        s.truncate(i);
+    }
+    // label: text before a ':' that is not followed by a digit (2:30 is a time)
+    let chars: Vec<char> = s.chars().collect();
+    if let Some(i) = chars.iter().position(|c| *c == ':') {
+        let next_digit = chars.get(i + 1).is_some_and(|c| c.is_ascii_digit());
+        if !next_digit {
+            s = chars[i + 1..].iter().collect();
+        }
+    }
+    Prepared::Expr(s)
+}
+
+struct Sheet {
+    vars: HashMap<String, Val>,
+    prev: Option<Val>,
+    block: Vec<Val>,
+}
+
+fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
+    let src = match prepare(text) {
+        Prepared::Empty => {
+            sheet.block.clear();
+            return LineResult::Empty;
+        }
+        Prepared::Header => return LineResult::Header,
+        Prepared::Comment => return LineResult::Comment,
+        Prepared::Expr(s) => s,
+    };
+    let Ok(toks) = lexer::lex(&src, options.decimal_separator.mark()) else {
+        return LineResult::Error(EvalError::Syntax);
+    };
+    if toks.is_empty() {
         return LineResult::Empty;
     }
-    LineResult::Error(EvalError::NotImplemented)
+    let vars = &sheet.vars;
+    let has_var = |n: &str| vars.contains_key(n);
+    let mut p = parser::Parser::new(&toks, &has_var);
+    let Ok(expr) = p.parse_line() else {
+        return LineResult::Error(EvalError::Syntax);
+    };
+    let env = Env {
+        vars: &sheet.vars,
+        prev: sheet.prev.as_ref(),
+        block: &sheet.block,
+        now: options.now,
+        local_offset: options.utc_offset_minutes,
+    };
+    let Ok(val) = eval::eval(&expr, &env) else {
+        return LineResult::Error(EvalError::Math);
+    };
+    if let parser::Expr::Assign(name, _) = &expr {
+        sheet.vars.insert(name.clone(), val.clone());
+    }
+    let f = Fmt {
+        precision: options.precision,
+        dec: options.decimal_separator.mark(),
+    };
+    let shown = eval::format(&val, &f);
+    sheet.prev = Some(val.clone());
+    sheet.block.push(val);
+    LineResult::Value(shown)
+}
+
+/// Evaluate a single line on its own, with no sheet context.
+pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
+    let mut sheet = Sheet {
+        vars: HashMap::new(),
+        prev: None,
+        block: Vec::new(),
+    };
+    eval_one(text, options, &mut sheet)
 }
 
 #[cfg(test)]
@@ -109,10 +230,21 @@ mod tests {
     }
 
     #[test]
-    fn error_displays_as_error() {
+    fn errors_display_as_error() {
+        assert_eq!(evaluate_line("1/0", &Options::default()).display(), "error");
         assert_eq!(
-            LineResult::Error(EvalError::NotImplemented).display(),
-            "error"
+            evaluate_line("1/0", &Options::default()),
+            LineResult::Error(EvalError::Math)
         );
+        assert_eq!(
+            evaluate_line("(2+3", &Options::default()),
+            LineResult::Error(EvalError::Syntax)
+        );
+    }
+
+    #[test]
+    fn labels_are_dropped_but_clock_times_are_not() {
+        assert!(matches!(prepare("Rent: 5"), Prepared::Expr(s) if s.trim() == "5"));
+        assert!(matches!(prepare("2:30 pm"), Prepared::Expr(s) if s == "2:30 pm"));
     }
 }
