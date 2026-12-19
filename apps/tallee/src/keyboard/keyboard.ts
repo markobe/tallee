@@ -15,6 +15,9 @@ function capture(el: HTMLElement, pointerId: number): void {
   }
 }
 
+/** A finger that moves this far is scrolling, not tapping. */
+const TAP_SLOP_PX = 10;
+
 interface PadTouch {
   button: HTMLElement;
   pointerId: number;
@@ -24,8 +27,9 @@ interface PadTouch {
 
 /**
  * Keyboard D. Buttons never take focus, so the sheet keeps its cursor.
- * A finger acts on pointerdown; a click with no pointer before it
- * (keyboard or screen-reader activation) acts on click.
+ * A finger acts on pointerdown, except chips (on a tap, so scrolling their
+ * row presses nothing) and the ABC layer's space (a cursor pad). A click with
+ * no pointer before it (keyboard or screen-reader activation) acts on click.
  */
 export function mountKeyboard(
   host: HTMLElement,
@@ -44,6 +48,9 @@ export function mountKeyboard(
   /** The touch on the space bar now in progress, if any. */
   let pad: PadTouch | null = null;
   let repeatingKeys = new Set<HTMLElement>();
+  /** Chips: act only on a tap, so a swipe that scrolls their row presses nothing. */
+  let tapOnly = new Set<HTMLElement>();
+  let tap: { button: HTMLElement; pointerId: number; x: number; y: number } | null = null;
   /** The held repeating key (⌫), if any. */
   let held: { pointerId: number; timer: ReturnType<typeof setTimeout> } | null = null;
 
@@ -87,6 +94,7 @@ export function mountKeyboard(
   function chipButton(c: Chip): HTMLButtonElement {
     const b = button(c.label, c.label, `kb-chip kb-${c.tone}`, c.action);
     b.dataset.chip = c.label;
+    tapOnly.add(b);
     return b;
   }
 
@@ -97,6 +105,8 @@ export function mountKeyboard(
     actions = new Map();
     cursorPads = new Set();
     repeatingKeys = new Set();
+    tapOnly = new Set();
+    tap = null;
     root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
@@ -124,6 +134,10 @@ export function mountKeyboard(
     e.preventDefault(); // keep focus (and the cursor) in the sheet
     pointerHandled = b;
     if (cursorPads.has(b)) return startPad(b, e);
+    if (tapOnly.has(b)) {
+      tap = { button: b, pointerId: e.pointerId, x: e.clientX, y: e.clientY };
+      return;
+    }
     run(action);
     if (repeatingKeys.has(b)) {
       // Capture, so the lift still reaches us if the finger slides off the keyboard.
@@ -162,7 +176,11 @@ export function mountKeyboard(
     pad = { button: b, pointerId: e.pointerId, track: new SpacePad(e.clientX), timer };
   }
 
+  const movedTooFar = (e: PointerEvent, t: { x: number; y: number }) =>
+    Math.hypot(e.clientX - t.x, e.clientY - t.y) >= TAP_SLOP_PX;
+
   function onPointerMove(e: PointerEvent): void {
+    if (tap && e.pointerId === tap.pointerId && movedTooFar(e, tap)) tap = null;
     if (!pad || e.pointerId !== pad.pointerId) return;
     const steps = pad.track.move(e.clientX);
     if (pad.track.cursorMode) pad.button.classList.add('kb-pad-active');
@@ -170,6 +188,12 @@ export function mountKeyboard(
   }
 
   function onPointerEnd(e: PointerEvent): void {
+    if (tap && e.pointerId === tap.pointerId) {
+      const t = tap;
+      tap = null;
+      const action = actions.get(t.button);
+      if (e.type === 'pointerup' && !movedTooFar(e, t) && action) run(action);
+    }
     if (held && e.pointerId === held.pointerId) stopRepeat();
     if (!pad || e.pointerId !== pad.pointerId) return;
     endPad(e.type === 'pointerup');
