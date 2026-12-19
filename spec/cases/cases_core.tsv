@@ -288,3 +288,14 @@ misc	2 +	2
 misc	(2+3
 misc	2 + (3	error	cli-bug
 misc	empty
+
+# --- powers of ten and superscript exponents (Marko, 2026-12-19; our addition) ---
+arithmetic	10^-3 * 1000	1	addition
+arithmetic	2*10^-3 * 1000	2	addition
+arithmetic	2 × 10^-3 * 1000	2	addition
+arithmetic	2x10^3	2000	addition
+arithmetic	10⁻³ * 1000	1	addition
+arithmetic	6.4 × 10¹⁰	64000000000	addition
+arithmetic	3²	9	addition
+arithmetic	(1+2)²	9	addition
+arithmetic	2 × 10³ + 1	2001	addition
