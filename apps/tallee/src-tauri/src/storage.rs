@@ -2,7 +2,11 @@
 //! and the storage commands under "Tauri commands (app shell)"). The webview
 //! keeps the sheet and history logic and uses these commands as a disk.
 
-use std::path::{Path, PathBuf};
+use std::io::{ErrorKind, Write};
+#[cfg(test)]
+use std::path::Path;
+use std::path::PathBuf;
+use std::time::UNIX_EPOCH;
 
 use serde::Serialize;
 
@@ -26,25 +30,96 @@ impl Storage {
         Self { root: root.into() }
     }
 
-    pub fn read(&self, _name: &str) -> Result<Option<String>, String> {
-        todo!()
+    pub fn read(&self, name: &str) -> Result<Option<String>, String> {
+        let path = self.path(name)?;
+        match std::fs::read_to_string(&path) {
+            Ok(text) => Ok(Some(text)),
+            Err(e) if e.kind() == ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(format!("read {name}: {e}")),
+        }
     }
 
-    pub fn write(&self, _name: &str, _data: &str) -> Result<(), String> {
-        todo!()
+    /// Writes to a temporary file next to the target, then renames it over the
+    /// target, so a crash never leaves a half-written file.
+    pub fn write(&self, name: &str, data: &str) -> Result<(), String> {
+        let path = self.path(name)?;
+        let dir = path.parent().expect("a checked name has a parent");
+        std::fs::create_dir_all(dir).map_err(|e| format!("write {name}: {e}"))?;
+        let file_name = path.file_name().expect("a checked name has a file name");
+        let tmp = dir.join(format!(".{}.tmp", file_name.to_string_lossy()));
+        let result = (|| {
+            let mut file = std::fs::File::create(&tmp)?;
+            file.write_all(data.as_bytes())?;
+            file.sync_all()?;
+            drop(file);
+            std::fs::rename(&tmp, &path)
+        })();
+        if result.is_err() {
+            let _ = std::fs::remove_file(&tmp);
+        }
+        result.map_err(|e| format!("write {name}: {e}"))
     }
 
-    pub fn delete(&self, _name: &str) -> Result<(), String> {
-        todo!()
+    pub fn delete(&self, name: &str) -> Result<(), String> {
+        let path = self.path(name)?;
+        match std::fs::remove_file(&path) {
+            Err(e) if e.kind() != ErrorKind::NotFound => Err(format!("delete {name}: {e}")),
+            _ => Ok(()),
+        }
     }
 
-    pub fn list(&self, _dir: &str) -> Result<Vec<FileInfo>, String> {
-        todo!()
+    /// Plain files directly in `dir`, skipping hidden and temporary ones.
+    pub fn list(&self, dir: &str) -> Result<Vec<FileInfo>, String> {
+        if !valid_part(dir) {
+            return Err(format!("bad folder name {dir:?}"));
+        }
+        let entries = match std::fs::read_dir(self.root.join(dir)) {
+            Ok(entries) => entries,
+            Err(e) if e.kind() == ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(e) => return Err(format!("list {dir}: {e}")),
+        };
+        let mut files = Vec::new();
+        for entry in entries {
+            let entry = entry.map_err(|e| format!("list {dir}: {e}"))?;
+            let Ok(name) = entry.file_name().into_string() else {
+                continue;
+            };
+            let Ok(meta) = entry.metadata() else { continue };
+            if !meta.is_file() || !valid_part(&name) {
+                continue;
+            }
+            let modified = meta
+                .modified()
+                .ok()
+                .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+                .map(|d| d.as_millis() as i64)
+                .unwrap_or(0);
+            files.push(FileInfo { name, modified });
+        }
+        Ok(files)
     }
 
-    pub fn root(&self) -> &Path {
+    fn path(&self, name: &str) -> Result<PathBuf, String> {
+        let parts: Vec<&str> = name.split('/').collect();
+        if parts.len() > 2 || !parts.iter().all(|p| valid_part(p)) {
+            return Err(format!("bad file name {name:?}"));
+        }
+        Ok(parts.iter().fold(self.root.clone(), |p, part| p.join(part)))
+    }
+
+    #[cfg(test)]
+    fn root(&self) -> &Path {
         &self.root
     }
+}
+
+/// One part of a name: letters, digits, '-', '_' and '.', not starting with '.'.
+fn valid_part(part: &str) -> bool {
+    !part.is_empty()
+        && !part.starts_with('.')
+        && part
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
 }
 
 #[tauri::command]

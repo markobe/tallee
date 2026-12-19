@@ -13,7 +13,9 @@ import {
 
 type Clock = () => number;
 let counter = 0;
-const newId = () => `${Date.now().toString(36)}-${(counter++).toString(36)}`;
+/** Safe as a file name: letters, digits and '-'. */
+export const newId = () =>
+  `${Date.now().toString(36)}-${(counter++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 interface StoredSheet {
   id: string;
@@ -23,7 +25,7 @@ interface StoredSheet {
   updatedAt: number;
 }
 
-const firstLine = (text: string) =>
+export const firstLine = (text: string) =>
   text
     .split('\n')
     .map((l) => l.trim())
@@ -33,7 +35,7 @@ function meta(s: StoredSheet): SheetMeta {
   return { id: s.id, title: s.name || firstLine(s.text), lastResult: s.lastResult, updatedAt: s.updatedAt };
 }
 
-const matches = (query: string, ...fields: string[]) =>
+export const matches = (query: string, ...fields: string[]) =>
   fields.some((f) => f.toLowerCase().includes(query.trim().toLowerCase()));
 
 export class MemorySheetStore implements SheetStore {
