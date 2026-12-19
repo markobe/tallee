@@ -273,7 +273,7 @@ describe('mountKeyboard in landscape', () => {
 
   it('is compact with one chip row on a phone held sideways', () => {
     const kb = mountKeyboard(host, ed, { hand: 'right', decimalSeparator: 'point' });
-    expect(queries).toContain('(pointer: coarse) and (orientation: landscape)');
+    expect(queries).toContain('(pointer: coarse) and (orientation: landscape) and (max-height: 500px)');
     expect(host.querySelector('.kb')!.classList.contains('kb-compact')).toBe(true);
     expect(host.querySelectorAll('.kb-chips')).toHaveLength(1);
     kb.destroy();

@@ -16,7 +16,8 @@ function capture(el: HTMLElement, pointerId: number): void {
 }
 
 /** A phone held sideways: the shell puts the keyboard beside the sheet, and it fits that box's height. */
-export const LANDSCAPE_QUERY = '(pointer: coarse) and (orientation: landscape)';
+// Same string as PHONE_LANDSCAPE_QUERY in src/app/screen.ts (owned by the shell); tablets in landscape keep the normal keyboard.
+export const LANDSCAPE_QUERY = '(pointer: coarse) and (orientation: landscape) and (max-height: 500px)';
 
 /** A finger that moves this far is scrolling, not tapping. */
 const TAP_SLOP_PX = 10;
