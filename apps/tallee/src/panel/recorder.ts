@@ -13,8 +13,8 @@ export interface LineLeft {
 }
 
 export class HistoryRecorder {
-  /** What each line last recorded, by sheet and line key. */
-  private last = new Map<string, { id: string; expression: string; result: string }>();
+  /** The entry each line last recorded or adopted, by sheet and line key. */
+  private last = new Map<string, { id: string }>();
 
   constructor(
     private history: HistoryStore,
@@ -27,9 +27,21 @@ export class HistoryRecorder {
     const result = e.result.display;
     if (e.result.kind !== 'value' || !expression || !result) return null;
     const key = JSON.stringify([e.sheetId, e.lineKey]);
+    const entries = await this.history.list();
     const seen = this.last.get(key);
-    if (seen && seen.expression === expression && seen.result === result && (await this.stillThere(seen.id))) {
-      return null;
+    const seenEntry = seen && entries.find((h) => h.id === seen.id);
+    if (seenEntry && seenEntry.expression === expression && seenEntry.result === result) return null;
+    if (!seenEntry) {
+      // Line keys don't survive a restart: the same text and result in this
+      // sheet is the same calculation, so adopt that entry instead of adding one.
+      const same = entries.find((h) => h.sheetId === e.sheetId && h.expression === expression && h.result === result);
+      if (same) {
+        this.last.set(key, { id: same.id });
+        return null;
+      }
+    } else if (seenEntry.lineKey !== e.lineKey) {
+      // An adopted entry was stored under the old key: replace it.
+      await this.history.delete(seenEntry.id);
     }
     const entry = await this.history.add({
       sheetId: e.sheetId,
@@ -38,12 +50,7 @@ export class HistoryRecorder {
       result,
       at: this.now(),
     });
-    this.last.set(key, { id: entry.id, expression, result });
+    this.last.set(key, { id: entry.id });
     return entry;
-  }
-
-  /** The entry may have been deleted or cleared from the panel since. */
-  private async stillThere(id: string): Promise<boolean> {
-    return (await this.history.list()).some((h) => h.id === id);
   }
 }
