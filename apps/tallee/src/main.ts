@@ -6,6 +6,7 @@ import './app/theme.css';
 
 import { watchRates } from './app/rates';
 import { Autosave } from './app/autosave';
+import { isPhoneScreen } from './app/screen';
 import { createShell } from './app/shell';
 import { showTitle } from './app/title';
 import { toast } from './app/toast';
@@ -106,8 +107,8 @@ async function start() {
       panel.refresh();
     },
   });
-  const wide = matchMedia('(min-width: 721px)');
-  if (wide.matches) panel.show('sheets');
+  // Docked beside the sheet on a big screen; on a phone it's an overlay, opened from ☰.
+  if (!isPhoneScreen()) panel.show('sheets');
 
   // Top bar: ☰ toggles Sheets, the clock opens History (spec: side panel).
   const button = (label: string, text: string, onClick: () => void) => {

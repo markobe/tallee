@@ -110,16 +110,41 @@ body {
   font-size: 12px;
 }
 
-/* Phone: the panel becomes an overlay (track 3), the keyboard sits at the bottom (track 2). */
-@media (max-width: 720px) {
+/* Phone (src/app/screen.ts PHONE_QUERY): the panel becomes an overlay (track 3),
+   the keyboard sits at the bottom (track 2). */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 500px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     grid-template-areas: 'topbar' 'sheet' 'keyboard' 'status';
   }
-  /* The panel's own CSS makes it a full-screen overlay here. */
+  /* A full-screen overlay; the panel's own CSS styles what's inside. */
   .shell-panel {
     width: auto;
     border-right: none;
+  }
+  .shell-panel:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+  }
+}
+
+/* Phone in landscape (PHONE_LANDSCAPE_QUERY): the sheet on the left, the
+   keyboard on the right at full height, so it doesn't eat the screen. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 45%, 480px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'topbar topbar'
+      'sheet keyboard'
+      'status keyboard';
+  }
+  .shell-keyboard {
+    min-height: 0;
+    overflow: hidden;
+    border-left: 1px solid var(--line);
   }
 }
 
@@ -127,7 +152,7 @@ body {
   height: 100%;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 720px), (pointer: coarse) and (max-height: 500px) {
   :root {
     --results-width: 120px;
   }
@@ -247,7 +272,7 @@ body {
 }
 
 /* Phone: settings fill the screen. */
-@media (max-width: 720px) {
+@media (max-width: 720px), (pointer: coarse) and (max-height: 500px) {
   .settings {
     background: var(--bg-sheet);
   }
