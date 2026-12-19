@@ -9,6 +9,8 @@ export * from './types';
 export { MemoryHistoryStore, MemorySheetStore } from './memory-stores';
 export { FileHistoryStore, FileSheetStore } from './file-stores';
 export { type Disk, KeyValueDisk, MemoryDisk, TauriDisk } from './disk';
+export { mountPanel, type PanelOptions } from './panel';
+export { HistoryRecorder, type LineLeft } from './recorder';
 
 function defaultDisk(): Disk {
   return isTauri() ? new TauriDisk(invoke) : new KeyValueDisk(localStorageKeyValue());
