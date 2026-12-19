@@ -313,7 +313,7 @@ All 72 cases for this are in cases\_compound.tsv.
 
 ### Sheet context (multi-line)
 
-- Variables: `v = $20` then `v times 7`. Names have no spaces, don’t start with a digit, and can’t shadow units (`K`).
+- Variables: `v = $20` then `v times 7`. Names have no spaces and don’t start with a digit. A name may be a unit symbol (Marko, 2026-12-19): after `K = 256`, `16 × K` is 4096. After a number the name is still the unit, so `300 K in °C` is 26.85 °C and `2 m` is 2 metres even when `K` and `m` are variables. Function names and keywords can’t be variables.
 - `prev` is the previous line’s result. `sum`/`total` and `average`/`avg` cover the lines above, back to the last empty line. Header, comment and error lines are skipped, and so are earlier `sum`/`average` lines, so a `sum` line followed by `average` averages the same lines: `10`, `20`, `30`, `sum` (60), `average` (20). `average` divides by the number of value lines; percent lines change the running total but don't count.
 - `em` and `ppi` are ordinary assignable variables that the CSS units read.
 
