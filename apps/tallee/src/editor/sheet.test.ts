@@ -206,3 +206,40 @@ describe('SheetEditor line leave (history hook)', () => {
     expect(onLineLeave).toHaveBeenCalledWith(expect.objectContaining({ text: '7*6' }));
   });
 });
+
+describe('SheetEditor copying', () => {
+  it('copies the whole line with its result on a long press', async () => {
+    const copy = vi.fn();
+    const { editor, host } = sheet('Rent: 1200 * 12\n2 + 2', { copy });
+    await editor.idle();
+    vi.useFakeTimers();
+    try {
+      const result = host.querySelector<HTMLElement>('.cm-tl-result')!;
+      result.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      vi.advanceTimersByTime(600);
+      result.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+      result.click();
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(copy).toHaveBeenCalledTimes(1);
+    expect(copy).toHaveBeenCalledWith('Rent: 1200 * 12 = 14,400');
+  });
+
+  it('a quick tap still copies just the result', async () => {
+    const copy = vi.fn();
+    const { editor, host } = sheet('2 + 2', { copy });
+    await editor.idle();
+    const result = host.querySelector<HTMLElement>('.cm-tl-result')!;
+    result.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    result.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    result.click();
+    expect(copy).toHaveBeenCalledWith('4');
+  });
+
+  it('copies the sheet with results', async () => {
+    const { editor } = sheet('# A\n1+1');
+    await editor.idle();
+    expect(editor.copyAllText()).toBe('# A\n1+1 = 2');
+  });
+});
