@@ -28,6 +28,10 @@ describe('phone layout', () => {
     expect(settings).toContain('env(safe-area-inset-bottom');
   });
 
+  it('keeps the Android app in portrait (landscape is issue #56)', () => {
+    expect(read('android/MainActivity.kt')).toContain('ActivityInfo.SCREEN_ORIENTATION_PORTRAIT');
+  });
+
   it('lays the Android window out inside the system bars', () => {
     const activity = read('android/MainActivity.kt');
     expect(activity).toContain('setOnApplyWindowInsetsListener');
