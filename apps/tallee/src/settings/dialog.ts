@@ -16,9 +16,6 @@ function describeRates(r: RatesStatus): string {
 /**
  * The settings sheet (spec: "Settings"). Changes apply at once; `onChange`
  * gets the whole new settings object and the caller saves it.
- *
- * `%` as modulo is stored in Settings but not offered here until the engine
- * supports it.
  */
 export function openSettings(
   host: HTMLElement,
@@ -39,6 +36,11 @@ export function openSettings(
         <label><input type="radio" name="decimal" value="point"> Point <span class="settings-example">1,234.5</span></label>
         <label><input type="radio" name="decimal" value="comma"> Comma <span class="settings-example">1.234,5</span></label>
       </fieldset>
+      <fieldset>
+        <legend>% between two numbers</legend>
+        <label><input type="radio" name="percent" value="percent"> Percent <span class="settings-example">100 + 10% = 110</span></label>
+        <label><input type="radio" name="percent" value="modulo"> Modulo <span class="settings-example">10 % 3 = 1</span></label>
+      </fieldset>
       <label class="settings-row">Decimal places
         <input type="number" name="precision" min="0" max="20" step="1" inputmode="numeric">
       </label>
@@ -57,17 +59,20 @@ export function openSettings(
         <span data-rates>Currency rates…</span>
         <button type="button" class="icon-button" data-action="refresh-rates">Refresh</button>
       </div>
+      <a class="settings-credit" data-rates-credit href="https://www.exchangerate-api.com/" target="_blank" rel="noopener" ${rates ? '' : 'hidden'}>Rates by Exchange Rate API</a>
       <button type="button" data-action="close">Done</button>
     </div>`;
   const input = (sel: string) => dialog.querySelector<HTMLInputElement>(sel)!;
   input(`input[name=decimal][value=${settings.decimalSeparator}]`).checked = true;
   input(`input[name=hand][value=${settings.keyboardHand}]`).checked = true;
   input(`input[name=font][value=${settings.fontSize}]`).checked = true;
+  input(`input[name=percent][value=${settings.percentMeaning}]`).checked = true;
   input('input[name=precision]').value = String(settings.precision);
 
   dialog.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'decimal') settings = { ...settings, decimalSeparator: t.value as Settings['decimalSeparator'] };
+    if (t.name === 'percent') settings = { ...settings, percentMeaning: t.value as Settings['percentMeaning'] };
     if (t.name === 'font') settings = { ...settings, fontSize: t.value as Settings['fontSize'] };
     if (t.name === 'hand') settings = { ...settings, keyboardHand: t.value as Settings['keyboardHand'] };
     if (t.name === 'precision') {

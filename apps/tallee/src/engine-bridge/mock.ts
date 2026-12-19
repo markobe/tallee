@@ -78,7 +78,7 @@ function tokenize(line: string, options: EngineOptions): Token[] | null {
     const c = line[i];
     if (c === ' ' || c === '\t') {
       i++;
-    } else if ('+-*/()'.includes(c)) {
+    } else if ('+-*/()'.includes(c) || (c === '%' && options.percentMeaning === 'modulo')) {
       tokens.push({ kind: 'op', op: c, start: i, end: i + 1 });
       i++;
     } else if (/[0-9]/.test(c) || (c === mark && /[0-9]/.test(line[i + 1] ?? ''))) {
@@ -112,11 +112,12 @@ function parse(tokens: Token[]): number {
   };
   const term = (): number => {
     let v = unary();
-    for (let op = peek(); op === '*' || op === '/'; op = peek()) {
+    for (let op = peek(); op === '*' || op === '/' || op === '%'; op = peek()) {
       pos++;
       const r = unary();
-      if (op === '/' && r === 0) throw new MathError();
-      v = op === '*' ? v * r : v / r;
+      if ((op === '/' || op === '%') && r === 0) throw new MathError();
+      // `%` is Python-style modulo: the result has the sign of the right side.
+      v = op === '*' ? v * r : op === '/' ? v / r : v - r * Math.floor(v / r);
     }
     return v;
   };
