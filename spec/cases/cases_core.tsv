@@ -246,6 +246,9 @@ currency	$10 * 3		volatile
 currency	$10 / $2	5	cli-bug
 currency	10 EUR / 5 EUR	2	cli-bug
 currency	€6 / €4	1.5	cli-bug
+currency	6 EUR ÷ 6 USD	1 EUR/USD	cli-bug
+currency	$10 / €4	2.5 USD/EUR	cli-bug
+currency	100 USD * 0.93 EUR/USD	€ 93	cli-bug
 currency	$10 / 2		volatile
 
 # --- datetime ---
