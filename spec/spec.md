@@ -171,12 +171,10 @@ Adding values with compatible units converts to the unit of the last operand (co
 
 An unparseable line, an unknown word with nothing to evaluate, unbalanced parentheses and division by zero are all errors. A trailing operator is ignored, as on the Mac: `2+` and `2 +` are both 2. The engine returns an error value and the front end shows nothing. numi-cli instead crashes on `1/0` and silently drops trailing junk (`2+` gives 2).
 
-### Planned additions (not in Numi)
+### Additions (not in Numi)
 
-- `div` for integer division, rounding down like Python’s `//`: `7 div 2` is 3, `-7 div 2` is -4.
-- `%` as modulo when a value follows it: `10 % 3` is 1. When nothing follows or a percent keyword follows, `%` stays a percentage: `10%`, `5% of 20`, `$10 - 40%`.
-
-These come after the engine matches the current spec.
+- `div` is integer division, rounding down like Python’s `//`: `7 div 2` is 3, `-7 div 2` is -4, `7.5 div 2` is 3. It sits with `*`, `/` and `mod`. A unit on the left stays (`7 m div 2` is 3 m); dividing by zero is an error.
+- `%` as modulo is a setting, `percent_meaning` (Percent by default, as in Numi). With Modulo, `%` followed by a value is modulo, Python style, so the result has the sign of the right side: `10 % 3` is 1, `-7 % 3` is 2, `7 % -3` is -2. When nothing follows or a percent word follows (`of`, `on`, `off`), `%` stays a percentage: `10%`, `5% of 20`, `$10 - 40%`. `mod` keeps the reference behavior (`-10 mod 3` is -1) in both settings.
 
 ## Engine: numbers, percentages and functions
 
@@ -311,12 +309,12 @@ numi-cli can’t test this part because it only reads one line, so these cases a
 
 ## Engine API
 
-The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `1`) goes up whenever it changes.
+The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `2`; version 2 added `percent_meaning`) goes up whenever it changes.
 
 ### Rust API (crate `tallee-engine`)
 
 ```rust
-pub const API_VERSION: u32 = 1;
+pub const API_VERSION: u32 = 2;
 
 pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult>; // one per line, same order
 pub fn evaluate_line(text: &str, options: &Options) -> LineResult;       // a one-line sheet; the test CLI uses it
@@ -328,6 +326,7 @@ pub struct Options {
     pub now: i64,                            // Unix seconds, UTC
     pub utc_offset_minutes: i64,             // the device's local zone right now
     pub rates: Option<Rates>,                // None = the built-in snapshot
+    pub percent_meaning: PercentMeaning,     // Percent | Modulo (default Percent): what `%` means before a value
 }
 
 pub struct Rates {
@@ -379,6 +378,7 @@ invoke('engine_info'): Promise<{ apiVersion: number, engineVersion: string }>
 
 type EngineOptions = {
   decimalSeparator: 'point' | 'comma', precision: number, groupThousands: boolean,
+  percentMeaning: 'percent' | 'modulo',   // optional; 'percent' when left out
   // now, utcOffsetMinutes and rates are filled in by the Rust side from the
   // clock and the rates cache; the front end does not send them
 }
