@@ -711,6 +711,12 @@ point	(1+2)²
 comma	(1+2)²
 point	2 × 10³ + 1
 comma	2 × 10³ + 1
+point	K = 256
+comma	K = 256
+point	C = 16 × 32
+comma	C = 16 × 32
+point	GB = 3
+comma	GB = 3
 point	10 / 765
 comma	10 / 765
 point	(549 / 815)
