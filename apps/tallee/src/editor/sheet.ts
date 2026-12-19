@@ -6,6 +6,7 @@ import type { CursorDirection, EditorCommands } from './commands';
 import { sheetWithResults } from './copy';
 import { chipText, lineAt, moveTarget } from './motion';
 import { lineKey, lineKeysField, lineWithKey } from './line-keys';
+import { linePicks, pickedLines, pickedText, setPicks } from './line-picks';
 import { copyResult, currentResults, resultsField, setResults } from './results';
 import { sheetTheme } from './theme';
 
@@ -33,6 +34,8 @@ export interface SheetEditorOptions {
   onLineLeave?: (e: LineLeave) => void;
   /** Called after every text change (autosave). */
   onChange?: (text: string) => void;
+  /** Called with the number of ticked lines whenever it changes (0 when picking ends). */
+  onPicks?: (count: number) => void;
   /** What clicking a result does; the clipboard by default. */
   copy?: (text: string) => void;
   /**
@@ -71,6 +74,7 @@ export class SheetEditor implements EditorCommands {
       EditorView.lineWrapping,
       resultsField,
       lineKeysField,
+      linePicks,
       sheetTheme,
       EditorView.contentAttributes.of({
         'aria-label': 'Sheet',
@@ -80,6 +84,11 @@ export class SheetEditor implements EditorCommands {
         ...(config.systemKeyboard === false ? { inputmode: 'none' } : {}),
       }),
       EditorView.updateListener.of((u) => {
+        const picksBefore = pickedLines(u.startState);
+        const picksAfter = pickedLines(u.state);
+        if (picksBefore !== picksAfter && picksBefore.join() !== picksAfter.join()) {
+          this.config.onPicks?.(picksAfter.length);
+        }
         const before = u.startState.doc.lineAt(u.startState.selection.main.head).number;
         const after = u.state.doc.lineAt(u.state.selection.main.head).number;
         const leftKey = lineKey(u.startState, before);
@@ -110,6 +119,24 @@ export class SheetEditor implements EditorCommands {
   /** The sheet with each line's result, for Copy all (spec: "Results column"). */
   copyAllText(): string {
     return sheetWithResults(this.view.state.doc.toString(), this.results);
+  }
+
+  /** The ticked lines (1-based), empty when not picking. */
+  pickedLines(): number[] {
+    return pickedLines(this.view.state);
+  }
+
+  /** The ticked lines with their results, for Copy lines (spec: "Results column"). */
+  copyPickedText(): string {
+    return pickedText(this.view.state, this.results);
+  }
+
+  /** Stop picking: drop the ticks and the selection. */
+  clearPicks(): void {
+    this.view.dispatch({
+      effects: setPicks.of(null),
+      selection: EditorSelection.cursor(this.view.state.selection.main.head),
+    });
   }
 
   /** Waits until the latest edit's results are shown. */

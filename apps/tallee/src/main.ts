@@ -33,10 +33,10 @@ function lastResult(results: LineResult[]): string {
 }
 
 /** Copy to the clipboard and say what was copied. */
-function copyText(text: string): void {
+function copyText(text: string, note = `Copied ${text.includes('\n') ? 'the sheet' : text}`): void {
   void navigator.clipboard
     ?.writeText(text)
-    .then(() => toast(`Copied ${text.includes('\n') ? 'the sheet' : text}`))
+    .then(() => toast(note))
     .catch(() => toast('Could not copy'));
 }
 
@@ -58,12 +58,15 @@ async function start() {
   let saveNow: (() => Promise<void>) | undefined;
   const recorder = new HistoryRecorder(history);
 
+  // Set once the bottom bar exists: shows Copy N lines while lines are ticked.
+  let showPicks: (count: number) => void = () => {};
   const editor = new SheetEditor(shell.sheet, {
     engine,
     options: engineOptions(settings),
     text: first.text,
     systemKeyboard: !touch,
-    copy: copyText,
+    copy: (text) => copyText(text),
+    onPicks: (n) => showPicks(n),
     onResults: (r) => (results = r),
     onChange: (text) => {
       const id = currentId;
@@ -159,8 +162,35 @@ async function start() {
   copyAll.type = 'button';
   copyAll.textContent = 'Copy all';
   copyAll.addEventListener('click', () => copyText(editor.copyAllText()));
+  // Copy lines (spec: "Results column"): shown instead of Copy all while lines are ticked.
+  const copyLines = document.createElement('button');
+  copyLines.className = 'icon-button accent';
+  copyLines.type = 'button';
+  copyLines.hidden = true;
+  // mousedown keeps the sheet's selection while the button is pressed.
+  copyLines.addEventListener('mousedown', (e) => e.preventDefault());
+  copyLines.addEventListener('click', () => {
+    const n = editor.pickedLines().length;
+    copyText(editor.copyPickedText(), n === 1 ? 'Copied 1 line' : `Copied ${n} lines`);
+    editor.clearPicks();
+  });
+  const cancelPicks = document.createElement('button');
+  cancelPicks.className = 'icon-button';
+  cancelPicks.type = 'button';
+  cancelPicks.hidden = true;
+  cancelPicks.textContent = '✕';
+  cancelPicks.setAttribute('aria-label', 'Stop picking lines');
+  cancelPicks.addEventListener('mousedown', (e) => e.preventDefault());
+  cancelPicks.addEventListener('click', () => editor.clearPicks());
+  showPicks = (n) => {
+    copyLines.hidden = cancelPicks.hidden = n === 0;
+    copyAll.hidden = n > 0;
+    copyLines.textContent = n === 1 ? 'Copy 1 line' : `Copy ${n} lines`;
+    copyLines.disabled = n === 0;
+  };
+  showPicks(editor.pickedLines().length);
   const actions = document.createElement('span');
-  actions.append(copyAll, gear);
+  actions.append(copyLines, cancelPicks, copyAll, gear);
   shell.status.append(label, actions);
 }
 

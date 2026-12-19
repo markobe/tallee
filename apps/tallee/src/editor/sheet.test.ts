@@ -245,7 +245,7 @@ describe('SheetEditor copying', () => {
 });
 
 describe('SheetEditor copy lines', () => {
-  const text = '# Trip\nfuel = 40\nfood = 25 * 2\nfuel + food';
+  const text = '# Trip\nFuel: 40\nFood: 25 * 2\n40 + 50';
   const ticks = (host: HTMLElement) =>
     [...host.querySelectorAll<HTMLElement>('.cm-tl-pick')].map((el) => el.classList.contains('cm-tl-picked'));
 
@@ -255,19 +255,19 @@ describe('SheetEditor copy lines', () => {
     await editor.idle();
     expect(editor.pickedLines()).toEqual([]);
     // From the middle of "food" (line 3) to the middle of line 4.
-    const from = text.indexOf('od = 25');
-    editor.view.dispatch({ selection: EditorSelection.range(from, text.indexOf('+ food')) });
+    const from = text.indexOf('od: 25');
+    editor.view.dispatch({ selection: EditorSelection.range(from, text.indexOf('+ 50')) });
     expect(editor.pickedLines()).toEqual([3, 4]);
     expect(onPicks).toHaveBeenLastCalledWith(2);
     expect(ticks(host)).toEqual([false, false, true, true]);
-    expect(editor.copyPickedText()).toBe('food = 25 * 2 = 50\nfuel + food = 90');
+    expect(editor.copyPickedText()).toBe('Food: 25 * 2 = 50\n40 + 50 = 90');
   });
 
   it('tapping a tick adds or drops that line', async () => {
     const onPicks = vi.fn();
     const { editor, host } = sheet(text, { onPicks });
     await editor.idle();
-    editor.view.dispatch({ selection: EditorSelection.range(text.indexOf('fuel'), text.indexOf(' = 40')) });
+    editor.view.dispatch({ selection: EditorSelection.range(text.indexOf('Fuel'), text.indexOf(': 40')) });
     expect(editor.pickedLines()).toEqual([2]);
     const tick = (n: number) => host.querySelectorAll<HTMLElement>('.cm-tl-pick')[n - 1]!;
     tick(4).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
@@ -275,7 +275,7 @@ describe('SheetEditor copy lines', () => {
     tick(2).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
     expect(editor.pickedLines()).toEqual([1, 4]);
     expect(onPicks).toHaveBeenLastCalledWith(2);
-    expect(editor.copyPickedText()).toBe('# Trip\nfuel + food = 90');
+    expect(editor.copyPickedText()).toBe('# Trip\n40 + 50 = 90');
   });
 
   it('clears the ticks on typing, an empty selection, or clearPicks', async () => {
