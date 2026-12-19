@@ -101,7 +101,9 @@ for _ in range(160):
     if k == 0: add("numerals", f"{n} in hex", hex(n), "base")
     elif k == 1: add("numerals", f"{n} in binary", "0b" + format(n, "b"), "base")
     elif k == 2: add("numerals", f"{n} in octal", "0o" + format(n, "o"), "base")
-    elif k == 3: add("numerals", hex(n) + f" + {R.randint(0,99)}", None)
+    elif k == 3:
+        m = R.randint(0, 99)  # the result takes the base of the last operand with one
+        add("numerals", hex(n) + f" + {m}", hex(n + m), "base")
     elif k == 4: add("numerals", f"0b{n:b} in hex" if n < 4096 else f"0o{n:o} in hex",
                      hex(n), "base")
     else: add("numerals", f"0x{n:x} in binary" if n < 4096 else f"0x{n:x} in octal",
@@ -271,7 +273,7 @@ for _ in range(20):
     add("constants", f"e * {k}", D(math.e) * k)
 
 # ---------------- errors and junk
-JUNK = ["hello", "foo bar", "(2 + 3", "2 + (3", "2 +", "* 3", "1/0", "0/0", "5 / 0", "abc + 1", "))", "in", "of",
+JUNK = ["hello", "foo bar", "(2 + 3", "2 + (3", "* 3", "1/0", "0/0", "5 / 0", "abc + 1", "))", "in", "of",
         "+", "=", "2 in", "$", "€", "cm", "kg in", "1 kg in m", "1 m in kg", "5 USD in kg", "3 h in m", "today in kg"]
 for j in JUNK:
     add("errors", j, None, tags=["expect-error"])

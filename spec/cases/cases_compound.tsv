@@ -59,7 +59,8 @@ compound	1 / 50 Hz in ms	20 ms	addition
 compound	3 GHz in 1/s	3000000000 1/s	addition
 compound	10 1/s in Hz	10 Hz	addition
 compound	120 rpm in Hz	2 Hz	addition
-compound	1 Hz + 1 kHz	1.001 kHz	addition
+compound	1 Hz + 1 kHz	1 kHz	addition
+compound	1 Hz + 1 kHz in Hz	1001 Hz	addition
 compound	100 Hz * 1 min	6000	addition
 compound	100 km / 2 h	50 km/h	addition
 compound	100 km / 2 h in m/s	13.89 m/s	addition

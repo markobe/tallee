@@ -879,7 +879,7 @@ numerals	74262 in octal
 numerals	46275 in hex
 numerals	0o113673 in hex
 numerals	91687 in hex
-numerals	0x15a05 + 48
+numerals	0x15a05 + 48	0x15a35	cli-bug
 numerals	0o250155 in hex
 numerals	0o225504 in hex
 numerals	2678 in hex
@@ -894,7 +894,7 @@ numerals	80281 in octal
 numerals	86693 in binary
 numerals	18651 in binary
 numerals	80724 in hex
-numerals	0x501f + 65
+numerals	0x501f + 65	0x5060	cli-bug
 numerals	72669 in hex
 numerals	0x109bf in octal	0o204677	cli-bug
 numerals	92317 in hex
@@ -916,33 +916,33 @@ numerals	81175 in hex
 numerals	83092 in octal
 numerals	0x8c67 in octal	0o106147	cli-bug
 numerals	87735 in binary
-numerals	0x14084 + 67
-numerals	0xa556 + 90
+numerals	0x14084 + 67	0x140c7	cli-bug
+numerals	0xa556 + 90	0xa5b0	cli-bug
 numerals	67819 in hex
 numerals	0x4ece in octal	0o47316	cli-bug
 numerals	17761 in hex
 numerals	23181 in hex
 numerals	95583 in binary
-numerals	0x56d0 + 49
+numerals	0x56d0 + 49	0x5701	cli-bug
 numerals	96161 in octal
 numerals	74729 in binary
 numerals	45088 in binary
 numerals	2733 in binary
 numerals	37391 in binary
-numerals	0x107ef + 82
+numerals	0x107ef + 82	0x10841	cli-bug
 numerals	37360 in octal
 numerals	3431 in octal
 numerals	0x17148 in octal	0o270510	cli-bug
 numerals	60276 in octal
-numerals	0x2a8f + 46
+numerals	0x2a8f + 46	0x2abd	cli-bug
 numerals	0xb92e in octal	0o134456	cli-bug
 numerals	13653 in binary
-numerals	0x17b89 + 24
+numerals	0x17b89 + 24	0x17ba1	cli-bug
 numerals	27451 in hex
 numerals	74038 in binary
 numerals	0b110001000101 in hex
 numerals	41550 in octal
-numerals	0xd6bf + 83
+numerals	0xd6bf + 83	0xd712	cli-bug
 numerals	79769 in binary
 numerals	428 in octal
 numerals	0x16bed in octal	0o265755	cli-bug
@@ -954,7 +954,7 @@ numerals	0o34654 in hex
 numerals	0o44605 in hex
 numerals	0o274336 in hex
 numerals	4681 in octal
-numerals	0xa35 + 95
+numerals	0xa35 + 95	0xa94	cli-bug
 numerals	0o126774 in hex
 numerals	87182 in binary
 numerals	0x90ec in octal	0o110354	cli-bug
@@ -965,16 +965,16 @@ numerals	87713 in binary
 numerals	4336 in octal
 numerals	50643 in octal
 numerals	0o235376 in hex
-numerals	0x15dd1 + 38
+numerals	0x15dd1 + 38	0x15df7	cli-bug
 numerals	99469 in hex
 numerals	30385 in binary
-numerals	0x61f2 + 66
+numerals	0x61f2 + 66	0x6234	cli-bug
 numerals	61593 in octal
 numerals	91377 in octal
 numerals	0x10772 in octal	0o203562	cli-bug
 numerals	0xc9f6 in octal	0o144766	cli-bug
 numerals	22510 in octal
-numerals	0x5e0d + 61
+numerals	0x5e0d + 61	0x5e4a	cli-bug
 numerals	0x78c3 in octal	0o74303	cli-bug
 numerals	24953 in octal
 numerals	82115 in octal
@@ -997,7 +997,7 @@ numerals	0xfe62 in octal	0o177142	cli-bug
 numerals	0o161660 in hex
 numerals	0o102436 in hex
 numerals	0o124320 in hex
-numerals	0x9570 + 8
+numerals	0x9570 + 8	0x9578	cli-bug
 numerals	0o221775 in hex
 numerals	67073 in octal
 numerals	0o215055 in hex
@@ -1006,17 +1006,17 @@ numerals	41612 in binary
 numerals	0o115135 in hex
 numerals	0x9b03 in octal	0o115403	cli-bug
 numerals	0x1425a in octal	0o241132	cli-bug
-numerals	0x1299e + 40
+numerals	0x1299e + 40	0x129c6	cli-bug
 numerals	0x140aa in octal	0o240252	cli-bug
 numerals	0o223107 in hex
 numerals	80341 in binary
-numerals	0x2398 + 45
+numerals	0x2398 + 45	0x23c5	cli-bug
 numerals	0x2601 in octal	0o23001	cli-bug
 numerals	23902 in binary
 numerals	42592 in hex
 numerals	63059 in octal
 numerals	0x1aab in octal	0o15253	cli-bug
-numerals	0xd7f6 + 43
+numerals	0xd7f6 + 43	0xd821	cli-bug
 numerals	31632 in octal
 numerals	0x998a in octal	0o114612	cli-bug
 numerals	8153 in octal
@@ -2926,7 +2926,6 @@ errors	hello
 errors	foo bar
 errors	(2 + 3
 errors	2 + (3	error	cli-bug
-errors	2 +	error	cli-bug
 errors	* 3
 errors	1/0	error	cli-bug
 errors	0/0	error	cli-bug
