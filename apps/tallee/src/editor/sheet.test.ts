@@ -1,0 +1,144 @@
+// @vitest-environment jsdom
+import { EditorSelection } from '@codemirror/state';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { type EngineBridge, type EngineOptions, MockEngineBridge } from '../engine-bridge';
+import { describeEditorCommands } from './commands.contract';
+import { SheetEditor, type SheetEditorOptions } from './sheet';
+
+const point: EngineOptions = { decimalSeparator: 'point', precision: 2, groupThousands: true };
+const editors: SheetEditor[] = [];
+
+function sheet(text: string, extra: Partial<SheetEditorOptions> = {}) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const editor = new SheetEditor(host, {
+    engine: new MockEngineBridge(),
+    options: point,
+    text,
+    schedule: (run) => queueMicrotask(run),
+    ...extra,
+  });
+  editors.push(editor);
+  return { editor, host };
+}
+
+const shownResults = (host: HTMLElement) =>
+  [...host.querySelectorAll('.cm-tl-result')].map((el) => el.textContent);
+
+afterEach(() => {
+  editors.splice(0).forEach((e) => e.destroy());
+  document.body.innerHTML = '';
+});
+
+describeEditorCommands('SheetEditor', (text, cursor) => {
+  const { editor } = sheet(text);
+  editor.view.dispatch({ selection: EditorSelection.cursor(cursor) });
+  return {
+    commands: editor,
+    text: () => editor.getText(),
+    cursor: () => editor.view.state.selection.main.head,
+    select: (a, h) => editor.view.dispatch({ selection: EditorSelection.range(a, h) }),
+  };
+});
+
+describe('SheetEditor results', () => {
+  it('shows a result on each line that has one', async () => {
+    const { editor, host } = sheet('# Rent\n1200 * 12\n\n// note\n10 / 4');
+    await editor.idle();
+    expect(shownResults(host)).toEqual(['14,400', '2.5']);
+    expect(editor.results.map((r) => r.kind)).toEqual(['header', 'value', 'empty', 'comment', 'value']);
+    expect(host.querySelector('.cm-tl-header-line')?.textContent).toContain('# Rent');
+    expect(host.querySelector('.cm-tl-comment-line')).not.toBeNull();
+  });
+
+  it('re-evaluates after every edit', async () => {
+    const { editor, host } = sheet('2 * 3');
+    await editor.idle();
+    editor.insertText(' + 1');
+    await editor.idle();
+    expect(shownResults(host)).toEqual(['7']);
+    editor.enter();
+    editor.insertText('1/0');
+    await editor.idle();
+    expect(shownResults(host)).toEqual(['7']);
+    expect(host.querySelector('.cm-tl-error-line')).not.toBeNull();
+  });
+
+  it('evaluates once for a burst of edits', async () => {
+    const engine = new MockEngineBridge();
+    const spy = vi.spyOn(engine, 'evaluateSheet');
+    let queued: (() => void) | undefined;
+    const { editor } = sheet('', { engine, schedule: (run) => (queued = run) });
+    queued!();
+    await editor.idle();
+    spy.mockClear();
+    for (const c of '12+3') editor.insertText(c);
+    queued!();
+    await editor.idle();
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith('12+3', point);
+  });
+
+  it('drops results that arrive after a newer edit', async () => {
+    let release!: () => void;
+    const slow: EngineBridge = {
+      ...new MockEngineBridge(),
+      evaluateSheet: async (text, options) => {
+        if (text === '1+1') await new Promise<void>((r) => (release = r));
+        return new MockEngineBridge().evaluateSheet(text, options);
+      },
+      engineInfo: async () => ({ apiVersion: 1, engineVersion: 'test' }),
+      ratesStatus: async () => ({ asOf: null, source: 'builtin' }),
+      refreshRates: async () => ({ asOf: null, source: 'builtin' }),
+    };
+    const { editor, host } = sheet('1+1', { engine: slow });
+    await Promise.resolve();
+    editor.insertText('0'); // "1+10"
+    await new Promise((r) => setTimeout(r, 0));
+    release();
+    await editor.idle();
+    expect(shownResults(host)).toEqual(['11']);
+  });
+
+  it('marks syntax spans', async () => {
+    const { editor, host } = sheet('12 + 3');
+    await editor.idle();
+    expect([...host.querySelectorAll('.cm-tl-number')].map((e) => e.textContent)).toEqual(['12', '3']);
+    expect(host.querySelector('.cm-tl-operator')?.textContent).toBe('+');
+  });
+
+  it('copies a result when clicked', async () => {
+    const copy = vi.fn();
+    const { editor, host } = sheet('1234 * 2', { copy });
+    await editor.idle();
+    host.querySelector<HTMLElement>('.cm-tl-result')!.click();
+    expect(copy).toHaveBeenCalledWith('2,468');
+  });
+
+  it('re-evaluates when the settings change', async () => {
+    const { editor, host } = sheet('1.5 * 3');
+    await editor.idle();
+    expect(shownResults(host)).toEqual(['4.5']);
+    editor.setText('1,5 * 3');
+    editor.setOptions({ ...point, decimalSeparator: 'comma' });
+    await editor.idle();
+    expect(shownResults(host)).toEqual(['4,5']);
+  });
+
+  it('reports results and changes', async () => {
+    const onResults = vi.fn();
+    const onChange = vi.fn();
+    const { editor } = sheet('2+2', { onResults, onChange });
+    await editor.idle();
+    expect(onResults).toHaveBeenLastCalledWith([expect.objectContaining({ display: '4' })], '2+2');
+    editor.insertText('0');
+    expect(onChange).toHaveBeenLastCalledWith('2+20');
+  });
+
+  it('keeps the system keyboard closed when asked', () => {
+    const { host } = sheet('', { systemKeyboard: false });
+    expect(host.querySelector('.cm-content')?.getAttribute('inputmode')).toBe('none');
+    const other = sheet('');
+    expect(other.host.querySelector('.cm-content')?.hasAttribute('inputmode')).toBe(false);
+  });
+});
