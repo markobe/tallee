@@ -43,6 +43,7 @@ One side panel holds two lists in tabs. On desktop it sits on the left and can b
 - **History by day:** entries are grouped under Today, Yesterday, then the date (for example 14 Dec 2026), by the device's local time. Each entry shows the line text, the result in the results colour, and the source sheet's title with the time (HH:MM).
 - **Entry actions:** tapping a history entry inserts its result at the cursor. Its ⋯ button shows Insert expression, Open sheet (missing if that sheet was deleted) and Delete. A sheet's ⋯ button shows Rename, Duplicate and Delete. Delete of a sheet and Clear history ask for confirmation first.
 - **Titles:** a sheet is titled by its first non-empty line until renamed; renaming to an empty name goes back to the first line. A duplicate of a renamed sheet is named “<name> copy”.
+- **Opening a sheet:** tapping a sheet's row opens it; the Sheets tab says so in a hint line above the list (“Tap a sheet to open it”), and each row ends in a › mark. On the phone, opening a sheet (tapping it, Open sheet on a history entry, or New sheet) and inserting from history close the panel, so the sheet is in view. On desktop the panel stays open.
 - **Empty states:** no sheets shows a New sheet button only; no history says that a line with a result is saved when you press Enter or leave it.
 
 #### Storage on the device
