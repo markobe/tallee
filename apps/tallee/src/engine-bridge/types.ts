@@ -4,7 +4,7 @@
  */
 
 /** The `tallee_engine::API_VERSION` this front end is written against. */
-export const ENGINE_API_VERSION = 2;
+export const ENGINE_API_VERSION = 3;
 
 export type DecimalSeparator = 'point' | 'comma';
 
@@ -16,9 +16,13 @@ export interface EngineOptions {
   groupThousands: boolean;
   /** What `%` means before a value; 'percent' when left out (API v2). */
   percentMeaning?: PercentMeaning;
+  /** How numbers are shown; 'auto' when left out (API v3). */
+  numberFormat?: NumberFormat;
 }
 
 export type PercentMeaning = 'percent' | 'modulo';
+
+export type NumberFormat = 'auto' | 'scientific' | 'engineering';
 
 export type LineKind = 'empty' | 'header' | 'comment' | 'value' | 'error';
 export type EvalError = 'syntax' | 'math';
