@@ -5,6 +5,7 @@ use crate::parser::{Expr, PctOp, Target, zone_offset};
 use crate::units::{CUR, UnitExpr, is_dimensionless, table};
 use num_bigint::BigInt;
 use num_traits::{One, Signed, ToPrimitive, Zero};
+use std::cell::RefCell;
 use std::collections::HashMap;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -62,8 +63,49 @@ fn q_of(v: Rat, u: UnitExpr) -> Q {
     }
 }
 
+thread_local! {
+    /// CSS settings for the sheet being evaluated: (pixels per inch, em in px).
+    /// `ppi` and `em` are ordinary variables that the px and em units read.
+    static CSS: RefCell<(Rat, Rat)> = RefCell::new((num::int(96), num::int(16)));
+}
+
+/// Reset the CSS settings (start of a sheet), or set them after `ppi =` / `em =`.
+pub fn set_css(ppi: Option<Rat>, em_px: Option<Rat>) {
+    CSS.with(|c| {
+        let mut c = c.borrow_mut();
+        if ppi.is_none() && em_px.is_none() {
+            *c = (num::int(96), num::int(16));
+        }
+        if let Some(p) = ppi {
+            c.0 = p;
+        }
+        if let Some(e) = em_px {
+            c.1 = e;
+        }
+    });
+}
+
+/// Size of a unit in base units. px and em follow the sheet's ppi and em.
 fn cur_factor(u: usize) -> Rat {
-    table().units[u].factor.clone()
+    let def = &table().units[u];
+    match def.sym.as_str() {
+        "px" | "em" => CSS.with(|c| {
+            let (ppi, em) = &*c.borrow();
+            let px = num::parse("0.0254") / ppi;
+            if def.sym == "px" { px } else { px * em }
+        }),
+        _ => def.factor.clone(),
+    }
+}
+
+/// The value of an `em =` assignment in pixels: a length converts, a plain number is px.
+pub fn em_in_px(v: &Val) -> Option<Rat> {
+    let Val::Q(q) = v else { return None };
+    if q.u.is_none() {
+        return Some(q.v.clone());
+    }
+    let px = UnitExpr::one(table().by_sym("px")?);
+    convert(&q.v, &q.u, &px).ok()
 }
 
 /// Convert `v` in unit `from` to unit `to`; units must have the same dimensions.
