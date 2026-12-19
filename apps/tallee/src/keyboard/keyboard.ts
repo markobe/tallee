@@ -15,6 +15,9 @@ function capture(el: HTMLElement, pointerId: number): void {
   }
 }
 
+/** A phone held sideways: the shell puts the keyboard beside the sheet, and it fits that box's height. */
+export const LANDSCAPE_QUERY = '(pointer: coarse) and (orientation: landscape)';
+
 /** A finger that moves this far is scrolling, not tapping. */
 const TAP_SLOP_PX = 10;
 
@@ -36,7 +39,13 @@ export function mountKeyboard(
   commands: EditorCommands,
   options: KeyboardOptions,
 ): KeyboardHandle {
-  const state: KeyboardState = { layer: 'numbers', shift: false, ...options };
+  const landscape = window.matchMedia?.(LANDSCAPE_QUERY);
+  const state: KeyboardState = { layer: 'numbers', shift: false, ...options, compact: !!landscape?.matches };
+  const onTurn = () => {
+    state.compact = !!landscape?.matches;
+    render();
+  };
+  landscape?.addEventListener?.('change', onTurn);
   const root = document.createElement('div');
   root.setAttribute('role', 'group');
   root.setAttribute('aria-label', 'Keyboard');
@@ -107,7 +116,7 @@ export function mountKeyboard(
     repeatingKeys = new Set();
     tapOnly = new Set();
     tap = null;
-    root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
+    root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.compact ? ' kb-compact' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
         const div = document.createElement('div');
@@ -239,6 +248,7 @@ export function mountKeyboard(
       render();
     },
     destroy(): void {
+      landscape?.removeEventListener?.('change', onTurn);
       endPad(false);
       stopRepeat();
       root.removeEventListener('pointerdown', onPointerDown);

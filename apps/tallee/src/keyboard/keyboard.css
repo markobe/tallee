@@ -127,3 +127,36 @@
 .kb-round .kb-utility {
   font-size: 18px;
 }
+
+/* Landscape: fit the box the shell gives (beside the sheet). One chip row,
+   key rows share the height, keys never shorter than 32 px. */
+.kb-compact {
+  height: 100%;
+  min-height: 0;
+  gap: 5px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: none;
+  border-left: 1px solid var(--line);
+}
+.kb-compact .kb-chips {
+  flex-shrink: 0;
+}
+.kb-compact .kb-chip {
+  height: 32px;
+  font-size: 14px;
+}
+.kb-compact .kb-row {
+  flex: 1 1 0;
+  min-height: 32px;
+  gap: 5px;
+}
+.kb-compact .kb-key,
+.kb-compact.kb-letters .kb-key,
+.kb-compact.kb-letters .kb-row:last-child .kb-key {
+  height: auto;
+  min-height: 32px;
+  font-size: 18px;
+}
+.kb-compact.kb-round .kb-key {
+  border-radius: 999px;
+}

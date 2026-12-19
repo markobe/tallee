@@ -10,6 +10,8 @@ export interface KeyboardState {
   decimalSeparator: DecimalSeparator;
   /** Next letter is a capital (one-shot). */
   shift: boolean;
+  /** Landscape: fit a short box, with one chip row. */
+  compact?: boolean;
 }
 
 export type KeyAction =
@@ -158,7 +160,7 @@ function letterRows(s: KeyboardState): Key[][] {
 
 export function buildLayout(s: KeyboardState): Layout {
   return {
-    chipRows: CHIP_ROWS,
+    chipRows: s.compact ? [CHIP_ROWS.flat()] : CHIP_ROWS,
     keyRows: s.layer === 'numbers' ? numberRows(s) : letterRows(s),
     round: s.layer === 'numbers',
   };
