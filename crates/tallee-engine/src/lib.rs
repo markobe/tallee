@@ -61,6 +61,10 @@ impl std::error::Error for EvalError {}
 pub enum LineResult {
     /// Blank line: no result shown.
     Empty,
+    /// A `#` header line.
+    Header,
+    /// A `//` comment line.
+    Comment,
     /// A value, already formatted for display (for example `2,500.5 km`).
     Value(String),
     /// The line could not be evaluated.
@@ -72,7 +76,7 @@ impl LineResult {
     /// (`error` for a line with no value).
     pub fn display(&self) -> &str {
         match self {
-            LineResult::Empty => "",
+            LineResult::Empty | LineResult::Header | LineResult::Comment => "",
             LineResult::Value(s) => s,
             LineResult::Error(_) => "error",
         }
