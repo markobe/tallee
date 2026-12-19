@@ -36,6 +36,16 @@ pub fn parse(s: &str) -> Rat {
     if neg { -r } else { r }
 }
 
+/// Parse a decimal string from outside (a rates table); `None` if malformed.
+pub fn try_parse(s: &str) -> Option<Rat> {
+    let t = s.trim();
+    let ok = !t.is_empty()
+        && t.chars().all(|c| c.is_ascii_digit() || c == '.')
+        && t.chars().filter(|c| *c == '.').count() <= 1
+        && t.chars().any(|c| c.is_ascii_digit());
+    ok.then(|| parse(t))
+}
+
 pub fn scale10(r: &Rat, exp: i32) -> Rat {
     if exp >= 0 {
         r * Rat::from_integer(pow10(exp as u32))

@@ -34,8 +34,9 @@ fn is_super(c: char) -> bool {
     matches!(c, '²' | '³' | '¹')
 }
 
+/// Tokens of `src`, each with its char range.
 /// `dec` is the decimal mark; the thousands mark is the other of `.`/`,`.
-pub fn lex(src: &str, dec: char) -> Result<Vec<Tok>, LexError> {
+pub fn lex_spanned(src: &str, dec: char) -> Result<Vec<(Tok, usize, usize)>, LexError> {
     let group = if dec == '.' { ',' } else { '.' };
     let cs: Vec<char> = src.chars().collect();
     let mut out = Vec::new();
@@ -47,12 +48,18 @@ pub fn lex(src: &str, dec: char) -> Result<Vec<Tok>, LexError> {
         }
         j - from
     };
+    let mut ranges: Vec<(usize, usize)> = Vec::new();
+    let mut tok_start = 0;
     while i < cs.len() {
+        if out.len() > ranges.len() {
+            ranges.push((tok_start, i));
+        }
         let c = cs[i];
         if c.is_whitespace() {
             i += 1;
             continue;
         }
+        tok_start = i;
         let starts_num =
             c.is_ascii_digit() || (c == dec && cs.get(i + 1).is_some_and(|d| d.is_ascii_digit()));
         if starts_num {
@@ -180,5 +187,12 @@ pub fn lex(src: &str, dec: char) -> Result<Vec<Tok>, LexError> {
         out.push(Tok::Sym(c));
         i += 1;
     }
-    Ok(out)
+    if out.len() > ranges.len() {
+        ranges.push((tok_start, i));
+    }
+    Ok(out
+        .into_iter()
+        .zip(ranges)
+        .map(|(t, (a, b))| (t, a, b))
+        .collect())
 }

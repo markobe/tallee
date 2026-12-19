@@ -8,6 +8,7 @@ mod eval;
 mod lexer;
 mod num;
 mod parser;
+mod spans;
 mod units;
 
 use std::collections::{BTreeMap, HashMap};
@@ -225,46 +226,65 @@ impl LineResult {
 
 enum Prepared {
     Empty,
-    Header,
-    Comment,
-    Expr(String),
+    Header(Vec<(usize, usize, SpanKind)>),
+    Comment(Vec<(usize, usize, SpanKind)>),
+    /// The expression text, with the same char positions as the line: labels,
+    /// quoted text and comments are blanked out. Plus the spans for those parts.
+    Expr(String, Vec<(usize, usize, SpanKind)>),
 }
 
-/// Drop headers, comments, quoted text and labels (spec: "Line types").
+/// Find headers, comments, quoted text and labels (spec: "Line types").
 fn prepare(text: &str) -> Prepared {
-    let t = text.trim();
-    if t.is_empty() {
+    let cs: Vec<char> = text.chars().collect();
+    let first = cs.iter().position(|c| !c.is_whitespace());
+    let Some(first) = first else {
         return Prepared::Empty;
+    };
+    let last = cs.iter().rposition(|c| !c.is_whitespace()).unwrap() + 1;
+    let starts = |p: &str| cs[first..].iter().collect::<String>().starts_with(p);
+    if starts("#") {
+        return Prepared::Header(vec![(first, last, SpanKind::Header)]);
     }
-    if t.starts_with('#') {
-        return Prepared::Header;
+    if starts("//") {
+        return Prepared::Comment(vec![(first, last, SpanKind::Comment)]);
     }
-    if t.starts_with("//") {
-        return Prepared::Comment;
-    }
-    let mut s = String::new();
-    let mut in_quote = false;
-    for c in t.chars() {
+    let mut out = cs.clone();
+    let mut spans = Vec::new();
+    // quoted text
+    let mut i = 0;
+    let mut end = cs.len();
+    while i < end {
+        let c = cs[i];
         if c == '"' || c == '“' || c == '”' {
-            in_quote = !in_quote;
+            let close = (i + 1..cs.len()).find(|&k| matches!(cs[k], '"' | '“' | '”'));
+            let stop = close.map_or(cs.len(), |k| k + 1);
+            for o in out.iter_mut().take(stop).skip(i) {
+                *o = ' ';
+            }
+            spans.push((i, stop.min(last), SpanKind::Quoted));
+            i = stop;
             continue;
         }
-        if !in_quote {
-            s.push(c);
+        if c == '/' && cs.get(i + 1) == Some(&'/') {
+            for o in out.iter_mut().skip(i) {
+                *o = ' ';
+            }
+            spans.push((i, last, SpanKind::Comment));
+            end = i;
+            break;
         }
-    }
-    if let Some(i) = s.find("//") {
-        s.truncate(i);
+        i += 1;
     }
     // label: text before a ':' that is not followed by a digit (2:30 is a time)
-    let chars: Vec<char> = s.chars().collect();
-    if let Some(i) = chars.iter().position(|c| *c == ':') {
-        let next_digit = chars.get(i + 1).is_some_and(|c| c.is_ascii_digit());
-        if !next_digit {
-            s = chars[i + 1..].iter().collect();
+    if let Some(k) = (0..end).find(|&k| out[k] == ':') {
+        if !out.get(k + 1).is_some_and(|c| c.is_ascii_digit()) {
+            for o in out.iter_mut().take(k + 1) {
+                *o = ' ';
+            }
+            spans.push((first, k + 1, SpanKind::Label));
         }
     }
-    Prepared::Expr(s)
+    Prepared::Expr(out.into_iter().collect(), spans)
 }
 
 struct Sheet {
@@ -274,26 +294,46 @@ struct Sheet {
 }
 
 fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
-    let src = match prepare(text) {
+    let (src, mut ranges) = match prepare(text) {
         Prepared::Empty => {
             sheet.block.clear();
             return LineResult::of_kind(LineKind::Empty);
         }
-        Prepared::Header => return LineResult::of_kind(LineKind::Header),
-        Prepared::Comment => return LineResult::of_kind(LineKind::Comment),
-        Prepared::Expr(s) => s,
+        Prepared::Header(r) => {
+            return LineResult {
+                spans: spans::to_utf16(text, r),
+                ..LineResult::of_kind(LineKind::Header)
+            };
+        }
+        Prepared::Comment(r) => {
+            return LineResult {
+                spans: spans::to_utf16(text, r),
+                ..LineResult::of_kind(LineKind::Comment)
+            };
+        }
+        Prepared::Expr(s, r) => (s, r),
     };
-    let Ok(toks) = lexer::lex(&src, options.decimal_separator.mark()) else {
-        return LineResult::error(EvalError::Syntax);
+    let with_spans = |r: LineResult, ranges: Vec<(usize, usize, SpanKind)>| LineResult {
+        spans: spans::to_utf16(text, ranges),
+        ..r
     };
+    let Ok(spanned) = lexer::lex_spanned(&src, options.decimal_separator.mark()) else {
+        return with_spans(LineResult::error(EvalError::Syntax), ranges);
+    };
+    let toks: Vec<lexer::Tok> = spanned.iter().map(|(t, _, _)| t.clone()).collect();
+    {
+        let vars = &sheet.vars;
+        let is_var = |n: &str| vars.contains_key(n);
+        ranges.extend(spans::classify(&spanned, &is_var));
+    }
     if toks.is_empty() {
-        return LineResult::of_kind(LineKind::Empty);
+        return with_spans(LineResult::of_kind(LineKind::Empty), ranges);
     }
     let vars = &sheet.vars;
     let has_var = |n: &str| vars.contains_key(n);
     let mut p = parser::Parser::new(&toks, &has_var);
     let Ok(expr) = p.parse_line() else {
-        return LineResult::error(EvalError::Syntax);
+        return with_spans(LineResult::error(EvalError::Syntax), ranges);
     };
     let env = Env {
         vars: &sheet.vars,
@@ -303,7 +343,7 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         local_offset: options.utc_offset_minutes,
     };
     let Ok(val) = eval::eval(&expr, &env) else {
-        return LineResult::error(EvalError::Math);
+        return with_spans(LineResult::error(EvalError::Math), ranges);
     };
     if let parser::Expr::Assign(name, _) = &expr {
         match name.as_str() {
@@ -317,11 +357,16 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         }
         sheet.vars.insert(name.clone(), val.clone());
     }
+    let mark = options.decimal_separator.mark();
     let f = Fmt {
         precision: options.precision,
-        dec: options.decimal_separator.mark(),
+        dec: mark,
+        group: options
+            .group_thousands
+            .then_some(if mark == '.' { ',' } else { '.' }),
     };
     let shown = eval::format(&val, &f);
+    let value = raw_value(&val, options);
     sheet.prev = Some(val.clone());
     // aggregate lines don't feed later sums (spec: "Sheet context")
     let aggregate = matches!(
@@ -331,15 +376,41 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
     if !aggregate {
         sheet.block.push(val);
     }
-    LineResult {
-        display: shown,
-        ..LineResult::of_kind(LineKind::Value)
+    with_spans(
+        LineResult {
+            display: shown,
+            value: Some(value),
+            ..LineResult::of_kind(LineKind::Value)
+        },
+        ranges,
+    )
+}
+
+fn raw_value(v: &Val, options: &Options) -> Value {
+    let (kind, number, unit, unix) = eval::raw(v, options.now);
+    Value {
+        kind: match kind {
+            eval::RawKind::Number => ValueKind::Number,
+            eval::RawKind::Percent => ValueKind::Percent,
+            eval::RawKind::Date => ValueKind::Date,
+            eval::RawKind::DateTime => ValueKind::DateTime,
+            eval::RawKind::Time => ValueKind::Time,
+        },
+        number,
+        unit,
+        unix,
     }
+}
+
+/// Start of an evaluation: reset per-sheet settings and install the rates.
+fn begin(options: &Options) {
+    eval::set_css(None, None);
+    eval::set_rates(options.rates.as_ref().map(|r| &r.per_usd));
 }
 
 /// Evaluate a single line on its own, with no sheet context.
 pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
-    eval::set_css(None, None);
+    begin(options);
     let mut sheet = Sheet {
         vars: HashMap::new(),
         prev: None,
@@ -351,7 +422,7 @@ pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
 /// Evaluate a whole sheet, one result per line. Later lines see variables,
 /// `prev` and `sum` from the lines above (spec: "Sheet context").
 pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult> {
-    eval::set_css(None, None);
+    begin(options);
     let mut sheet = Sheet {
         vars: HashMap::new(),
         prev: None,
@@ -397,7 +468,7 @@ mod tests {
 
     #[test]
     fn labels_are_dropped_but_clock_times_are_not() {
-        assert!(matches!(prepare("Rent: 5"), Prepared::Expr(s) if s.trim() == "5"));
-        assert!(matches!(prepare("2:30 pm"), Prepared::Expr(s) if s == "2:30 pm"));
+        assert!(matches!(prepare("Rent: 5"), Prepared::Expr(s, _) if s.trim() == "5"));
+        assert!(matches!(prepare("2:30 pm"), Prepared::Expr(s, _) if s == "2:30 pm"));
     }
 }
