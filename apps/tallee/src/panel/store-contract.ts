@@ -38,6 +38,22 @@ export function sheetStoreContract(name: string, make: MakeSheetStore) {
       expect((await store.rename(s.id, '')).title).toBe('Budget');
     });
 
+    it('numbers sheets with no text yet: Untitled, Untitled-2, ...', async () => {
+      const store = await make(clock());
+      const a = await store.create();
+      const b = await store.create('');
+      const c = await store.create('  \n ');
+      expect([a, b, c].map((m) => m.title)).toEqual(['Untitled', 'Untitled-2', 'Untitled-3']);
+      // Typing a first line titles the sheet by it; the free number is reused next.
+      expect((await store.save(a.id, 'Budget', '')).title).toBe('Budget');
+      expect((await store.create()).title).toBe('Untitled');
+      // Others keep their numbers, and deleting one frees it.
+      expect((await store.open(c.id)).title).toBe('Untitled-3');
+      await store.delete(b.id);
+      expect((await store.create()).title).toBe('Untitled-2');
+      expect((await store.duplicate(c.id)).title).toBe('Untitled-4');
+    });
+
     it('duplicates and deletes', async () => {
       const store = await make(clock());
       const s = await store.create('x = 2');
