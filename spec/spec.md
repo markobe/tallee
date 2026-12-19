@@ -38,7 +38,7 @@ One side panel holds two lists in tabs. On desktop it sits on the left and can b
 | Kept | Until deleted | The last 1,000 entries, on the device only |
 
 - **When history records:** when you leave a line that has a result, by pressing Enter, moving to another line or switching sheets. Not on every keystroke.
-- **No duplicates:** editing a line that already has an entry replaces that line’s latest entry instead of adding another one. Leaving a line again without changing it records nothing new, so moving the cursor through a sheet doesn't reorder history.
+- **No duplicates:** editing a line that already has an entry replaces that line’s latest entry instead of adding another one. Leaving a line again without changing it records nothing new, so moving the cursor through a sheet doesn't reorder history. A sheet never gets a second entry with the same line text and result, even after the app restarts (line identities don't survive a restart).
 - **Search:** both lists have a filter box that matches text and results, ignoring case. Sheets match on title, text and last result; history matches on line text and result.
 - **History by day:** entries are grouped under Today, Yesterday, then the date (for example 14 Dec 2026), by the device's local time. Each entry shows the line text, the result in the results colour, and the source sheet's title with the time (HH:MM).
 - **Entry actions:** tapping a history entry inserts its result at the cursor. Its ⋯ button shows Insert expression, Open sheet (missing if that sheet was deleted) and Delete. A sheet's ⋯ button shows Rename, Duplicate and Delete. Delete of a sheet and Clear history ask for confirmation first.
