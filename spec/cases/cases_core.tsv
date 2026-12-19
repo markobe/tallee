@@ -254,7 +254,8 @@ datetime	New York time		volatile
 datetime	Time in Madrid		volatile
 datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 datetime	3pm in UTC		volatile
-datetime	London time - New York time		volatile
+datetime	London time - New York time	5 h	cli-bug
+datetime	Tokyo time - London time	9 h	cli-bug
 
 # --- format ---
 format	$275 for the "Model 227"	$275	cli-bug
