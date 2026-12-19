@@ -8,4 +8,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it is the process. In short:
 - Before pushing: `cargo fmt --all`, `cargo clippy --all-targets -- -D warnings`, `cargo test`.
 - Clean-room: never decompile, disassemble or inspect Numi binaries. Running the CLI on inputs is fine.
 - No Numi branding in the app or README beyond the "inspired by Numi" credit.
-- Claude owns PRs, reviews and merging for this repo (delegated by Marko). Squash-merge once CI is green. Behavior changes to decisions Marko made need his OK.
+- Claude owns PRs, reviews and merging for this repo (delegated by Marko). One PR per change, failing-test commit first. Rebase-merge (never squash) only when the PR head and `main` are both green; there's no branch protection, so check by hand. Behavior changes to decisions Marko made need his OK.

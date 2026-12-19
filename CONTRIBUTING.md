@@ -81,8 +81,10 @@ python3 -I tools/harness/numi_diff.py --oracle /tmp/numi/numi-cli \
 
 ## Branches, commits and PRs
 
-- Branch from `main`; one topic per branch.
-- Commit messages: imperative summary under 72 characters (`Add data unit ladder up to PiB`), body says why. Reference the spec section when behavior changes.
-- Open a PR with the template filled in. CI must be green before merge: every check on the PR's head (CI, App and Android, which run the same jobs as main) has passed, and the latest commit on `main` is green too. Branch protection isn't available on this private repo's plan, so whoever merges checks this by hand; nothing merges on a red or running check.
-- PRs are squash-merged into `main`.
+- **One PR per change.** Branch from `main`, one topic per branch.
+- **Red, then green, in the history.** A behavior change has the failing test as its own commit first, then the commit that makes it pass. Commit messages: imperative summary under 72 characters (`Add data unit ladder up to PiB`), body says why. Reference the spec section when behavior changes.
+- **Bigger changes** can land in steps: first a PR that adds the new spec cases to `spec/cases/` (they fail, and stay out of `passing.txt`, so the ratchet expects them to fail), then PRs that make them pass and bless them into `passing.txt`.
+- Open a PR with the template filled in.
+- **Merge gate.** Merge only when every check on the PR's head is green (CI, App and Android, which run the same jobs as `main`) and the latest commit on `main` is green too. Nothing merges on a red or running check. Branch protection isn't available on this private repo's plan, so whoever merges checks this by hand.
+- **Rebase-merge, never squash.** Every commit of the PR lands on `main` as it is, so `main` keeps the red-then-green history. Before merging, tidy the branch so each commit is one meaningful step (fold review fixups into the commit they fix). Use "Rebase and merge".
 - Spec changes that alter behavior Marko decided on need his OK in the PR or the project thread.
