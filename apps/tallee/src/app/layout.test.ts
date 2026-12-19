@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PHONE_LANDSCAPE_QUERY, PHONE_QUERY } from './screen';
 import { displayTitle, showTitle } from './title';
 
 const root = resolve(__dirname, '../..');
@@ -33,6 +34,31 @@ describe('phone layout', () => {
     expect(activity).toContain('setOnApplyWindowInsetsListener');
     expect(activity).toContain('WindowInsetsCompat.Type.systemBars()');
     expect(read('../../.github/workflows/android.yml')).toContain('android/MainActivity.kt');
+  });
+});
+
+describe('phone screens (spec: "Phone screen layout")', () => {
+  const css = () => read('src/app/theme.css');
+  const block = (query: string) => {
+    const at = css().indexOf(`@media ${query} {`);
+    expect(at, `@media ${query}`).toBeGreaterThanOrEqual(0);
+    return css().slice(at, css().indexOf('\n}', at));
+  };
+
+  it('treats a narrow screen or a short touch screen as a phone', () => {
+    expect(PHONE_QUERY).toBe('(max-width: 720px), (pointer: coarse) and (max-height: 500px)');
+    expect(block(PHONE_QUERY)).toContain("grid-template-areas: 'topbar' 'sheet' 'keyboard' 'status'");
+    // The old width-only rule let a phone turned sideways get the desktop layout.
+    expect(css()).not.toContain('@media (max-width: 720px) {');
+  });
+
+  it('puts the keyboard beside the sheet in landscape', () => {
+    expect(PHONE_LANDSCAPE_QUERY).toBe('(pointer: coarse) and (orientation: landscape) and (max-height: 500px)');
+    const landscape = block(PHONE_LANDSCAPE_QUERY);
+    expect(landscape).toContain("'sheet keyboard'");
+    expect(landscape).toContain('clamp(340px, 45%, 480px)');
+    // The landscape rule comes after the phone rule, so it wins.
+    expect(css().indexOf(`@media ${PHONE_LANDSCAPE_QUERY}`)).toBeGreaterThan(css().indexOf(`@media ${PHONE_QUERY}`));
   });
 });
 
