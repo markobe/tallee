@@ -279,3 +279,49 @@ fn percent_as_modulo_is_a_setting() {
     // with the default, % stays a percentage (the 3 is trailing junk)
     check("10 % 3", "10 %");
 }
+
+fn at(now: i64) -> Options {
+    Options {
+        now,
+        ..Options::default()
+    }
+}
+
+const JULY_1_NOON: i64 = 1_782_907_200; // 2026-07-01 12:00 UTC
+const JAN_15_NOON: i64 = 1_768_478_400; // 2026-01-15 12:00 UTC
+
+#[track_caller]
+fn check_at(now: i64, input: &str, want: &str) {
+    assert_eq!(
+        evaluate_line(input, &at(now)).display(),
+        want,
+        "input: {input:?}"
+    );
+}
+
+#[test]
+fn places_follow_daylight_saving() {
+    check_at(JULY_1_NOON, "London time", "2026-07-01 13:00:00");
+    check_at(JULY_1_NOON, "New York time", "2026-07-01 08:00:00");
+    check_at(JULY_1_NOON, "time in Belgrade", "2026-07-01 14:00:00");
+    check_at(JAN_15_NOON, "London time", "2026-01-15 12:00:00");
+    check_at(JAN_15_NOON, "New York time", "2026-01-15 07:00:00");
+    check_at(JAN_15_NOON, "Sydney time", "2026-01-15 23:00:00");
+    check_at(JULY_1_NOON, "Sydney time", "2026-07-01 22:00:00");
+    check_at(JULY_1_NOON, "London time - New York time", "5 h");
+}
+
+#[test]
+fn abbreviations_are_fixed_offsets() {
+    check_at(JULY_1_NOON, "PST time", "2026-07-01 04:00:00");
+    check_at(JULY_1_NOON, "PDT time", "2026-07-01 05:00:00");
+    check_at(JULY_1_NOON, "CET time", "2026-07-01 13:00:00");
+}
+
+#[test]
+fn clock_times_between_places_use_todays_offsets() {
+    check_at(JULY_1_NOON, "2:30 pm New York in Berlin", "20:30");
+    check_at(JAN_15_NOON, "2:30 pm New York in Berlin", "20:30");
+    check_at(JULY_1_NOON, "2:30 pm London in New York", "09:30");
+    check_at(JULY_1_NOON, "2:30 pm HKT in Berlin", "08:30");
+}
