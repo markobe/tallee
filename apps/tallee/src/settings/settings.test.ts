@@ -41,7 +41,9 @@ describe('settings', () => {
       decimalSeparator: 'comma',
       precision: 3,
       groupThousands: true,
+      percentMeaning: 'percent',
     });
+    expect(engineOptions({ ...DEFAULT_SETTINGS, percentMeaning: 'modulo' }).percentMeaning).toBe('modulo');
   });
 });
 
