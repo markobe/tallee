@@ -71,4 +71,9 @@ fn variables_can_take_a_unit_name() {
     assert_eq!(results("K = 2\n300 K in °C\nK * 3"), ["2", "26.85 °C", "6"]);
     assert_eq!(results("B = 4\n8 b in B\nB + 1"), ["4", "1 B", "5"]);
     assert_eq!(results("m = 5\n2 m\nm * 2"), ["5", "2 m", "10"]);
+    // lowercase k is also the thousands scale; C is also coulomb/celsius
+    assert_eq!(
+        results("k = 256\n16 × k\nC = 16 × 32 × k\nF = 2\nL = 3\nF × L"),
+        ["256", "4096", "131072", "2", "3", "6"]
+    );
 }
