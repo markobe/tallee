@@ -73,12 +73,54 @@ A line that can’t be parsed shows no result rather than an error message (numi
 
 ### Settings
 
-- Precision (decimal places), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, and font size.
+- Precision (decimal places), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, font size, and the phone keyboard hand (right or left).
 - Rates refresh: fiat rates several times a day from Open Exchange Rates, crypto hourly. The app must work offline with the last cached rates.
+
+### Phone keyboard
+
+On the phone the sheet is never a system text field, so Android's own keyboard never opens, and there is no button to open it. Tallee's keyboard ("keyboard B", big keys) is the only way to type. It edits the sheet only through the editor's commands (insert text, insert a chip word, delete backward, new line, move the cursor).
+
+**Layout rule:** numbers in the centre, `+ − × ÷` on the right, other operators on the left, words and units on top, navigation at the bottom. The **keyboard hand** setting (right, the default, or left) mirrors the columns: on the left hand the `+ − × ÷` column is on the left, the other-operators column on the right, and the navigation row's groups swap ends (⌫ first, ABC last; the arrows keep their order).
+
+**Number layer**, right hand, top to bottom:
+
+| Other ops | Numbers | | | Basic ops |
+| --- | --- | --- | --- | --- |
+| `(` | 7 | 8 | 9 | `÷` |
+| `)` | 4 | 5 | 6 | `×` |
+| `%` | 1 | 2 | 3 | `−` |
+| `=` | decimal | 0 | ⏎ | `+` |
+
+Below it the navigation row: **ABC**, ◀ ▲ ▼ ▶, and a wide ⌫. The 0 key is normal width, with ⏎ next to it.
+
+Above it, two chip rows that scroll sideways:
+
+1. Functions and words: `sqrt` `round` `^` `pi` `k` `M` `div` `mod` `in` `%` `of` `off` `on` `sum` `prev`
+2. Money and units: `$` `€` `£` `EUR` `USD` `GBP` `CHF` `km` `m` `cm` `mi` `kg` `g` `lb` `h` `min` `GB` `MB`
+
+**What each key inserts:**
+
+| Key | Inserts |
+| --- | --- |
+| Digits | The digit |
+| Decimal | `.` or `,`, following the decimal separator setting; the key shows the same character |
+| `+ − × ÷` | The symbol with a space on each side (` × `) |
+| `( ) %` | The character, no spaces |
+| `=` (assign) | A word chip: `=` |
+| Word, unit and currency-code chips (`in`, `km`, `EUR`, `div`) | The word as a chip: a space before it unless the cursor is at a line start, after a space or after `(`, and one space after it |
+| Symbol chips (`$`, `€`, `£`, `%`, `^`, `k`, `M`) | The symbol, no spaces |
+| Function chips (`sqrt`, `round`) | The name and `(`, with a space before it by the chip rule and none after |
+| ⏎ | A new line at the cursor |
+| ⌫ | Deletes the selection, or the character before the cursor |
+| ◀ ▶ ▲ ▼ | Move the cursor by a character or a line |
+
+**ABC layer:** ABC switches to letters: `qwertyuiop`, `asdfghjkl`, ⇧ `zxcvbnm` ⌫, then a bottom row of **123** (back to numbers), `:` (inserts `: `, for labels), space, `"` (for inline comments) and ⏎. ⇧ capitalises the next letter only. On the left hand the bottom row is mirrored. The keyboard opens on the number layer.
+
+**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), ⏎ in the accent colour, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint). Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay.
 
 ### Platform shells (ours)
 
-- **Android:** one sheet screen with a custom keyboard row (digits, `+ − × ÷ ( ) %`, `in`) above the system keyboard, a notes list, and a home-screen widget later.
+- **Android:** one sheet screen with our own keyboard (see Phone keyboard) instead of the system keyboard, the side panel, and a home-screen widget later.
 - **Windows:** a small window with a global hotkey to show or hide it, and optionally a tray icon.
 - **Plugins:** Numi’s JavaScript extensions (`numi.addUnit`, `numi.addFunction`, `numi.setVariable`) are out of scope for the first version, but the engine keeps units and functions in tables so they can be added later.
 
