@@ -1,7 +1,7 @@
 //! Examples from `spec/spec.md`, one assertion each, so a failure names the rule
 //! it breaks. The full case corpus runs in `spec_cases.rs`.
 
-use tallee_engine::{DecimalSeparator, LineResult, Options, evaluate_line};
+use tallee_engine::{DecimalSeparator, LineKind, Options, evaluate_line};
 
 fn point() -> Options {
     Options::default()
@@ -225,8 +225,8 @@ fn labels_comments_and_quotes() {
     check("Price: $11 + $34.45", "$45.45");
     check("2 + 2 // comment", "4");
     check("$275 for the \"Model 227\"", "$275");
-    assert_eq!(evaluate_line("# Header", &point()), LineResult::Header);
-    assert_eq!(evaluate_line("// note", &point()), LineResult::Comment);
+    assert_eq!(evaluate_line("# Header", &point()).kind, LineKind::Header);
+    assert_eq!(evaluate_line("// note", &point()).kind, LineKind::Comment);
 }
 
 #[test]

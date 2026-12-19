@@ -37,7 +37,7 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
   test:
     name: unit tests (${{ matrix.os }})
@@ -51,7 +51,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # unit tests and the spec-example tests in tests/engine.rs and tests/sheet.rs
-      - run: cargo test --workspace --lib --bins --test engine --test sheet
+      - run: cargo test --workspace --lib --bins --test engine --test sheet --test api
       - run: cargo test --workspace --doc
 
   spec-cases:

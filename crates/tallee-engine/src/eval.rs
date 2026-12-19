@@ -85,9 +85,39 @@ pub fn set_css(ppi: Option<Rat>, em_px: Option<Rat>) {
     });
 }
 
-/// Size of a unit in base units. px and em follow the sheet's ppi and em.
+thread_local! {
+    /// Currency factors (USD per unit) from the rates table passed in, by unit index.
+    static RATES: RefCell<HashMap<usize, Rat>> = RefCell::new(HashMap::new());
+}
+
+/// Install a rates table (ISO code to units per USD); codes it lacks keep the
+/// built-in snapshot. `None` clears it.
+pub fn set_rates(per_usd: Option<&std::collections::BTreeMap<String, String>>) {
+    RATES.with(|r| {
+        let mut r = r.borrow_mut();
+        r.clear();
+        let t = table();
+        for (code, rate) in per_usd.into_iter().flatten() {
+            let Some(u) = t.by_code(code) else { continue };
+            let Some(x) = num::try_parse(rate) else {
+                continue;
+            };
+            if x.is_positive() {
+                r.insert(u, x.recip());
+            }
+        }
+    });
+}
+
+/// Size of a unit in base units. px and em follow the sheet's ppi and em;
+/// currencies follow the rates table.
 fn cur_factor(u: usize) -> Rat {
     let def = &table().units[u];
+    if def.code.is_some() {
+        if let Some(f) = RATES.with(|r| r.borrow().get(&u).cloned()) {
+            return f;
+        }
+    }
     match def.sym.as_str() {
         "px" | "em" => CSS.with(|c| {
             let (ppi, em) = &*c.borrow();
@@ -855,12 +885,14 @@ fn convert_to(v: Val, target: &Target, env: &Env) -> R<Val> {
 pub struct Fmt {
     pub precision: u32,
     pub dec: char,
+    /// Thousands separator for display, if grouping is on.
+    pub group: Option<char>,
 }
 
 pub fn format(v: &Val, f: &Fmt) -> String {
     match v {
         Val::Q(q) => format_q(q, f),
-        Val::Pct(p) => format!("{} %", num::fixed(p, f.precision, f.dec)),
+        Val::Pct(p) => format!("{} %", grouped(num::fixed(p, f.precision, f.dec), f)),
         Val::Date(d) => format_date(*d),
         Val::DateTime(t, off, sec) => {
             let local = t + off * 60;
@@ -901,7 +933,28 @@ fn format_number(q: &Q, f: &Fmt) -> String {
     {
         return num::sci(&q.v, f.precision, f.dec, 'E');
     }
-    num::fixed(&q.v, f.precision, f.dec)
+    grouped(num::fixed(&q.v, f.precision, f.dec), f)
+}
+
+/// Insert the thousands separator into the integer part of a fixed-point string.
+fn grouped(s: String, f: &Fmt) -> String {
+    let Some(g) = f.group else { return s };
+    let (sign, rest) = match s.strip_prefix('-') {
+        Some(r) => ("-", r),
+        None => ("", s.as_str()),
+    };
+    let (int, frac) = match rest.find(f.dec) {
+        Some(i) => (&rest[..i], &rest[i..]),
+        None => (rest, ""),
+    };
+    let mut out = String::new();
+    for (k, c) in int.chars().enumerate() {
+        if k > 0 && (int.len() - k) % 3 == 0 {
+            out.push(g);
+        }
+        out.push(c);
+    }
+    format!("{sign}{out}{frac}")
 }
 
 fn format_q(q: &Q, f: &Fmt) -> String {
@@ -949,4 +1002,35 @@ pub fn civil(days: i64) -> (i64, u32, u32) {
 fn format_date(days: i64) -> String {
     let (y, m, d) = civil(days);
     format!("{y:04}-{m:02}-{d:02}")
+}
+
+/// Kinds of raw value, mirrored by the public `ValueKind`.
+pub enum RawKind {
+    Number,
+    Percent,
+    Date,
+    DateTime,
+    Time,
+}
+
+/// The raw parts of a value: kind, exact number, unit symbol, instant.
+pub fn raw(v: &Val, now: i64) -> (RawKind, Option<String>, Option<String>, Option<i64>) {
+    let exact = |r: &Rat| num::fixed(r, 20, '.');
+    match v {
+        Val::Q(q) => {
+            let unit = if q.u.is_none() {
+                None
+            } else {
+                Some(q.u.display())
+            };
+            (RawKind::Number, Some(exact(&q.v)), unit, None)
+        }
+        Val::Pct(p) => (RawKind::Percent, Some(exact(p)), None, None),
+        Val::Date(d) => (RawKind::Date, None, None, Some(d * 86400)),
+        Val::DateTime(t, _, _) => (RawKind::DateTime, None, None, Some(*t)),
+        Val::Clock(m, _, _) => {
+            let midnight = now.div_euclid(86400) * 86400;
+            (RawKind::Time, None, None, Some(midnight + m * 60))
+        }
+    }
 }

@@ -8,9 +8,10 @@ mod eval;
 mod lexer;
 mod num;
 mod parser;
+mod spans;
 mod units;
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt;
 
 use eval::{Env, Fmt, Val};
@@ -19,6 +20,8 @@ use eval::{Env, Fmt, Val};
 ///
 /// A user setting from day one (spec: "Decimal separator"), not tied to a locale.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
 pub enum DecimalSeparator {
     /// `1.5`, with `,` as the thousands separator.
     #[default]
@@ -36,16 +39,25 @@ impl DecimalSeparator {
     }
 }
 
+/// The version of the engine-to-front-end contract in spec.md "Engine API".
+pub const API_VERSION: u32 = 1;
+
 /// Settings that change how a line is read and how its result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase", default))]
 pub struct Options {
     pub decimal_separator: DecimalSeparator,
     /// Decimal places shown in results.
     pub precision: u32,
+    /// Group thousands in results: `1,234,567.89` (`.` in comma mode).
+    pub group_thousands: bool,
     /// The current time as Unix seconds. The engine never reads the clock itself.
     pub now: i64,
     /// The local time zone's offset from UTC, in minutes.
     pub utc_offset_minutes: i64,
+    /// Currency rates; `None` uses the built-in snapshot.
+    pub rates: Option<Rates>,
 }
 
 impl Default for Options {
@@ -53,14 +65,29 @@ impl Default for Options {
         Self {
             decimal_separator: DecimalSeparator::Point,
             precision: 2,
+            group_thousands: false,
             now: 0,
             utc_offset_minutes: 0,
+            rates: None,
         }
     }
 }
 
+/// A currency rates table, fetched and cached by the app.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
+pub struct Rates {
+    /// Unix seconds when the rates were fetched.
+    pub as_of: i64,
+    /// ISO code to units per 1 USD, as a decimal string (`"EUR"` to `"0.9359"`).
+    pub per_usd: BTreeMap<String, String>,
+}
+
 /// Why a line has no value.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
 pub enum EvalError {
     /// The line could not be read as an expression.
     Syntax,
@@ -80,75 +107,184 @@ impl fmt::Display for EvalError {
 
 impl std::error::Error for EvalError {}
 
-/// The result of one line of a sheet.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum LineResult {
-    /// Blank line: no result shown.
+/// What kind of line this is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum LineKind {
+    /// Blank line: no result shown; ends a block for `sum`.
     Empty,
     /// A `#` header line.
     Header,
     /// A `//` comment line.
     Comment,
-    /// A value, already formatted for display (for example `2500.5 km`).
-    Value(String),
-    /// The line could not be evaluated.
-    Error(EvalError),
+    /// A line with a value.
+    Value,
+    /// A line that could not be evaluated; the app shows nothing.
+    Error,
+}
+
+/// What kind of value a line produced.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum ValueKind {
+    Number,
+    Percent,
+    Date,
+    DateTime,
+    Time,
+}
+
+/// The raw result of a line, for copying, history and the app's own formatting.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
+pub struct Value {
+    pub kind: ValueKind,
+    /// Exact decimal with `.` as the mark and no grouping (`"1234.5"`); repeating
+    /// decimals are cut at 20 places.
+    pub number: Option<String>,
+    /// Display symbol of the unit (`"km/h"`, `"€"`, `"°C"`); `None` for plain numbers.
+    pub unit: Option<String>,
+    /// For dates and times: the instant as Unix seconds (a date is its midnight UTC).
+    pub unix: Option<i64>,
+}
+
+/// What a stretch of the line's text is, for syntax colouring.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum SpanKind {
+    Number,
+    Unit,
+    Currency,
+    Operator,
+    Keyword,
+    Function,
+    Constant,
+    Variable,
+    Label,
+    Comment,
+    Header,
+    Quoted,
+    Unknown,
+}
+
+/// A coloured stretch of a line, in UTF-16 code units from the start of the line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub struct Span {
+    pub start: u32,
+    pub end: u32,
+    pub kind: SpanKind,
+}
+
+/// The result of one line of a sheet.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "camelCase"))]
+pub struct LineResult {
+    pub kind: LineKind,
+    /// What the results column shows; empty unless `kind` is `Value`.
+    pub display: String,
+    /// Set only when `kind` is `Error`.
+    pub error: Option<EvalError>,
+    /// The raw value, when `kind` is `Value`.
+    pub value: Option<Value>,
+    /// Syntax colouring for the line's text.
+    pub spans: Vec<Span>,
 }
 
 impl LineResult {
+    fn of_kind(kind: LineKind) -> Self {
+        LineResult {
+            kind,
+            display: String::new(),
+            error: None,
+            value: None,
+            spans: Vec::new(),
+        }
+    }
+
+    fn error(e: EvalError) -> Self {
+        LineResult {
+            error: Some(e),
+            ..Self::of_kind(LineKind::Error)
+        }
+    }
+
     /// The text shown in the results column, matching the reference CLI's output
     /// (`error` for a line with no value).
     pub fn display(&self) -> &str {
-        match self {
-            LineResult::Empty | LineResult::Header | LineResult::Comment => "",
-            LineResult::Value(s) => s,
-            LineResult::Error(_) => "error",
+        match self.kind {
+            LineKind::Error => "error",
+            _ => &self.display,
         }
     }
 }
 
 enum Prepared {
     Empty,
-    Header,
-    Comment,
-    Expr(String),
+    Header(Vec<(usize, usize, SpanKind)>),
+    Comment(Vec<(usize, usize, SpanKind)>),
+    /// The expression text, with the same char positions as the line: labels,
+    /// quoted text and comments are blanked out. Plus the spans for those parts.
+    Expr(String, Vec<(usize, usize, SpanKind)>),
 }
 
-/// Drop headers, comments, quoted text and labels (spec: "Line types").
+/// Find headers, comments, quoted text and labels (spec: "Line types").
 fn prepare(text: &str) -> Prepared {
-    let t = text.trim();
-    if t.is_empty() {
+    let cs: Vec<char> = text.chars().collect();
+    let first = cs.iter().position(|c| !c.is_whitespace());
+    let Some(first) = first else {
         return Prepared::Empty;
+    };
+    let last = cs.iter().rposition(|c| !c.is_whitespace()).unwrap() + 1;
+    let starts = |p: &str| cs[first..].iter().collect::<String>().starts_with(p);
+    if starts("#") {
+        return Prepared::Header(vec![(first, last, SpanKind::Header)]);
     }
-    if t.starts_with('#') {
-        return Prepared::Header;
+    if starts("//") {
+        return Prepared::Comment(vec![(first, last, SpanKind::Comment)]);
     }
-    if t.starts_with("//") {
-        return Prepared::Comment;
-    }
-    let mut s = String::new();
-    let mut in_quote = false;
-    for c in t.chars() {
+    let mut out = cs.clone();
+    let mut spans = Vec::new();
+    // quoted text
+    let mut i = 0;
+    let mut end = cs.len();
+    while i < end {
+        let c = cs[i];
         if c == '"' || c == '“' || c == '”' {
-            in_quote = !in_quote;
+            let close = (i + 1..cs.len()).find(|&k| matches!(cs[k], '"' | '“' | '”'));
+            let stop = close.map_or(cs.len(), |k| k + 1);
+            for o in out.iter_mut().take(stop).skip(i) {
+                *o = ' ';
+            }
+            spans.push((i, stop.min(last), SpanKind::Quoted));
+            i = stop;
             continue;
         }
-        if !in_quote {
-            s.push(c);
+        if c == '/' && cs.get(i + 1) == Some(&'/') {
+            for o in out.iter_mut().skip(i) {
+                *o = ' ';
+            }
+            spans.push((i, last, SpanKind::Comment));
+            end = i;
+            break;
         }
-    }
-    if let Some(i) = s.find("//") {
-        s.truncate(i);
+        i += 1;
     }
     // label: text before a ':' that is not followed by a digit (2:30 is a time)
-    let chars: Vec<char> = s.chars().collect();
-    if let Some(i) = chars.iter().position(|c| *c == ':') {
-        let next_digit = chars.get(i + 1).is_some_and(|c| c.is_ascii_digit());
-        if !next_digit {
-            s = chars[i + 1..].iter().collect();
+    if let Some(k) = (0..end).find(|&k| out[k] == ':') {
+        if !out.get(k + 1).is_some_and(|c| c.is_ascii_digit()) {
+            for o in out.iter_mut().take(k + 1) {
+                *o = ' ';
+            }
+            spans.push((first, k + 1, SpanKind::Label));
         }
     }
-    Prepared::Expr(s)
+    Prepared::Expr(out.into_iter().collect(), spans)
 }
 
 struct Sheet {
@@ -158,26 +294,46 @@ struct Sheet {
 }
 
 fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
-    let src = match prepare(text) {
+    let (src, mut ranges) = match prepare(text) {
         Prepared::Empty => {
             sheet.block.clear();
-            return LineResult::Empty;
+            return LineResult::of_kind(LineKind::Empty);
         }
-        Prepared::Header => return LineResult::Header,
-        Prepared::Comment => return LineResult::Comment,
-        Prepared::Expr(s) => s,
+        Prepared::Header(r) => {
+            return LineResult {
+                spans: spans::to_utf16(text, r),
+                ..LineResult::of_kind(LineKind::Header)
+            };
+        }
+        Prepared::Comment(r) => {
+            return LineResult {
+                spans: spans::to_utf16(text, r),
+                ..LineResult::of_kind(LineKind::Comment)
+            };
+        }
+        Prepared::Expr(s, r) => (s, r),
     };
-    let Ok(toks) = lexer::lex(&src, options.decimal_separator.mark()) else {
-        return LineResult::Error(EvalError::Syntax);
+    let with_spans = |r: LineResult, ranges: Vec<(usize, usize, SpanKind)>| LineResult {
+        spans: spans::to_utf16(text, ranges),
+        ..r
     };
+    let Ok(spanned) = lexer::lex_spanned(&src, options.decimal_separator.mark()) else {
+        return with_spans(LineResult::error(EvalError::Syntax), ranges);
+    };
+    let toks: Vec<lexer::Tok> = spanned.iter().map(|(t, _, _)| t.clone()).collect();
+    {
+        let vars = &sheet.vars;
+        let is_var = |n: &str| vars.contains_key(n);
+        ranges.extend(spans::classify(&spanned, &is_var));
+    }
     if toks.is_empty() {
-        return LineResult::Empty;
+        return with_spans(LineResult::of_kind(LineKind::Empty), ranges);
     }
     let vars = &sheet.vars;
     let has_var = |n: &str| vars.contains_key(n);
     let mut p = parser::Parser::new(&toks, &has_var);
     let Ok(expr) = p.parse_line() else {
-        return LineResult::Error(EvalError::Syntax);
+        return with_spans(LineResult::error(EvalError::Syntax), ranges);
     };
     let env = Env {
         vars: &sheet.vars,
@@ -187,7 +343,7 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         local_offset: options.utc_offset_minutes,
     };
     let Ok(val) = eval::eval(&expr, &env) else {
-        return LineResult::Error(EvalError::Math);
+        return with_spans(LineResult::error(EvalError::Math), ranges);
     };
     if let parser::Expr::Assign(name, _) = &expr {
         match name.as_str() {
@@ -201,11 +357,16 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
         }
         sheet.vars.insert(name.clone(), val.clone());
     }
+    let mark = options.decimal_separator.mark();
     let f = Fmt {
         precision: options.precision,
-        dec: options.decimal_separator.mark(),
+        dec: mark,
+        group: options
+            .group_thousands
+            .then_some(if mark == '.' { ',' } else { '.' }),
     };
     let shown = eval::format(&val, &f);
+    let value = raw_value(&val, options);
     sheet.prev = Some(val.clone());
     // aggregate lines don't feed later sums (spec: "Sheet context")
     let aggregate = matches!(
@@ -215,12 +376,41 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
     if !aggregate {
         sheet.block.push(val);
     }
-    LineResult::Value(shown)
+    with_spans(
+        LineResult {
+            display: shown,
+            value: Some(value),
+            ..LineResult::of_kind(LineKind::Value)
+        },
+        ranges,
+    )
+}
+
+fn raw_value(v: &Val, options: &Options) -> Value {
+    let (kind, number, unit, unix) = eval::raw(v, options.now);
+    Value {
+        kind: match kind {
+            eval::RawKind::Number => ValueKind::Number,
+            eval::RawKind::Percent => ValueKind::Percent,
+            eval::RawKind::Date => ValueKind::Date,
+            eval::RawKind::DateTime => ValueKind::DateTime,
+            eval::RawKind::Time => ValueKind::Time,
+        },
+        number,
+        unit,
+        unix,
+    }
+}
+
+/// Start of an evaluation: reset per-sheet settings and install the rates.
+fn begin(options: &Options) {
+    eval::set_css(None, None);
+    eval::set_rates(options.rates.as_ref().map(|r| &r.per_usd));
 }
 
 /// Evaluate a single line on its own, with no sheet context.
 pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
-    eval::set_css(None, None);
+    begin(options);
     let mut sheet = Sheet {
         vars: HashMap::new(),
         prev: None,
@@ -232,7 +422,7 @@ pub fn evaluate_line(text: &str, options: &Options) -> LineResult {
 /// Evaluate a whole sheet, one result per line. Later lines see variables,
 /// `prev` and `sum` from the lines above (spec: "Sheet context").
 pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult> {
-    eval::set_css(None, None);
+    begin(options);
     let mut sheet = Sheet {
         vars: HashMap::new(),
         prev: None,
@@ -249,7 +439,10 @@ mod tests {
 
     #[test]
     fn blank_line_is_empty() {
-        assert_eq!(evaluate_line("   ", &Options::default()), LineResult::Empty);
+        assert_eq!(
+            evaluate_line("   ", &Options::default()).kind,
+            LineKind::Empty
+        );
     }
 
     #[test]
@@ -264,18 +457,18 @@ mod tests {
     fn errors_display_as_error() {
         assert_eq!(evaluate_line("1/0", &Options::default()).display(), "error");
         assert_eq!(
-            evaluate_line("1/0", &Options::default()),
-            LineResult::Error(EvalError::Math)
+            evaluate_line("1/0", &Options::default()).error,
+            Some(EvalError::Math)
         );
         assert_eq!(
-            evaluate_line("(2+3", &Options::default()),
-            LineResult::Error(EvalError::Syntax)
+            evaluate_line("(2+3", &Options::default()).error,
+            Some(EvalError::Syntax)
         );
     }
 
     #[test]
     fn labels_are_dropped_but_clock_times_are_not() {
-        assert!(matches!(prepare("Rent: 5"), Prepared::Expr(s) if s.trim() == "5"));
-        assert!(matches!(prepare("2:30 pm"), Prepared::Expr(s) if s == "2:30 pm"));
+        assert!(matches!(prepare("Rent: 5"), Prepared::Expr(s, _) if s.trim() == "5"));
+        assert!(matches!(prepare("2:30 pm"), Prepared::Expr(s, _) if s == "2:30 pm"));
     }
 }

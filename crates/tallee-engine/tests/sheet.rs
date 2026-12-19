@@ -1,7 +1,7 @@
 //! Sheet context from `spec/spec.md` ("Sheet context (multi-line)"): variables,
 //! `prev`, `sum`/`total` and `average`/`avg` across lines.
 
-use tallee_engine::{LineResult, Options, evaluate_sheet};
+use tallee_engine::{LineKind, Options, evaluate_sheet};
 
 fn results(sheet: &str) -> Vec<String> {
     evaluate_sheet(sheet, &Options::default())
@@ -44,8 +44,8 @@ fn sum_and_average_stop_at_an_empty_line() {
 fn headers_and_comments_do_not_count() {
     let sheet = "# Groceries\n$3\n// on sale\n$4\nsum";
     let r = evaluate_sheet(sheet, &Options::default());
-    assert_eq!(r[0], LineResult::Header);
-    assert_eq!(r[2], LineResult::Comment);
+    assert_eq!(r[0].kind, LineKind::Header);
+    assert_eq!(r[2].kind, LineKind::Comment);
     assert_eq!(r[4].display(), "$7");
 }
 
