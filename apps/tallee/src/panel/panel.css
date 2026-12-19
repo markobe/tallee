@@ -1,0 +1,238 @@
+/* Track 3: the side panel. Colours come from the theme (src/app/theme.css). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 12px;
+  background: #101217;
+  font-family: var(--font-ui);
+  overflow: hidden;
+}
+.panel button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.panel-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.panel .tabs {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg-sheet);
+}
+.panel .tab {
+  flex: 1;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 600;
+}
+.panel .tab.on {
+  background: var(--line-strong);
+  color: #f4f1ea;
+}
+.panel .close {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 18px;
+}
+.panel .search {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-results);
+  color: var(--text);
+  font: 13px var(--font-ui);
+}
+.panel .search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.panel .list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.panel .item {
+  border-radius: 8px;
+  background: var(--bg-sheet);
+  overflow: hidden;
+}
+.panel .row {
+  display: flex;
+}
+.panel .open,
+.panel .use {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 4px 9px 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+.panel .title {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.panel .last {
+  font: 12px var(--font-sheet);
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.panel .last:empty::before {
+  content: 'empty';
+  color: var(--text-faint);
+}
+.panel .line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font: 13px var(--font-sheet);
+}
+.panel .expr {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.panel .result {
+  color: var(--result);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.panel .meta {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.panel .more {
+  width: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 16px;
+}
+.panel .menu,
+.panel .confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 8px 8px;
+}
+.panel .menu button,
+.panel .confirm button {
+  flex: 1;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: var(--line-strong);
+  color: #f4f1ea;
+  font-size: 12px;
+  font-weight: 600;
+}
+.panel .confirm span {
+  flex-basis: 100%;
+  padding: 4px 2px;
+  font-size: 13px;
+}
+.panel button.danger {
+  color: #ff9b8f;
+}
+.panel .rename {
+  width: calc(100% - 16px);
+  margin: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg-results);
+  color: var(--text);
+  font: 14px var(--font-ui);
+}
+.panel .history-day {
+  margin: 10px 4px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.panel .empty {
+  margin: 8px 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-dim);
+}
+.panel .footer:empty {
+  display: none;
+}
+.panel .footer > button {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.panel .new-sheet {
+  border: 1px dashed #3a3f4c;
+  background: transparent;
+}
+.panel .clear-history {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text-dim);
+}
+.panel .footer .confirm {
+  padding: 0;
+}
+
+/* Phone: a full-height sheet over the editor, opened from ☰ or the clock. */
+@media (max-width: 720px) {
+  .shell-panel:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+  }
+  .panel .close {
+    display: block;
+  }
+  .panel .open,
+  .panel .use {
+    padding-block: 12px;
+  }
+  .panel .footer > button {
+    height: 44px;
+  }
+}
+.panel .sheet-item[aria-current='page'] {
+  background: var(--line);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
