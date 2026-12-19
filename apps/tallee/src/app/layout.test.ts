@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { displayTitle } from './title';
+
+const root = resolve(__dirname, '../..');
+const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
+
+describe('phone layout', () => {
+  it('blocks pinch-zoom: the sheet is an app screen, not a page', () => {
+    const viewport = /<meta name="viewport" content="([^"]+)"/.exec(read('index.html'))![1];
+    expect(viewport).toContain('maximum-scale=1');
+    expect(viewport).toContain('user-scalable=no');
+    expect(read('src/app/theme.css')).toMatch(/touch-action:\s*manipulation/);
+  });
+
+  it('keeps the shell inside the safe area', () => {
+    const css = read('src/app/theme.css');
+    for (const side of ['top', 'bottom', 'left', 'right']) {
+      expect(css).toContain(`env(safe-area-inset-${side}`);
+    }
+  });
+
+  it('lays the Android window out inside the system bars', () => {
+    const activity = read('android/MainActivity.kt');
+    expect(activity).toContain('setOnApplyWindowInsetsListener');
+    expect(activity).toContain('WindowInsetsCompat.Type.systemBars()');
+    expect(read('../../.github/workflows/android.yml')).toContain('android/MainActivity.kt');
+  });
+});
+
+describe('displayTitle', () => {
+  it('drops the header mark and trims', () => {
+    expect(displayTitle('# Welcome to Tallee')).toBe('Welcome to Tallee');
+    expect(displayTitle('## Rent  ')).toBe('Rent');
+    expect(displayTitle('Budget')).toBe('Budget');
+    expect(displayTitle('')).toBe('Tallee');
+    expect(displayTitle('#')).toBe('Tallee');
+  });
+});
