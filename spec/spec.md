@@ -74,7 +74,7 @@ A line that can’t be parsed shows no result rather than an error message (numi
 ### Settings
 
 - Precision (decimal places), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, font size, and the phone keyboard hand (right or left).
-- Rates refresh: fiat rates several times a day from Open Exchange Rates, crypto hourly. The app must work offline with the last cached rates.
+- Rates refresh: see Currency. The app must work offline with the last cached rates.
 
 ### Phone keyboard
 
@@ -279,7 +279,11 @@ All 72 cases for this are in cases\_compound.tsv.
 ### Currency
 
 - ISO 4217 codes (`USD`, `CAD`), symbols (`$`, `€`, `£`, `¥`, `₽`) and common names (`dollars`, `euro`, `roubles`, `yen`), plus cryptocurrencies (`BTC`).
-- Rates come from a provider fed by Open Exchange Rates, refreshed several times a day, crypto hourly. The engine takes a rates table as input so it never fetches anything itself; the app fetches and caches.
+- The engine takes a rates table as input (`Options.rates`) and never fetches anything itself; the app fetches, caches and passes the table in.
+- Sources need no API key, so the open-source app ships without secrets: fiat from ExchangeRate-API's open endpoint (`https://open.er-api.com/v6/latest/USD`, updated daily, attribution required: "Rates by Exchange Rate API" in Settings) and crypto from Coinbase (`https://api.coinbase.com/v2/exchange-rates?currency=USD`, live). Both give units per 1 USD, the table's format. Only crypto codes the engine knows (`BTC`, `ETH`) are taken from Coinbase; fiat comes from ExchangeRate-API.
+- When: at app start, and when the app comes back to the foreground, if the cached table is older than 1 hour; and on `refresh_rates`. A failed fetch keeps the previous table. The cache is one file, `rates.json` (`{ asOf, perUsd }`), in the app's data folder.
+- `rates_status` reports `live` after a successful fetch in this run, `cache` when the table came from `rates.json`, and `builtin` when there is neither. `asOf` is when the table was fetched.
+- The rates code lives in `crates/tallee-rates`: parsing, merging and the cache file are plain functions with tests; the HTTP fetch is behind its `fetch` feature, which the app enables.
 - Mixed currencies convert to the last operand’s currency: `$30 CAD + 5 USD - 7EUR` is in euros.
 
 ### Dates and time
