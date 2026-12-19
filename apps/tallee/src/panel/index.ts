@@ -1,8 +1,26 @@
+import { invoke } from '@tauri-apps/api/core';
 import type { EditorCommands } from '../editor';
+import { isTauri } from '../engine-bridge';
+import { type Disk, KeyValueDisk, localStorageKeyValue, TauriDisk } from './disk';
+import { FileHistoryStore, FileSheetStore } from './file-stores';
 import type { HistoryStore, SheetStore } from './types';
 
 export * from './types';
 export { MemoryHistoryStore, MemorySheetStore } from './memory-stores';
+export { FileHistoryStore, FileSheetStore } from './file-stores';
+export { type Disk, KeyValueDisk, MemoryDisk, TauriDisk } from './disk';
+
+function defaultDisk(): Disk {
+  return isTauri() ? new TauriDisk(invoke) : new KeyValueDisk(localStorageKeyValue());
+}
+
+/**
+ * The on-device stores: files in the app's data folder inside the app,
+ * localStorage in the browser dev build.
+ */
+export function createStores(disk: Disk = defaultDisk()): { sheets: SheetStore; history: HistoryStore } {
+  return { sheets: new FileSheetStore(disk), history: new FileHistoryStore(disk) };
+}
 
 export interface PanelDeps {
   sheets: SheetStore;
