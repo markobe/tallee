@@ -428,6 +428,14 @@ pub fn binop(op: &str, a: Val, b: Val) -> R<Val> {
                 sec,
             ))
         }
+        // wall-clock difference in hours (spec: Dates and time)
+        ("-", DateTime(t1, o1, _), DateTime(t2, o2, _)) => {
+            let secs = (t1 + o1 * 60) - (t2 + o2 * 60);
+            Ok(Q(q_of(
+                Rat::new(secs.into(), 3600.into()),
+                UnitExpr::one(table().by_sym("h").unwrap()),
+            )))
+        }
         ("-", Date(a), Date(b)) => Ok(Q(q_of(
             num::int(a - b),
             UnitExpr::one(table().by_sym("day").unwrap()),

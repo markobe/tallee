@@ -593,6 +593,10 @@ point	2:30 pm HKT in Berlin
 comma	2:30 pm HKT in Berlin
 point	3pm in UTC
 comma	3pm in UTC
+point	London time - New York time
+comma	London time - New York time
+point	Tokyo time - London time
+comma	Tokyo time - London time
 point	$275 for the "Model 227"
 comma	$275 for the "Model 227"
 point	Price: $11 + $34.45

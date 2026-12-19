@@ -287,7 +287,7 @@ All 72 cases for this are in cases\_compound.tsv.
 ### Dates and time
 
 - `today`, `tomorrow`, `yesterday` give dates (`2026-12-17`); `now` and `time` give date and time (`2026-12-17 07:38:43`).
-- Dates plus or minus durations: `today + 3 days`. Date minus date gives a duration.
+- Dates plus or minus durations: `today + 3 days`. Date minus date gives a duration. Two times minus each other give the difference between their wall clocks in hours (Marko, 2026-12-19): `London time - New York time` is 5 h.
 - Time zones: a place or zone before or after `time` (`PST time`, `New York time`, `Time in Madrid`), and conversions like `2:30 pm HKT in Berlin`. The engine takes the current time and a time-zone database as inputs.
 - `fromunix(1446587186)` gives a date and time in UTC. The app formats dates by locale (the Mac shows 3. 11. 2015., 21:46); the test CLI prints 2015-11-03 21:46.
 

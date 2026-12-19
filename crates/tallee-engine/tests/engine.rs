@@ -237,3 +237,9 @@ fn decimal_comma_mode() {
     check_comma("1/3", "0,33");
     assert_eq!(evaluate_line("1.5 + 1", &comma()).display(), "error");
 }
+
+#[test]
+fn time_minus_time_is_hours() {
+    check("London time - New York time", "5 h");
+    check("Tokyo time - London time", "9 h");
+}

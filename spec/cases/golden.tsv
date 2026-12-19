@@ -541,8 +541,8 @@ point	speed	60 mph in km/h	96.56 km/h	addition,cli-bug
 comma	speed	60 mph in km/h	96,56 km/h	addition,cli-bug
 point	speed	10 m/s in km/h	36 km/h	addition,cli-bug
 comma	speed	10 m/s in km/h	36 km/h	addition,cli-bug
-point	currency	$30 in Euro	€ 28.08	volatile
-comma	currency	$30 in Euro	€ 28,08	volatile
+point	currency	$30 in Euro	€ 28.11	volatile
+comma	currency	$30 in Euro	€ 28,11	volatile
 point	currency	$30 in EUR	€ 28.08	volatile
 comma	currency	$30 in EUR	€ 28,08	volatile
 point	currency	$30 CAD + 5 USD - 7EUR	€ 17.13	volatile
@@ -571,10 +571,10 @@ point	currency	$10 / 2	$5	volatile
 comma	currency	$10 / 2	$5	volatile
 point	datetime	today	2026-12-19	volatile
 comma	datetime	today	2026-12-19	volatile
-point	datetime	now	2026-12-19 09:56:44	volatile
-comma	datetime	now	2026-12-19 09:56:44	volatile
-point	datetime	time	2026-12-19 09:56:44	volatile
-comma	datetime	time	2026-12-19 09:56:44	volatile
+point	datetime	now	2026-12-19 11:00:35	volatile
+comma	datetime	now	2026-12-19 11:00:35	volatile
+point	datetime	time	2026-12-19 11:00:35	volatile
+comma	datetime	time	2026-12-19 11:00:35	volatile
 point	datetime	today + 3 days	2026-12-22	volatile
 comma	datetime	today + 3 days	2026-12-22	volatile
 point	datetime	today + 1 week	2026-12-26	volatile
@@ -583,18 +583,20 @@ point	datetime	tomorrow	2026-12-20	volatile
 comma	datetime	tomorrow	2026-12-20	volatile
 point	datetime	yesterday	2026-12-18	volatile
 comma	datetime	yesterday	2026-12-18	volatile
-point	datetime	PST time	2026-12-19 09:56:43	volatile
-comma	datetime	PST time	2026-12-19 09:56:43	volatile
-point	datetime	New York time	2026-12-19 09:56:43	volatile
-comma	datetime	New York time	2026-12-19 09:56:43	volatile
-point	datetime	Time in Madrid	2026-12-19 09:56:43	volatile
-comma	datetime	Time in Madrid	2026-12-19 09:56:43	volatile
+point	datetime	PST time	2026-12-19 11:00:34	volatile
+comma	datetime	PST time	2026-12-19 11:00:34	volatile
+point	datetime	New York time	2026-12-19 11:00:34	volatile
+comma	datetime	New York time	2026-12-19 11:00:34	volatile
+point	datetime	Time in Madrid	2026-12-19 11:00:34	volatile
+comma	datetime	Time in Madrid	2026-12-19 11:00:34	volatile
 point	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 comma	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 point	datetime	3pm in UTC	error	volatile
 comma	datetime	3pm in UTC	error	volatile
-point	datetime	London time - New York time	2026-12-19 09:56:43	volatile
-comma	datetime	London time - New York time	2026-12-19 09:56:43	volatile
+point	datetime	London time - New York time	5 h	cli-bug
+comma	datetime	London time - New York time	5 h	cli-bug
+point	datetime	Tokyo time - London time	9 h	cli-bug
+comma	datetime	Tokyo time - London time	9 h	cli-bug
 point	format	$275 for the "Model 227"	$275	cli-bug
 comma	format	$275 for the "Model 227"	$275	cli-bug
 point	format	Price: $11 + $34.45	$45.45	
@@ -5951,26 +5953,26 @@ point	datetime	yesterday + 132 week	2029-06-29	volatile
 comma	datetime	yesterday + 132 week	2029-06-29	volatile
 point	datetime	yesterday + 233 week	2031-06-06	volatile
 comma	datetime	yesterday + 233 week	2031-06-06	volatile
-point	datetime	time in PST	2026-12-19 09:56:44	volatile
-comma	datetime	time in PST	2026-12-19 09:56:44	volatile
-point	datetime	time in New York	2026-12-19 09:56:44	volatile
-comma	datetime	time in New York	2026-12-19 09:56:44	volatile
-point	datetime	London time	2026-12-19 09:56:43	volatile
-comma	datetime	London time	2026-12-19 09:56:43	volatile
-point	datetime	time in London	2026-12-19 09:56:44	volatile
-comma	datetime	time in London	2026-12-19 09:56:44	volatile
-point	datetime	Tokyo time	2026-12-19 09:56:43	volatile
-comma	datetime	Tokyo time	2026-12-19 09:56:43	volatile
-point	datetime	time in Tokyo	2026-12-19 09:56:44	volatile
-comma	datetime	time in Tokyo	2026-12-19 09:56:44	volatile
-point	datetime	Belgrade time	2026-12-19 09:56:43	volatile
-comma	datetime	Belgrade time	2026-12-19 09:56:43	volatile
-point	datetime	time in Belgrade	2026-12-19 09:56:44	volatile
-comma	datetime	time in Belgrade	2026-12-19 09:56:44	volatile
-point	datetime	UTC time	2026-12-19 09:56:43	volatile
-comma	datetime	UTC time	2026-12-19 09:56:43	volatile
-point	datetime	time in UTC	2026-12-19 09:56:44	volatile
-comma	datetime	time in UTC	2026-12-19 09:56:44	volatile
+point	datetime	time in PST	2026-12-19 11:00:35	volatile
+comma	datetime	time in PST	2026-12-19 11:00:35	volatile
+point	datetime	time in New York	2026-12-19 11:00:35	volatile
+comma	datetime	time in New York	2026-12-19 11:00:35	volatile
+point	datetime	London time	2026-12-19 11:00:34	volatile
+comma	datetime	London time	2026-12-19 11:00:34	volatile
+point	datetime	time in London	2026-12-19 11:00:35	volatile
+comma	datetime	time in London	2026-12-19 11:00:35	volatile
+point	datetime	Tokyo time	2026-12-19 11:00:34	volatile
+comma	datetime	Tokyo time	2026-12-19 11:00:34	volatile
+point	datetime	time in Tokyo	2026-12-19 11:00:35	volatile
+comma	datetime	time in Tokyo	2026-12-19 11:00:35	volatile
+point	datetime	Belgrade time	2026-12-19 11:00:34	volatile
+comma	datetime	Belgrade time	2026-12-19 11:00:34	volatile
+point	datetime	time in Belgrade	2026-12-19 11:00:35	volatile
+comma	datetime	time in Belgrade	2026-12-19 11:00:35	volatile
+point	datetime	UTC time	2026-12-19 11:00:34	volatile
+comma	datetime	UTC time	2026-12-19 11:00:34	volatile
+point	datetime	time in UTC	2026-12-19 11:00:35	volatile
+comma	datetime	time in UTC	2026-12-19 11:00:35	volatile
 point	format	274 * 6 // note	1644	
 comma	format	274 * 6 // note	1644	
 point	format	Total cost: $83 + $229	$312	
