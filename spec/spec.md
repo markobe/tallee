@@ -82,20 +82,21 @@ A line that can’t be parsed shows no result rather than an error message (numi
 
 ### Phone keyboard
 
-On the phone the sheet is never a system text field, so Android's own keyboard never opens, and there is no button to open it. Tallee's keyboard ("keyboard B", big keys) is the only way to type. It edits the sheet only through the editor's commands (insert text, insert a chip word, delete backward, new line, move the cursor).
+On the phone the sheet is never a system text field, so Android's own keyboard never opens, and there is no button to open it. Tallee's keyboard ("keyboard D", chosen by Marko on 2026-12-19 from the [keyboard ideas canvas](https://claude.ai/artifact/HqA1bGab79ZPY32gY8m6zG)) is the only way to type. It edits the sheet only through the editor's commands (insert text, insert a chip word, delete backward, new line, move the cursor).
 
-**Layout rule:** numbers in the centre, `+ − × ÷` on the right, other operators on the left, words and units on top, navigation at the bottom. The **keyboard hand** setting (right, the default, or left) mirrors the columns: on the left hand the `+ − × ÷` column is on the left, the other-operators column on the right, and the navigation row's groups swap ends (⌫ first, ABC last; the arrows keep their order).
+**Layout:** the Android (Pixel) calculator's grid of round keys, four columns by five rows, plus one extra column on the left, with two chip rows of words and units on top. Pixel's bottom row stays where Pixel has it: `0`, decimal, ⌫, and ⏎ in the corner where Pixel has `=`. Cursor keys are only ◀ and ▶; you change lines by tapping the sheet. The **keyboard hand** setting (right, the default, or left) swaps the first and last columns: on the left hand the `/ × − +` ⏎ column is on the left and the extra column on the right.
 
 **Number layer**, right hand, top to bottom:
 
-| Other ops | Numbers | | | Basic ops |
+| Extra | | | | Basic ops |
 | --- | --- | --- | --- | --- |
-| `(` | 7 | 8 | 9 | `÷` |
-| `)` | 4 | 5 | 6 | `×` |
-| `%` | 1 | 2 | 3 | `−` |
-| `=` | decimal | 0 | ⏎ | `+` |
+| **ABC** | `(` | `)` | `%` | `/` |
+| `^` | 7 | 8 | 9 | `×` |
+| `=` | 4 | 5 | 6 | `−` |
+| ◀ | 1 | 2 | 3 | `+` |
+| ▶ | 0 | decimal | ⌫ | ⏎ |
 
-Below it the navigation row: **ABC**, ◀ ▲ ▼ ▶, and a wide ⌫. The 0 key is normal width, with ⏎ next to it.
+All 25 keys are the same size.
 
 Above it, two chip rows that scroll sideways:
 
@@ -108,21 +109,21 @@ Above it, two chip rows that scroll sideways:
 | --- | --- |
 | Digits | The digit |
 | Decimal | `.` or `,`, following the decimal separator setting; the key shows the same character |
-| `+ − × ÷` | The symbol with a space on each side (` × `) |
-| `( ) %` | The character, no spaces |
+| `/ × − +` | The symbol with a space on each side (` × `). Division shows and types `/` (Marko's choice); the engine also reads `÷`. |
+| `( ) % ^` | The character, no spaces |
 | `=` (assign) | A word chip: `=` |
 | Word, unit and currency-code chips (`in`, `km`, `EUR`, `div`) | The word as a chip: a space before it unless the cursor is at a line start, after a space or after `(`, and one space after it |
 | Symbol chips (`$`, `€`, `£`, `%`, `^`, `k`, `M`) | The symbol, no spaces |
 | Function chips (`sqrt`, `round`) | The name and `(`, with a space before it by the chip rule and none after |
 | ⏎ | A new line at the cursor |
 | ⌫ | Deletes the selection, or the character before the cursor. Holding it keeps deleting, like the standard Android keyboard: one delete on press, then after 400 ms a delete every 100 ms, speeding up to every 40 ms after 10 repeats, until the finger lifts. Same on both layers. |
-| ◀ ▶ ▲ ▼ | Move the cursor by a character or a line |
+| ◀ ▶ | Move the cursor one character left or right |
 
 **ABC layer:** ABC switches to letters: `qwertyuiop`, `asdfghjkl`, ⇧ `zxcvbnm` ⌫, then a bottom row of **123** (back to numbers), `:` (inserts `: `, for labels), space, `=` (assign, a word chip like the number layer's `=`), `"` (for inline comments) and ⏎. `=` always sits right next to space, on the operator side: right of space on the right hand, left of it on the left hand. ⇧ capitalises the next letter only. On the left hand the bottom row is mirrored.
 
 **Space bar as a cursor pad** (ABC layer), like the standard Android keyboard: sliding a finger sideways along space moves the cursor one character per 12 px of travel (left or right, following the finger), and holding space for 400 ms without moving also starts cursor mode, so a slide after it moves the cursor too. Once cursor mode starts, lifting the finger types nothing; a plain tap types one space when the finger lifts. While in cursor mode the space key is highlighted. Keyboard or screen-reader activation of space types a space. The keyboard opens on the number layer.
 
-**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), ⏎ in the accent colour, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint). Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay, except the ABC layer's space, which types on release so it can be a cursor pad.
+**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), round on the number layer, ⏎ in the accent colour, ABC tinted warm like Pixel's AC, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint). Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay, except the ABC layer's space, which types on release so it can be a cursor pad.
 
 ### Platform shells (ours)
 
