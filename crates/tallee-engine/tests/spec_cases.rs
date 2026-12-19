@@ -185,6 +185,8 @@ fn main() -> ExitCode {
             } else {
                 DecimalSeparator::Comma
             },
+            // the harness pins the clock (spec: "Determinism"): 2026-01-15 12:00 UTC
+            now: 1_768_478_400,
             ..Options::default()
         };
         let got = evaluate_line(&case.input, &options);

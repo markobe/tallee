@@ -1,7 +1,7 @@
 //! Syntax colouring: what each stretch of a line is (spec: "Engine API", spans).
 
 use crate::lexer::Tok;
-use crate::parser::{FUNCS, KEYWORDS, zone_offset};
+use crate::parser::{FUNCS, KEYWORDS, zone, zone_names};
 use crate::units::table;
 use crate::{Span, SpanKind};
 
@@ -84,7 +84,7 @@ pub fn classify(
                     SpanKind::Constant
                 } else if KEYWORDS.contains(&l.as_str())
                     || KEYWORD_WORDS.contains(&l.as_str())
-                    || zone_offset(&l).is_some()
+                    || zone(&l).is_some()
                 {
                     SpanKind::Keyword
                 } else if let Some(u) = t.lookup(w) {
@@ -113,9 +113,7 @@ pub fn classify(
 
 /// A word of a multi-word place name (`New York`).
 fn zone_word(l: &str) -> bool {
-    crate::parser::ZONES
-        .iter()
-        .any(|(n, _)| n.split(' ').any(|p| p == l))
+    zone_names().any(|n| n.split(' ').any(|p| p == l))
 }
 
 /// Turn char ranges into UTF-16 spans, sorted by start.

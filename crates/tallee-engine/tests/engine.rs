@@ -240,8 +240,9 @@ fn decimal_comma_mode() {
 
 #[test]
 fn time_minus_time_is_hours() {
-    check("London time - New York time", "5 h");
-    check("Tokyo time - London time", "9 h");
+    // pinned clock: places follow daylight saving (London was UTC+1 all of 1970)
+    check_at(JAN_15_NOON, "London time - New York time", "5 h");
+    check_at(JAN_15_NOON, "Tokyo time - London time", "9 h");
 }
 
 #[test]
