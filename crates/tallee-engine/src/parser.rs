@@ -97,70 +97,122 @@ pub const KEYWORDS: &[&str] = &[
     "avg",
 ];
 
-/// Known time-zone names and abbreviations with UTC offsets in minutes (no DST).
-pub const ZONES: &[(&str, i64)] = &[
+/// A time zone: a fixed offset (abbreviations like PST) or a place that follows
+/// daylight saving through the built-in IANA database (spec: "Dates and time").
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Zone {
+    /// Minutes east of UTC.
+    Fixed(i64),
+    Place(chrono_tz::Tz),
+}
+
+/// Zone abbreviations, always the same offset (minutes east of UTC).
+const FIXED_ZONES: &[(&str, i64)] = &[
     ("utc", 0),
     ("gmt", 0),
     ("pst", -480),
     ("pdt", -420),
     ("mst", -420),
+    ("mdt", -360),
     ("cst", -360),
+    ("cdt", -300),
     ("est", -300),
     ("edt", -240),
+    ("bst", 60),
     ("cet", 60),
     ("cest", 120),
     ("eet", 120),
+    ("eest", 180),
     ("hkt", 480),
     ("jst", 540),
     ("ist", 330),
     ("aest", 600),
+    ("aedt", 660),
     ("msk", 180),
-    ("london", 0),
-    ("lisbon", 0),
-    ("dublin", 0),
-    ("paris", 60),
-    ("berlin", 60),
-    ("madrid", 60),
-    ("rome", 60),
-    ("vienna", 60),
-    ("belgrade", 60),
-    ("zagreb", 60),
-    ("ljubljana", 60),
-    ("amsterdam", 60),
-    ("stockholm", 60),
-    ("warsaw", 60),
-    ("prague", 60),
-    ("athens", 120),
-    ("kyiv", 120),
-    ("moscow", 180),
-    ("istanbul", 180),
-    ("dubai", 240),
-    ("delhi", 330),
-    ("mumbai", 330),
-    ("bangkok", 420),
-    ("singapore", 480),
-    ("hong kong", 480),
-    ("beijing", 480),
-    ("shanghai", 480),
-    ("tokyo", 540),
-    ("seoul", 540),
-    ("sydney", 600),
-    ("auckland", 720),
-    ("new york", -300),
-    ("boston", -300),
-    ("toronto", -300),
-    ("chicago", -360),
-    ("denver", -420),
-    ("los angeles", -480),
-    ("san francisco", -480),
-    ("seattle", -480),
-    ("vancouver", -480),
-    ("sao paulo", -180),
 ];
 
-pub fn zone_offset(name: &str) -> Option<i64> {
+/// Places and their IANA zones.
+pub const PLACES: &[(&str, chrono_tz::Tz)] = &[
+    ("london", chrono_tz::Europe::London),
+    ("lisbon", chrono_tz::Europe::Lisbon),
+    ("dublin", chrono_tz::Europe::Dublin),
+    ("paris", chrono_tz::Europe::Paris),
+    ("berlin", chrono_tz::Europe::Berlin),
+    ("madrid", chrono_tz::Europe::Madrid),
+    ("rome", chrono_tz::Europe::Rome),
+    ("vienna", chrono_tz::Europe::Vienna),
+    ("belgrade", chrono_tz::Europe::Belgrade),
+    ("zagreb", chrono_tz::Europe::Zagreb),
+    ("ljubljana", chrono_tz::Europe::Ljubljana),
+    ("amsterdam", chrono_tz::Europe::Amsterdam),
+    ("stockholm", chrono_tz::Europe::Stockholm),
+    ("warsaw", chrono_tz::Europe::Warsaw),
+    ("prague", chrono_tz::Europe::Prague),
+    ("athens", chrono_tz::Europe::Athens),
+    ("kyiv", chrono_tz::Europe::Kyiv),
+    ("moscow", chrono_tz::Europe::Moscow),
+    ("istanbul", chrono_tz::Europe::Istanbul),
+    ("dubai", chrono_tz::Asia::Dubai),
+    ("delhi", chrono_tz::Asia::Kolkata),
+    ("mumbai", chrono_tz::Asia::Kolkata),
+    ("bangkok", chrono_tz::Asia::Bangkok),
+    ("singapore", chrono_tz::Asia::Singapore),
+    ("hong kong", chrono_tz::Asia::Hong_Kong),
+    ("beijing", chrono_tz::Asia::Shanghai),
+    ("shanghai", chrono_tz::Asia::Shanghai),
+    ("tokyo", chrono_tz::Asia::Tokyo),
+    ("seoul", chrono_tz::Asia::Seoul),
+    ("sydney", chrono_tz::Australia::Sydney),
+    ("auckland", chrono_tz::Pacific::Auckland),
+    ("new york", chrono_tz::America::New_York),
+    ("boston", chrono_tz::America::New_York),
+    ("toronto", chrono_tz::America::Toronto),
+    ("chicago", chrono_tz::America::Chicago),
+    ("denver", chrono_tz::America::Denver),
+    ("los angeles", chrono_tz::America::Los_Angeles),
+    ("san francisco", chrono_tz::America::Los_Angeles),
+    ("seattle", chrono_tz::America::Los_Angeles),
+    ("vancouver", chrono_tz::America::Vancouver),
+    ("sao paulo", chrono_tz::America::Sao_Paulo),
+];
+
+/// Every zone name the parser knows, for colouring multi-word places.
+pub fn zone_names() -> impl Iterator<Item = &'static str> {
+    FIXED_ZONES
+        .iter()
+        .map(|(n, _)| *n)
+        .chain(PLACES.iter().map(|(n, _)| *n))
+}
+
+pub fn zone(name: &str) -> Option<Zone> {
     let l = name.to_lowercase();
-    ZONES.iter().find(|(n, _)| *n == l).map(|(_, o)| *o)
+    if let Some((_, o)) = FIXED_ZONES.iter().find(|(n, _)| *n == l) {
+        return Some(Zone::Fixed(*o));
+    }
+    PLACES
+        .iter()
+        .find(|(n, _)| *n == l)
+        .map(|(_, z)| Zone::Place(*z))
+}
+
+impl Zone {
+    /// Offset from UTC in minutes at the instant `unix` (seconds).
+    pub fn offset_at(self, unix: i64) -> i64 {
+        use chrono::{Offset, TimeZone};
+        match self {
+            Zone::Fixed(o) => o,
+            Zone::Place(tz) => {
+                tz.offset_from_utc_datetime(
+                    &chrono::DateTime::from_timestamp(unix, 0)
+                        .unwrap_or_default()
+                        .naive_utc(),
+                )
+                .fix()
+                .local_minus_utc() as i64
+                    / 60
+            }
+        }
+    }
 }
 
 pub struct Parser<'a> {
@@ -338,7 +390,7 @@ impl<'a> Parser<'a> {
             }
             if parts.len() == len {
                 let name = parts.join(" ");
-                if zone_offset(&name).is_some() {
+                if zone(&name).is_some() {
                     self.pos += len;
                     return Some(name);
                 }

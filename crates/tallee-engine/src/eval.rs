@@ -1,7 +1,7 @@
 //! Evaluates expression trees to values, and formats values for display.
 
 use crate::num::{self, Rat};
-use crate::parser::{Expr, PctOp, Target, zone_offset};
+use crate::parser::{Expr, PctOp, Target, zone};
 use crate::units::{CUR, UnitExpr, is_dimensionless, table};
 use num_bigint::BigInt;
 use num_traits::{One, Signed, ToPrimitive, Zero};
@@ -842,10 +842,14 @@ pub fn eval(e: &Expr, env: &Env) -> R<Val> {
                 _ => Err(EvalErr),
             }
         }
-        Expr::ZoneTime(z) => Ok(Val::DateTime(env.now, zone_offset(z).ok_or(EvalErr)?, true)),
+        Expr::ZoneTime(z) => Ok(Val::DateTime(
+            env.now,
+            zone(z).ok_or(EvalErr)?.offset_at(env.now),
+            true,
+        )),
         Expr::Clock(m, z) => {
             let off = match z {
-                Some(z) => zone_offset(z).ok_or(EvalErr)?,
+                Some(z) => zone(z).ok_or(EvalErr)?.offset_at(env.now),
                 None => env.local_offset,
             };
             Ok(Val::Clock((m - off).rem_euclid(1440), off, z.is_some()))
@@ -904,11 +908,15 @@ fn convert_to(v: Val, target: &Target, env: &Env) -> R<Val> {
         (Val::Q(q), Target::Percent) if q.u.is_none() => Ok(Val::Pct(q.v * num::int(100))),
         (Val::Pct(p), Target::Percent) => Ok(Val::Pct(p)),
         (Val::DateTime(t, _, sec), Target::Zone(z)) => {
-            Ok(Val::DateTime(t, zone_offset(z).ok_or(EvalErr)?, sec))
+            Ok(Val::DateTime(t, zone(z).ok_or(EvalErr)?.offset_at(t), sec))
         }
         (Val::Clock(m, _, true), Target::Zone(z)) => {
             let _ = env;
-            Ok(Val::Clock(m, zone_offset(z).ok_or(EvalErr)?, true))
+            Ok(Val::Clock(
+                m,
+                zone(z).ok_or(EvalErr)?.offset_at(env.now),
+                true,
+            ))
         }
         _ => Err(EvalErr),
     }
