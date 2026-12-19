@@ -20,3 +20,5 @@ export interface KeyboardHandle {
   setOptions(options: KeyboardOptions): void;
   destroy(): void;
 }
+
+export { mountKeyboard } from './keyboard';
