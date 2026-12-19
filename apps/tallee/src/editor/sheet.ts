@@ -4,8 +4,19 @@ import { EditorView, keymap } from '@codemirror/view';
 import type { EngineBridge, EngineOptions, LineResult } from '../engine-bridge';
 import type { CursorDirection, EditorCommands } from './commands';
 import { chipText, lineAt, moveTarget } from './motion';
+import { lineKey, lineKeysField, lineWithKey } from './line-keys';
 import { copyResult, currentResults, resultsField, setResults } from './results';
 import { sheetTheme } from './theme';
+
+/** The cursor left a line that has a result (spec: "When history records"). */
+export interface LineLeave {
+  /** Stable while the sheet is open, through edits above the line. */
+  lineKey: string;
+  /** 0-based. */
+  lineNumber: number;
+  text: string;
+  result: LineResult;
+}
 
 export interface SheetEditorOptions {
   engine: EngineBridge;
@@ -13,6 +24,12 @@ export interface SheetEditorOptions {
   text?: string;
   /** Called with every new set of results (status bar, history, sheet list). */
   onResults?: (results: LineResult[], text: string) => void;
+  /**
+   * Called when the cursor leaves a line whose result is a value: Enter, a
+   * move to another line, the editor losing focus, or setText. It fires once
+   * the line's latest result is known.
+   */
+  onLineLeave?: (e: LineLeave) => void;
   /** Called after every text change (autosave). */
   onChange?: (text: string) => void;
   /** What clicking a result does; the clipboard by default. */
@@ -37,6 +54,8 @@ export class SheetEditor implements EditorCommands {
   private pending = false;
   private goal: number | null = null;
   private goalAt = -1;
+  /** Lines the cursor left, reported once their results are in. */
+  private leftLines = new Set<string>();
   /** Resolves when the evaluation in flight (if any) has been applied. */
   private settled: Promise<void> = Promise.resolve();
 
@@ -50,6 +69,7 @@ export class SheetEditor implements EditorCommands {
       keymap.of([...defaultKeymap, ...historyKeymap]),
       EditorView.lineWrapping,
       resultsField,
+      lineKeysField,
       sheetTheme,
       EditorView.contentAttributes.of({
         'aria-label': 'Sheet',
@@ -59,9 +79,16 @@ export class SheetEditor implements EditorCommands {
         ...(config.systemKeyboard === false ? { inputmode: 'none' } : {}),
       }),
       EditorView.updateListener.of((u) => {
+        const before = u.startState.doc.lineAt(u.startState.selection.main.head).number;
+        const after = u.state.doc.lineAt(u.state.selection.main.head).number;
+        const leftKey = lineKey(u.startState, before);
+        if (u.focusChanged && !u.view.hasFocus) this.leftLines.add(lineKey(u.state, after));
+        else if (lineWithKey(u.state, leftKey) !== after) this.leftLines.add(leftKey);
         if (u.docChanged) {
           this.config.onChange?.(u.state.doc.toString());
           this.requestEvaluation();
+        } else if (this.leftLines.size && !this.pending) {
+          this.reportLeftLines();
         }
       }),
     ];
@@ -114,6 +141,20 @@ export class SheetEditor implements EditorCommands {
     if (this.view.state.doc !== doc) return;
     this.view.dispatch({ effects: setResults.of(results) });
     this.config.onResults?.(results, text);
+    this.reportLeftLines();
+  }
+
+  private reportLeftLines(): void {
+    const { state } = this.view;
+    const results = currentResults(state);
+    for (const key of this.leftLines) {
+      const number = lineWithKey(state, key);
+      const result = number === null ? undefined : results[number - 1];
+      if (number !== null && result?.kind === 'value') {
+        this.config.onLineLeave?.({ lineKey: key, lineNumber: number - 1, text: state.doc.line(number).text, result });
+      }
+    }
+    this.leftLines.clear();
   }
 
   destroy(): void {
@@ -161,6 +202,9 @@ export class SheetEditor implements EditorCommands {
 
   setText(text: string): void {
     const { state } = this.view;
+    // Leaving the sheet leaves its current line; report with the results we have.
+    this.leftLines.add(lineKey(state, state.doc.lineAt(state.selection.main.head).number));
+    this.reportLeftLines();
     this.view.dispatch({
       changes: { from: 0, to: state.doc.length, insert: text },
       selection: EditorSelection.cursor(text.length),

@@ -142,3 +142,67 @@ describe('SheetEditor results', () => {
     expect(other.host.querySelector('.cm-content')?.hasAttribute('inputmode')).toBe(false);
   });
 });
+
+describe('SheetEditor line leave (history hook)', () => {
+  function setup(text: string) {
+    const onLineLeave = vi.fn();
+    const { editor } = sheet(text, { onLineLeave });
+    return { editor, onLineLeave };
+  }
+
+  it('reports a line with a value when Enter leaves it, once its result is in', async () => {
+    const { editor, onLineLeave } = setup('');
+    editor.insertText('2+2');
+    editor.enter();
+    expect(onLineLeave).not.toHaveBeenCalled();
+    await editor.idle();
+    expect(onLineLeave).toHaveBeenCalledTimes(1);
+    expect(onLineLeave.mock.calls[0][0]).toMatchObject({
+      lineNumber: 0,
+      text: '2+2',
+      result: expect.objectContaining({ display: '4' }),
+    });
+  });
+
+  it('reports when the cursor moves to another line, not while typing on it', async () => {
+    const { editor, onLineLeave } = setup('1+1\n5*5');
+    await editor.idle();
+    editor.insertText('0');
+    await editor.idle();
+    expect(onLineLeave).not.toHaveBeenCalled();
+    editor.moveCursor('up');
+    expect(onLineLeave).toHaveBeenCalledTimes(1);
+    expect(onLineLeave.mock.calls[0][0]).toMatchObject({ lineNumber: 1, text: '5*50' });
+  });
+
+  it('skips lines without a value', async () => {
+    const { editor, onLineLeave } = setup('# Head\n\n1/0\nabc');
+    await editor.idle();
+    for (let i = 0; i < 3; i++) editor.moveCursor('up');
+    await editor.idle();
+    expect(onLineLeave).not.toHaveBeenCalled();
+  });
+
+  it('keeps a line key when lines are inserted above it', async () => {
+    const { editor, onLineLeave } = setup('3*3');
+    await editor.idle();
+    editor.moveCursor('lineStart');
+    editor.enter(); // pushes "3*3" to line 2; the cursor stays on it
+    editor.moveCursor('up');
+    await editor.idle();
+    editor.moveCursor('down');
+    editor.moveCursor('lineEnd');
+    editor.enter();
+    await editor.idle();
+    const keys = onLineLeave.mock.calls.map((c) => c[0].lineKey);
+    expect(onLineLeave.mock.calls.map((c) => c[0].text)).toEqual(['3*3', '3*3']);
+    expect(keys[0]).toBe(keys[1]);
+  });
+
+  it('reports the current line before setText swaps the sheet', async () => {
+    const { editor, onLineLeave } = setup('7*6');
+    await editor.idle();
+    editor.setText('other');
+    expect(onLineLeave).toHaveBeenCalledWith(expect.objectContaining({ text: '7*6' }));
+  });
+});
