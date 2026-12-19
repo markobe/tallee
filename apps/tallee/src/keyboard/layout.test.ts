@@ -153,6 +153,13 @@ describe('letter layer', () => {
     expect(keys.filter((k) => k.cursorPad)).toHaveLength(1);
   });
 
+  it('marks only ⌫ as repeating, on both layers', () => {
+    for (const layer of ['numbers', 'letters'] as const) {
+      const keys = buildLayout({ ...base, layer }).keyRows.flat();
+      expect(keys.filter((k) => k.repeat).map((k) => k.label)).toEqual(['⌫']);
+    }
+  });
+
   it('types ": " for labels and a plain space', () => {
     const keys = buildLayout({ ...base, layer: 'letters' }).keyRows.flat();
     expect(keys.find((k) => k.label === ':')!.action).toEqual({ kind: 'text', text: ': ' });
