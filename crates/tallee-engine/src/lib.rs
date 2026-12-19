@@ -40,7 +40,7 @@ impl DecimalSeparator {
 }
 
 /// The version of the engine-to-front-end contract in spec.md "Engine API".
-pub const API_VERSION: u32 = 2;
+pub const API_VERSION: u32 = 3;
 
 /// Settings that change how a line is read and how its result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -60,6 +60,8 @@ pub struct Options {
     pub rates: Option<Rates>,
     /// What `%` means when a value follows it.
     pub percent_meaning: PercentMeaning,
+    /// How numbers are shown: as typed, or as powers of ten.
+    pub number_format: NumberFormat,
 }
 
 /// What `%` means when a value follows it (spec: "Additions").
@@ -74,6 +76,20 @@ pub enum PercentMeaning {
     Modulo,
 }
 
+/// How result numbers are shown (spec: "Number formatting").
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", serde(rename_all = "lowercase"))]
+pub enum NumberFormat {
+    /// Plain decimals, with units keeping their SI prefixes.
+    #[default]
+    Auto,
+    /// Mantissa from 1 to under 10 times a power of ten: `6.4 × 10¹⁰`.
+    Scientific,
+    /// Exponents in multiples of 3: `64 × 10⁹`.
+    Engineering,
+}
+
 impl Default for Options {
     fn default() -> Self {
         Self {
@@ -84,6 +100,7 @@ impl Default for Options {
             utc_offset_minutes: 0,
             rates: None,
             percent_meaning: PercentMeaning::Percent,
+            number_format: NumberFormat::Auto,
         }
     }
 }

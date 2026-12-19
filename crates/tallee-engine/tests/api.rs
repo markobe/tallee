@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 
 use tallee_engine::{
-    API_VERSION, DecimalSeparator, EvalError, LineKind, Options, Rates, SpanKind, ValueKind,
-    evaluate_line, evaluate_sheet,
+    API_VERSION, DecimalSeparator, EvalError, LineKind, NumberFormat, Options, Rates, SpanKind,
+    ValueKind, evaluate_line, evaluate_sheet,
 };
 
 fn spans(line: &str) -> Vec<(String, SpanKind)> {
@@ -24,8 +24,8 @@ fn pairs(v: &[(&str, SpanKind)]) -> Vec<(String, SpanKind)> {
 }
 
 #[test]
-fn api_version_is_two() {
-    assert_eq!(API_VERSION, 2);
+fn api_version_is_three() {
+    assert_eq!(API_VERSION, 3);
 }
 
 #[test]
@@ -199,4 +199,70 @@ fn money_divided_by_money_is_a_ratio() {
     assert_eq!(evaluate_line("$9 / €9", &o).display, "0.9");
     assert_eq!(evaluate_line("$10 / 2", &o).display, "$5");
     assert_eq!(evaluate_line("$100 / 4 h", &o).display, "$25/h");
+}
+
+fn shown(input: &str, number_format: NumberFormat) -> String {
+    let o = Options {
+        number_format,
+        ..Options::default()
+    };
+    evaluate_line(input, &o).display
+}
+
+#[test]
+fn auto_number_format_is_the_default() {
+    assert_eq!(Options::default().number_format, NumberFormat::Auto);
+    assert_eq!(
+        shown("64 GB/s in B/s", NumberFormat::Auto),
+        "64000000000 B/s"
+    );
+}
+
+#[test]
+fn scientific_number_format() {
+    use NumberFormat::Scientific as S;
+    assert_eq!(shown("64 GB/s in B/s", S), "6.4 × 10¹⁰ B/s");
+    assert_eq!(shown("10^-3", S), "1 × 10⁻³");
+    assert_eq!(shown("1234.5", S), "1.23 × 10³");
+    assert_eq!(shown("-0.00042", S), "-4.2 × 10⁻⁴");
+    assert_eq!(shown("5", S), "5");
+    assert_eq!(shown("0", S), "0");
+    assert_eq!(shown("9.999", S), "1 × 10¹");
+    assert_eq!(shown("$1500000", S), "$1.5 × 10⁶");
+    assert_eq!(shown("2500%", S), "2.5 × 10³ %");
+    assert_eq!(shown("255 in hex", S), "0xff");
+    let comma = Options {
+        number_format: S,
+        decimal_separator: DecimalSeparator::Comma,
+        group_thousands: true,
+        ..Options::default()
+    };
+    assert_eq!(evaluate_line("64000000000", &comma).display, "6,4 × 10¹⁰");
+}
+
+#[test]
+fn engineering_number_format() {
+    use NumberFormat::Engineering as E;
+    assert_eq!(shown("6.4e10", E), "64 × 10⁹");
+    assert_eq!(shown("0.0042", E), "4.2 × 10⁻³");
+    assert_eq!(shown("12345", E), "12.35 × 10³");
+    assert_eq!(shown("999.999", E), "1 × 10³");
+    assert_eq!(shown("42", E), "42");
+    assert_eq!(shown("1 / 1 GHz in s", E), "1 × 10⁻⁹ s");
+}
+
+#[test]
+fn powers_of_ten_on_input() {
+    let o = Options::default();
+    for (input, want) in [
+        ("10^-3 * 1000", "1"),
+        ("2x10^3", "2000"),
+        ("10⁻³ * 1000", "1"),
+        ("6.4 × 10¹⁰", "64000000000"),
+        ("3²", "9"),
+        ("(1+2)²", "9"),
+        ("5 m²", "5 m²"),
+    ] {
+        assert_eq!(evaluate_line(input, &o).display, want, "input: {input:?}");
+    }
 }
