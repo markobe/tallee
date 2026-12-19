@@ -70,6 +70,7 @@ A line that can’t be parsed shows no result rather than an error message (numi
 - Right-aligned, one per line, formatted by the engine with the precision setting (default 2 decimals).
 - Clicking (tapping) a result copies it, and a short “Copied” note confirms it. Pressing and holding a result (half a second) copies the whole line with its result, as `line = result` (for example `Groceries: 85 * 52 = 4,420`).
 - **Copy all** (in the bottom bar) copies the whole sheet, each line that has a result written as `line = result`.
+- A line whose value is only written out, with nothing to work out, is copied as it is, without repeating its result (Marko, 2026-12-19): `s = 52km`, `2km`, `Rent: 1200` and `1,000,000,000` copy unchanged, while `s ÷ t` copies as `s ÷ t = 2.08 km/s`. The line's value (after its last `=`, or after a `Label:`) counts as the same as the result when they differ only in spaces and digit grouping.
 - Only the sheet’s text can be selected. The app’s bars, buttons, panel labels, results and keyboard can’t, so “select all” (Ctrl+A, or Android’s Select all) selects the sheet text and nothing else.
 - Other shortcuts (later): copy current line’s result, delete all, surround selection with parentheses.
 - Syntax colouring in the editor: numbers, units and currencies, operators and keywords, variables, comments and headers each get their own colour. The engine returns token spans for this.
