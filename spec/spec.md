@@ -76,7 +76,7 @@ A line that can’t be parsed shows no result rather than an error message (numi
 
 ### Settings
 
-- Precision (decimal places), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, font size, and the phone keyboard hand (right or left).
+- Precision (decimal places), number format (auto, scientific or engineering; see Number formatting), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, font size, and the phone keyboard hand (right or left).
 - Rates refresh: see Currency. The app must work offline with the last cached rates.
 
 ### Phone keyboard
@@ -140,6 +140,7 @@ Each line is tokenized, parsed into an expression tree and evaluated to a value 
 ### Tokens
 
 - Numbers: `12`, `1.5`, `1,000` (comma as thousands separator in English), `5 300` (a space inside a number joins digits), `0b1010`, `0o17`, `0x1f`, scientific `1.5e-3`.
+- Powers of ten (Marko, 2026-12-19): `10^-3`, `2*10^-3`, `2 × 10^-3`, `2x10^-3` and `1.5e-3` all work. A superscript exponent right after a number or `)` is a power, so a scientific result can be pasted back: `10⁻³` is 0.001, `6.4 × 10¹⁰` is 64000000000, `3²` is 9, `(1+2)²` is 9. After a unit it stays the unit's power (`5 m²`).
 - Scales after a number: `k`/`thousand`, `M`/`million`, `billion`. One-letter scales are case-sensitive (`m` is metres, `K` is kelvin).
 - Units, currencies and SI prefixes (see Units). Prefixes are case-sensitive: `MB` is megabytes, `mB` is not.
 - Words for operators, functions, constants, keywords (`in`, `of`, `on`, `off`, `what is`, `prev`, `sum`, `today`) and variables.
@@ -197,6 +198,7 @@ Arithmetic is exact decimal, not binary floating point: `0.1 + 0.2` is 0.3 and `
 - The app groups thousands by locale: `1234567.891` shows as 1,234,567.89 and `1.5M` as 1,500,000. Grouping is a display setting; the test CLI prints without grouping.
 - Bases: `in hex`, `in binary`/`in bin`, `in octal`/`in oct` print `0x63ae3`, `0b1010`, `0o377` (lowercase). The result takes the base of the last operand that has one: `0xff + 1` is 0x100, `0b1010 + 0x10` is 0x1a.
 - `in sci` / `in scientific`: `5 300 in sci` is 5.3e3, `1234567 in sci` is 1.234567e6.
+- **Number format setting** (`number_format`, Marko 2026-12-19). `Auto`, the default, is the display described above, which keeps SI prefixes on units. `Scientific` shows each number as a mantissa times a power of ten with a superscript exponent: `64 GB/s in B/s` is 6.4 × 10¹⁰ B/s, `10^-3` is 1 × 10⁻³, `1234.5` is 1.23 × 10³, `-0.00042` is -4.2 × 10⁻⁴. The mantissa has the precision setting's decimal places with trailing zeros dropped; numbers from 1 to under 10 show without a power (`5` is 5), and 0 is 0. `Engineering` keeps exponents to multiples of 3, with a mantissa from 1 to under 1000: `6.4e10` is 64 × 10⁹, `0.0042` is 4.2 × 10⁻³, `12345` is 12.35 × 10³. Both apply to plain numbers, unit amounts, money (`$1.5 × 10⁶`) and percentages; hex, binary and octal results and `in sci` keep their own form. The mantissa uses the decimal separator (`6,4 × 10¹⁰`) and is never grouped.
 - Units and currency: value then unit symbol with a space (`2.54 cm`, `11.02 lb`, `€ 28.13`), except that `$` goes before with no space (`$45.45`) and `€`, `£` and `¥` (yen) go before with a space (`€ 28.13`, `£ 11.58`). Other dollars add their code: `$18.51 CAD`.
 
 ### Decimal separator (setting, from day one)
@@ -326,12 +328,12 @@ numi-cli can’t test this part because it only reads one line, so these cases a
 
 ## Engine API
 
-The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `2`; version 2 added `percent_meaning`) goes up whenever it changes.
+The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `3`; version 2 added `percent_meaning`, version 3 `number_format`) goes up whenever it changes.
 
 ### Rust API (crate `tallee-engine`)
 
 ```rust
-pub const API_VERSION: u32 = 2;
+pub const API_VERSION: u32 = 3;
 
 pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult>; // one per line, same order
 pub fn evaluate_line(text: &str, options: &Options) -> LineResult;       // a one-line sheet; the test CLI uses it
@@ -344,6 +346,7 @@ pub struct Options {
     pub utc_offset_minutes: i64,             // the device's local zone right now
     pub rates: Option<Rates>,                // None = the built-in snapshot
     pub percent_meaning: PercentMeaning,     // Percent | Modulo (default Percent): what `%` means before a value
+    pub number_format: NumberFormat,         // Auto | Scientific | Engineering (default Auto): how numbers are shown
 }
 
 pub struct Rates {
@@ -396,6 +399,7 @@ invoke('engine_info'): Promise<{ apiVersion: number, engineVersion: string }>
 type EngineOptions = {
   decimalSeparator: 'point' | 'comma', precision: number, groupThousands: boolean,
   percentMeaning: 'percent' | 'modulo',   // optional; 'percent' when left out
+  numberFormat: 'auto' | 'scientific' | 'engineering', // optional; 'auto' when left out
   // now, utcOffsetMinutes and rates are filled in by the Rust side from the
   // clock and the rates cache; the front end does not send them
 }
