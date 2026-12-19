@@ -21,6 +21,13 @@ describe('phone layout', () => {
     }
   });
 
+  it('lets Settings scroll, inside the safe area, so Done can always be reached', () => {
+    const css = read('src/app/theme.css');
+    const settings = /\.settings\s*{([^}]*)}/.exec(css)![1];
+    expect(settings).toMatch(/overflow-y:\s*auto/);
+    expect(settings).toContain('env(safe-area-inset-bottom');
+  });
+
   it('lays the Android window out inside the system bars', () => {
     const activity = read('android/MainActivity.kt');
     expect(activity).toContain('setOnApplyWindowInsetsListener');
