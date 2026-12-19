@@ -1,4 +1,4 @@
-import type { DecimalSeparator, EngineOptions } from '../engine-bridge';
+import type { DecimalSeparator, EngineOptions, NumberFormat } from '../engine-bridge';
 
 /** User settings (spec: "Settings"). Stored on the device. */
 export interface Settings {
@@ -7,6 +7,8 @@ export interface Settings {
   precision: number;
   /** What `%` means between two numbers: a percentage, or modulo (spec: "Planned additions"). */
   percentMeaning: 'percent' | 'modulo';
+  /** How results show numbers: as typed, or as powers of ten (spec: "Number formatting"). */
+  numberFormat: NumberFormat;
   /** Which side the phone keyboard's operator column sits on. */
   keyboardHand: 'right' | 'left';
   /** Size of the sheet's text. */
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   decimalSeparator: 'point',
   precision: 2,
   percentMeaning: 'percent',
+  numberFormat: 'auto',
   keyboardHand: 'right',
   fontSize: 'medium',
 });
@@ -61,6 +64,7 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     decimalSeparator: oneOf(raw.decimalSeparator, ['point', 'comma'], d.decimalSeparator),
     precision,
     percentMeaning: oneOf(raw.percentMeaning, ['percent', 'modulo'], d.percentMeaning),
+    numberFormat: oneOf(raw.numberFormat, ['auto', 'scientific', 'engineering'], d.numberFormat),
     keyboardHand: oneOf(raw.keyboardHand, ['right', 'left'], d.keyboardHand),
     fontSize: oneOf(raw.fontSize, ['small', 'medium', 'large'], d.fontSize),
   };
@@ -77,6 +81,7 @@ export function engineOptions(s: Settings): EngineOptions {
     precision: s.precision,
     groupThousands: true,
     percentMeaning: s.percentMeaning,
+    numberFormat: s.numberFormat,
   };
 }
 

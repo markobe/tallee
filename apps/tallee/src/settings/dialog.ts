@@ -41,6 +41,12 @@ export function openSettings(
         <label><input type="radio" name="percent" value="percent"> Percent <span class="settings-example">100 + 10% = 110</span></label>
         <label><input type="radio" name="percent" value="modulo"> Modulo <span class="settings-example">10 % 3 = 1</span></label>
       </fieldset>
+      <fieldset>
+        <legend>Number format</legend>
+        <label><input type="radio" name="format" value="auto"> Auto <span class="settings-example">64 GB/s</span></label>
+        <label><input type="radio" name="format" value="scientific"> Scientific <span class="settings-example">6.4 × 10¹⁰ B/s</span></label>
+        <label><input type="radio" name="format" value="engineering"> Engineering <span class="settings-example">64 × 10⁹ B/s</span></label>
+      </fieldset>
       <label class="settings-row">Decimal places
         <input type="number" name="precision" min="0" max="20" step="1" inputmode="numeric">
       </label>
@@ -67,12 +73,14 @@ export function openSettings(
   input(`input[name=hand][value=${settings.keyboardHand}]`).checked = true;
   input(`input[name=font][value=${settings.fontSize}]`).checked = true;
   input(`input[name=percent][value=${settings.percentMeaning}]`).checked = true;
+  input(`input[name=format][value=${settings.numberFormat}]`).checked = true;
   input('input[name=precision]').value = String(settings.precision);
 
   dialog.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === 'decimal') settings = { ...settings, decimalSeparator: t.value as Settings['decimalSeparator'] };
     if (t.name === 'percent') settings = { ...settings, percentMeaning: t.value as Settings['percentMeaning'] };
+    if (t.name === 'format') settings = { ...settings, numberFormat: t.value as Settings['numberFormat'] };
     if (t.name === 'font') settings = { ...settings, fontSize: t.value as Settings['fontSize'] };
     if (t.name === 'hand') settings = { ...settings, keyboardHand: t.value as Settings['keyboardHand'] };
     if (t.name === 'precision') {
