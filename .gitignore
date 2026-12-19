@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 node_modules/
 /apps/*/dist/
+/apps/*/src-tauri/target/
+/apps/*/src-tauri/gen/schemas/
