@@ -1,4 +1,4 @@
-// Track 2 (phone keyboard B). Owns everything under src/keyboard/.
+// Track 2 (phone keyboard D). Owns everything under src/keyboard/.
 import type { EditorCommands } from '../editor';
 import type { DecimalSeparator } from '../engine-bridge';
 
