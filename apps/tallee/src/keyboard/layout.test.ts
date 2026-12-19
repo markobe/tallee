@@ -8,26 +8,33 @@ const labels = (s: Partial<KeyboardState> = {}) =>
 const chipLabels = (s: Partial<KeyboardState> = {}) =>
   buildLayout({ ...base, ...s }).chipRows.map((row) => row.map((c) => c.label));
 
-describe('number layer, right hand', () => {
-  it('puts numbers in the centre, + − × ÷ on the right and other ops on the left', () => {
+describe('number layer (keyboard D), right hand', () => {
+  it('is the Pixel calculator grid plus an extra column on the left', () => {
     expect(labels()).toEqual([
-      ['(', '7', '8', '9', '÷'],
-      [')', '4', '5', '6', '×'],
-      ['%', '1', '2', '3', '−'],
-      ['=', '.', '0', '⏎', '+'],
-      ['ABC', '◀', '▲', '▼', '▶', '⌫'],
+      ['ABC', '(', ')', '%', '/'],
+      ['^', '7', '8', '9', '×'],
+      ['=', '4', '5', '6', '−'],
+      ['◀', '1', '2', '3', '+'],
+      ['▶', '0', '.', '⌫', '⏎'],
     ]);
   });
 
-  it('keeps 0 normal width with ⏎ next to it, and makes ⌫ wide', () => {
-    const rows = buildLayout(base).keyRows;
-    const zero = rows[3].find((k) => k.label === '0')!;
-    const enter = rows[3].find((k) => k.label === '⏎')!;
-    expect(zero.flex).toBe(rows[0].find((k) => k.label === '8')!.flex);
-    expect(enter.flex).toBe(zero.flex);
-    const back = rows[4].find((k) => k.label === '⌫')!;
-    const left = rows[4].find((k) => k.label === '◀')!;
-    expect(back.flex).toBeGreaterThan(left.flex);
+  it('makes all 25 keys the same size and marks them round', () => {
+    const keys = buildLayout(base).keyRows.flat();
+    expect(keys).toHaveLength(25);
+    expect(new Set(keys.map((k) => k.flex))).toEqual(new Set([1]));
+    expect(buildLayout(base).round).toBe(true);
+    expect(buildLayout({ ...base, layer: 'letters' }).round).toBe(false);
+  });
+
+  it('has no up or down keys', () => {
+    const moves = buildLayout(base)
+      .keyRows.flat()
+      .filter((k) => k.action.kind === 'move');
+    expect(moves.map((k) => k.action)).toEqual([
+      { kind: 'move', direction: 'left' },
+      { kind: 'move', direction: 'right' },
+    ]);
   });
 
   it('has two chip rows: functions and words, then money and units', () => {
@@ -44,8 +51,9 @@ describe('number layer, right hand', () => {
     expect(aria['⏎']).toBe('New line');
     expect(aria['⌫']).toBe('Backspace');
     expect(aria['◀']).toBe('Cursor left');
-    expect(aria['▲']).toBe('Line up');
-    expect(aria['÷']).toBe('Divide');
+    expect(aria['▶']).toBe('Cursor right');
+    expect(aria['/']).toBe('Divide');
+    expect(aria['^']).toBe('Power');
     expect(aria['ABC']).toBe('Letters');
     for (const k of keys) expect(k.aria).not.toBe('');
   });
@@ -53,29 +61,26 @@ describe('number layer, right hand', () => {
 
 describe('decimal key follows the setting', () => {
   it('shows and types a comma in comma mode', () => {
-    const dec = buildLayout({ ...base, decimalSeparator: 'comma' }).keyRows[3][1];
+    const dec = buildLayout({ ...base, decimalSeparator: 'comma' }).keyRows[4][2];
     expect(dec.label).toBe(',');
     expect(dec.aria).toBe('Decimal comma');
     expect(dec.action).toEqual({ kind: 'text', text: ',' });
   });
 
   it('types a point in point mode', () => {
-    expect(buildLayout(base).keyRows[3][1].action).toEqual({ kind: 'text', text: '.' });
+    expect(buildLayout(base).keyRows[4][2].action).toEqual({ kind: 'text', text: '.' });
   });
 });
 
 describe('left hand', () => {
-  it('mirrors the operator columns', () => {
-    expect(labels({ hand: 'left' }).slice(0, 4)).toEqual([
-      ['÷', '7', '8', '9', '('],
-      ['×', '4', '5', '6', ')'],
-      ['−', '1', '2', '3', '%'],
-      ['+', '.', '0', '⏎', '='],
+  it('swaps the first and last columns', () => {
+    expect(labels({ hand: 'left' })).toEqual([
+      ['/', '(', ')', '%', 'ABC'],
+      ['×', '7', '8', '9', '^'],
+      ['−', '4', '5', '6', '='],
+      ['+', '1', '2', '3', '◀'],
+      ['⏎', '0', '.', '⌫', '▶'],
     ]);
-  });
-
-  it('swaps the ends of the navigation row but keeps the arrows in order', () => {
-    expect(labels({ hand: 'left' })[4]).toEqual(['⌫', '◀', '▲', '▼', '▶', 'ABC']);
   });
 
   it('mirrors the bottom row of the letter layer', () => {
@@ -91,6 +96,8 @@ describe('what keys insert', () => {
 
   it('spaces the basic operators', () => {
     expect(action('×')).toEqual({ kind: 'text', text: ' × ' });
+    expect(action('/')).toEqual({ kind: 'text', text: ' / ' });
+    expect(action('^')).toEqual({ kind: 'text', text: '^' });
     expect(action('−')).toEqual({ kind: 'text', text: ' − ' });
   });
 
@@ -104,7 +111,7 @@ describe('what keys insert', () => {
     expect(action('⏎')).toEqual({ kind: 'enter' });
     expect(action('⌫')).toEqual({ kind: 'delete' });
     expect(action('◀')).toEqual({ kind: 'move', direction: 'left' });
-    expect(action('▼')).toEqual({ kind: 'move', direction: 'down' });
+    expect(action('▶')).toEqual({ kind: 'move', direction: 'right' });
     expect(action('ABC')).toEqual({ kind: 'layer', layer: 'letters' });
     expect(action('123', { layer: 'letters' })).toEqual({ kind: 'layer', layer: 'numbers' });
   });
