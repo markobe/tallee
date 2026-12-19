@@ -1045,11 +1045,7 @@ pub fn valid_var_name(name: &str) -> bool {
     if first.is_ascii_digit() {
         return false;
     }
+    // a unit's name is fine: on its own it means the variable, after a number the unit
     let l = name.to_lowercase();
-    if FUNCS.contains(&l.as_str()) || KEYWORDS.contains(&l.as_str()) {
-        return false;
-    }
-    !(name.chars().count() <= 2
-        && table().lookup(name).is_some()
-        && name.chars().all(|c| c.is_uppercase()))
+    !(FUNCS.contains(&l.as_str()) || KEYWORDS.contains(&l.as_str()))
 }
