@@ -34,6 +34,8 @@ export interface Key {
   flex: number;
   /** Space on the ABC layer: slide or hold to move the cursor; types on release. */
   cursorPad?: boolean;
+  /** Held down, the key repeats (⌫). */
+  repeat?: boolean;
 }
 
 export type ChipTone = 'keyword' | 'unit' | 'money';
@@ -89,7 +91,10 @@ const text = (t: string): KeyAction => ({ kind: 'text', text: t });
 const digit = (d: string) => key(d, text(d), 'digit', BIG);
 const binary = (op: string, aria: string) => key(op, text(` ${op} `), 'operator', 1, aria);
 const enterKey = (flex: number) => key('⏎', { kind: 'enter' }, 'accent', flex, 'New line');
-const backKey = (flex: number) => key('⌫', { kind: 'delete' }, 'utility', flex, 'Backspace');
+const backKey = (flex: number): Key => ({
+  ...key('⌫', { kind: 'delete' }, 'utility', flex, 'Backspace'),
+  repeat: true,
+});
 const move = (label: string, direction: CursorDirection, aria: string) =>
   key(label, { kind: 'move', direction }, 'utility', 1, aria);
 

@@ -2,8 +2,18 @@ import type { EditorCommands } from '../editor';
 import { applyAction } from './actions';
 import type { KeyboardHandle, KeyboardOptions } from './index';
 import { buildLayout, type Chip, type Key, type KeyAction, type KeyboardState } from './layout';
+import { repeatDelay } from './repeat';
 import { HOLD_MS, SpacePad } from './space';
 import './keyboard.css';
+
+/** Best effort: the browser throws if the pointer is already gone. */
+function capture(el: HTMLElement, pointerId: number): void {
+  try {
+    el.setPointerCapture?.(pointerId);
+  } catch {
+    // no capture; pointerup on the key itself still ends the touch
+  }
+}
 
 interface PadTouch {
   button: HTMLElement;
@@ -33,6 +43,9 @@ export function mountKeyboard(
   let pointerHandled: HTMLElement | null = null;
   /** The touch on the space bar now in progress, if any. */
   let pad: PadTouch | null = null;
+  let repeatingKeys = new Set<HTMLElement>();
+  /** The held repeating key (⌫), if any. */
+  let held: { pointerId: number; timer: ReturnType<typeof setTimeout> } | null = null;
 
   function run(action: KeyAction): void {
     applyAction(action, commands);
@@ -63,6 +76,7 @@ export function mountKeyboard(
   function keyButton(k: Key): HTMLButtonElement {
     const b = button(k.label, k.aria, `kb-key kb-${k.style}`, k.action);
     b.style.flex = String(k.flex);
+    if (k.repeat) repeatingKeys.add(b);
     if (k.cursorPad) {
       cursorPads.add(b);
       b.classList.add('kb-pad');
@@ -79,8 +93,10 @@ export function mountKeyboard(
   function render(): void {
     const layout = buildLayout(state);
     endPad(false);
+    stopRepeat();
     actions = new Map();
     cursorPads = new Set();
+    repeatingKeys = new Set();
     root.className = `kb kb-${state.layer}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
@@ -109,11 +125,35 @@ export function mountKeyboard(
     pointerHandled = b;
     if (cursorPads.has(b)) return startPad(b, e);
     run(action);
+    if (repeatingKeys.has(b)) {
+      // Capture, so the lift still reaches us if the finger slides off the keyboard.
+      capture(b, e.pointerId);
+      startRepeat(action, e.pointerId);
+    }
+  }
+
+  function startRepeat(action: KeyAction, pointerId: number): void {
+    stopRepeat();
+    const step = (done: number) => {
+      held = {
+        pointerId,
+        timer: setTimeout(() => {
+          run(action);
+          step(done + 1);
+        }, repeatDelay(done)),
+      };
+    };
+    step(0);
+  }
+
+  function stopRepeat(): void {
+    if (held) clearTimeout(held.timer);
+    held = null;
   }
 
   function startPad(b: HTMLElement, e: PointerEvent): void {
     endPad(false);
-    b.setPointerCapture?.(e.pointerId);
+    capture(b, e.pointerId);
     const timer = setTimeout(() => {
       if (!pad) return;
       pad.track.hold();
@@ -130,6 +170,7 @@ export function mountKeyboard(
   }
 
   function onPointerEnd(e: PointerEvent): void {
+    if (held && e.pointerId === held.pointerId) stopRepeat();
     if (!pad || e.pointerId !== pad.pointerId) return;
     endPad(e.type === 'pointerup');
   }
@@ -164,6 +205,7 @@ export function mountKeyboard(
   root.addEventListener('pointermove', onPointerMove);
   root.addEventListener('pointerup', onPointerEnd);
   root.addEventListener('pointercancel', onPointerEnd);
+  root.addEventListener('lostpointercapture', onPointerEnd);
   root.addEventListener('click', onClick);
   render();
 
@@ -174,10 +216,12 @@ export function mountKeyboard(
     },
     destroy(): void {
       endPad(false);
+      stopRepeat();
       root.removeEventListener('pointerdown', onPointerDown);
       root.removeEventListener('pointermove', onPointerMove);
       root.removeEventListener('pointerup', onPointerEnd);
       root.removeEventListener('pointercancel', onPointerEnd);
+      root.removeEventListener('lostpointercapture', onPointerEnd);
       root.removeEventListener('click', onClick);
       root.remove();
     },
