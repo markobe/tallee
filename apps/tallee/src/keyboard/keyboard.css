@@ -1,4 +1,4 @@
-/* Keyboard B: dark graphite keys, accent ⏎, chips coloured like the sheet's syntax. */
+/* Keyboard D: dark graphite keys, accent ⏎, chips coloured like the sheet's syntax. */
 .kb {
   display: flex;
   flex-direction: column;
@@ -70,9 +70,14 @@
   align-items: center;
   justify-content: center;
 }
-.kb-row:last-child .kb-key {
-  height: 44px;
-  font-size: 15px;
+/* Keyboard D's number layer: the calculator grid of round keys, all one size. */
+.kb-round .kb-row {
+  gap: 8px;
+}
+.kb-round .kb-key {
+  height: 60px;
+  border-radius: 30px;
+  font-size: 26px;
 }
 .kb-letters .kb-key {
   height: 46px;
@@ -112,4 +117,13 @@
 /* The browser must not take a sideways slide on space as a pan (it would cancel the touch). */
 :where(.kb) .kb-pad {
   touch-action: none;
+}
+.kb-tint {
+  background: #3a2f26;
+  color: #f6cfa6;
+  font-size: 17px;
+}
+.kb-round .kb-tint,
+.kb-round .kb-utility {
+  font-size: 18px;
 }

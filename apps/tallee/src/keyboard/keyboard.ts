@@ -23,7 +23,7 @@ interface PadTouch {
 }
 
 /**
- * Keyboard B. Buttons never take focus, so the sheet keeps its cursor.
+ * Keyboard D. Buttons never take focus, so the sheet keeps its cursor.
  * A finger acts on pointerdown; a click with no pointer before it
  * (keyboard or screen-reader activation) acts on click.
  */
@@ -97,7 +97,7 @@ export function mountKeyboard(
     actions = new Map();
     cursorPads = new Set();
     repeatingKeys = new Set();
-    root.className = `kb kb-${state.layer}${state.hand === 'left' ? ' kb-left' : ''}`;
+    root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
         const div = document.createElement('div');
