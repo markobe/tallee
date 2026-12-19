@@ -5,27 +5,133 @@ import '@fontsource/jetbrains-mono/700.css';
 import './app/theme.css';
 
 import { createShell } from './app/shell';
-import { createEngineBridge } from './engine-bridge';
-import { engineOptions, loadSettings } from './settings';
+import { SheetEditor } from './editor';
+import { createEngineBridge, type LineResult } from './engine-bridge';
+import { mountKeyboard } from './keyboard';
+import { createStores, HistoryRecorder, mountPanel } from './panel';
+import { engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
 
-const SAMPLE = '# Tallee\n12 * 3\n(1200 + 34) / 4\n// the editor lands next';
+const WELCOME = `# Welcome to Tallee
+// Type on the left, results appear on the right. Tap a result to copy it.
+Rent: 1200 * 12
+Groceries: 85 * 52
+sum
+
+5 km in miles
+20% of 340
+`;
+
+const SAVE_DELAY_MS = 400;
+
+/** The result shown in the sheet list: the last line that has one. */
+function lastResult(results: LineResult[]): string {
+  return [...results].reverse().find((r) => r.kind === 'value')?.display ?? '';
+}
 
 async function start() {
   const shell = createShell(document.getElementById('app')!);
   const engine = createEngineBridge();
-  const settings = loadSettings();
+  const { sheets, history } = createStores();
+  let settings = loadSettings();
+  // A touch screen gets our keyboard instead of the system one (spec: phone keyboard B).
+  const touch = matchMedia('(pointer: coarse)').matches;
 
-  // Placeholder until the CodeMirror sheet lands: show the sample and its results.
-  const results = await engine.evaluateSheet(SAMPLE, engineOptions(settings));
-  const pre = document.createElement('pre');
-  pre.style.cssText = 'margin:0;padding:16px;font:var(--sheet-size)/var(--sheet-line) var(--font-sheet)';
-  pre.textContent = SAMPLE.split('\n')
-    .map((line, i) => `${line.padEnd(32)}${results[i]?.display ?? ''}`)
-    .join('\n');
-  shell.sheet.append(pre);
+  // Open the last edited sheet, or start with the welcome sheet.
+  const recent = (await sheets.list())[0];
+  let currentId = recent ? recent.id : (await sheets.create(WELCOME)).id;
+  const first = await sheets.open(currentId);
+  let results: LineResult[] = [];
+  let saveTimer: ReturnType<typeof setTimeout> | undefined;
+  let saveNow: (() => Promise<void>) | undefined;
+  const recorder = new HistoryRecorder(history);
+
+  const editor = new SheetEditor(shell.sheet, {
+    engine,
+    options: engineOptions(settings),
+    text: first.text,
+    systemKeyboard: !touch,
+    onResults: (r) => (results = r),
+    onChange: (text) => {
+      const id = currentId;
+      clearTimeout(saveTimer);
+      saveNow = async () => {
+        saveNow = undefined;
+        clearTimeout(saveTimer);
+        await sheets.save(id, text, lastResult(results));
+        panel.refresh();
+      };
+      saveTimer = setTimeout(() => void saveNow?.(), SAVE_DELAY_MS);
+    },
+    onLineLeave: (e) =>
+      void recorder
+        .lineLeft({ sheetId: currentId, lineKey: e.lineKey, text: e.text, result: e.result })
+        .then((entry) => entry && panel.refresh()),
+  });
+
+  const title = document.createElement('span');
+  title.className = 'title';
+  title.textContent = first.title || 'Tallee';
+
+  const panel = mountPanel(shell.panel, {
+    sheets,
+    history,
+    editor,
+    currentSheetId: () => currentId,
+    openSheet: async (id) => {
+      await saveNow?.();
+      const sheet = await sheets.open(id);
+      editor.setText(sheet.text); // reports the line being left first
+      currentId = id;
+      title.textContent = sheet.title || 'Tallee';
+      panel.refresh();
+    },
+  });
+  const wide = matchMedia('(min-width: 721px)');
+  if (wide.matches) panel.show('sheets');
+
+  // Top bar: ☰ toggles Sheets, the clock opens History (spec: side panel).
+  const button = (label: string, text: string, onClick: () => void) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'icon-button';
+    b.setAttribute('aria-label', label);
+    b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  };
+  const toggle = (tab: 'sheets' | 'history') => () => {
+    if (!shell.panel.hidden && shell.panel.dataset.tab === tab) panel.hide();
+    else {
+      panel.show(tab);
+      shell.panel.dataset.tab = tab;
+    }
+  };
+  shell.topbar.append(
+    button('Sheets', '☰', toggle('sheets')),
+    title,
+    button('History', '🕘', toggle('history')),
+  );
+
+  const keyboardOptions = (s: Settings) => ({ hand: s.keyboardHand, decimalSeparator: s.decimalSeparator });
+  const keyboard = touch ? mountKeyboard(shell.keyboard, editor, keyboardOptions(settings)) : undefined;
+  editor.focus();
 
   const info = await engine.engineInfo();
-  shell.status.textContent = `engine ${info.engineVersion} · API ${info.apiVersion}`;
+  const label = document.createElement('span');
+  label.textContent = `engine ${info.engineVersion} · API ${info.apiVersion}`;
+  const gear = document.createElement('button');
+  gear.className = 'icon-button';
+  gear.type = 'button';
+  gear.textContent = 'Settings';
+  gear.addEventListener('click', () =>
+    openSettings(document.body, settings, (next) => {
+      settings = next;
+      saveSettings(settings);
+      editor.setOptions(engineOptions(settings));
+      keyboard?.setOptions(keyboardOptions(settings));
+    }),
+  );
+  shell.status.append(label, gear);
 }
 
 void start();

@@ -40,9 +40,11 @@ body {
 
 .shell {
   display: grid;
-  grid-template-columns: var(--panel-width) 1fr;
-  grid-template-rows: 1fr auto auto;
+  height: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
   grid-template-areas:
+    'topbar topbar'
     'panel sheet'
     'panel keyboard'
     'status status';
@@ -50,7 +52,32 @@ body {
 
 .shell-panel {
   grid-area: panel;
+  width: var(--panel-width);
   border-right: 1px solid var(--line);
+}
+.shell-panel[hidden] {
+  display: none;
+}
+.shell-topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.shell-topbar .title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-topbar .icon-button {
+  font-size: 18px;
+  min-width: 40px;
+  min-height: 40px;
 }
 .shell-sheet {
   grid-area: sheet;
@@ -74,10 +101,114 @@ body {
 /* Phone: the panel becomes an overlay (track 3), the keyboard sits at the bottom (track 2). */
 @media (max-width: 720px) {
   .shell {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'sheet' 'keyboard' 'status';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'topbar' 'sheet' 'keyboard' 'status';
   }
+  /* The panel's own CSS makes it a full-screen overlay here. */
   .shell-panel {
-    display: none;
+    width: auto;
+    border-right: none;
   }
+}
+
+.shell-sheet .cm-editor {
+  height: 100%;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --results-width: 120px;
+    --sheet-size: 15px;
+  }
+}
+
+.shell-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.icon-button {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.icon-button:hover {
+  color: var(--accent);
+}
+
+.settings {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 11, 14, 0.6);
+  z-index: 10;
+}
+.settings-card {
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-sheet);
+  display: grid;
+  gap: 16px;
+}
+.settings h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.settings fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.settings legend,
+.settings-row {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.settings-row input {
+  width: 72px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+}
+.settings-example {
+  color: var(--text-faint);
+  font-family: var(--font-sheet);
+  margin-left: 8px;
+}
+.settings input[type='radio'] {
+  accent-color: var(--accent);
+}
+.settings button[data-action='close'] {
+  justify-self: end;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #1a1205;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell > * {
+  min-width: 0;
+  min-height: 0;
 }

@@ -1,4 +1,5 @@
-// Track 1 (app shell and editor). The CodeMirror 6 sheet and results column
-// land here next; other tracks use only EditorCommands.
+// Track 1 (app shell and editor). Other tracks use only EditorCommands
+// (and TextEditorCommands / describeEditorCommands in their tests).
 export type { CursorDirection, EditorCommands } from './commands';
 export { TextEditorCommands } from './text-commands';
+export { type LineLeave, SheetEditor, type SheetEditorOptions } from './sheet';

@@ -66,3 +66,11 @@ describe('MockEngineBridge', () => {
     expect((await engine.ratesStatus()).source).toBe('builtin');
   });
 });
+
+describe('MockEngineBridge labels', () => {
+  it('evaluates the text after a label', async () => {
+    const r = await one('Rent: 1200 * 12');
+    expect(r.display).toBe('14,400');
+    expect(r.spans[0]).toEqual({ start: 0, end: 5, kind: 'label' });
+  });
+});

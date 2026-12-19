@@ -1,0 +1,221 @@
+import { defaultKeymap, deleteCharBackward, history, historyKeymap } from '@codemirror/commands';
+import { EditorSelection, EditorState, type Extension } from '@codemirror/state';
+import { EditorView, keymap } from '@codemirror/view';
+import type { EngineBridge, EngineOptions, LineResult } from '../engine-bridge';
+import type { CursorDirection, EditorCommands } from './commands';
+import { chipText, lineAt, moveTarget } from './motion';
+import { lineKey, lineKeysField, lineWithKey } from './line-keys';
+import { copyResult, currentResults, resultsField, setResults } from './results';
+import { sheetTheme } from './theme';
+
+/** The cursor left a line that has a result (spec: "When history records"). */
+export interface LineLeave {
+  /** Stable while the sheet is open, through edits above the line. */
+  lineKey: string;
+  /** 0-based. */
+  lineNumber: number;
+  text: string;
+  result: LineResult;
+}
+
+export interface SheetEditorOptions {
+  engine: EngineBridge;
+  options: EngineOptions;
+  text?: string;
+  /** Called with every new set of results (status bar, history, sheet list). */
+  onResults?: (results: LineResult[], text: string) => void;
+  /**
+   * Called when the cursor leaves a line whose result is a value: Enter, a
+   * move to another line, the editor losing focus, or setText. It fires once
+   * the line's latest result is known.
+   */
+  onLineLeave?: (e: LineLeave) => void;
+  /** Called after every text change (autosave). */
+  onChange?: (text: string) => void;
+  /** What clicking a result does; the clipboard by default. */
+  copy?: (text: string) => void;
+  /**
+   * false on the phone: the sheet gets `inputmode="none"`, so the system
+   * keyboard never opens and only our keyboard edits it.
+   */
+  systemKeyboard?: boolean;
+  /** How evaluation is deferred; one animation frame by default. Tests pass their own. */
+  schedule?: (run: () => void) => void;
+}
+
+/**
+ * The sheet: a CodeMirror 6 editor with the results column. Every edit
+ * re-evaluates the whole sheet, at most once per animation frame (spec:
+ * "Engine API" -> "Tauri commands").
+ */
+export class SheetEditor implements EditorCommands {
+  readonly view: EditorView;
+  private options: EngineOptions;
+  private pending = false;
+  private goal: number | null = null;
+  private goalAt = -1;
+  /** Lines the cursor left, reported once their results are in. */
+  private leftLines = new Set<string>();
+  /** Resolves when the evaluation in flight (if any) has been applied. */
+  private settled: Promise<void> = Promise.resolve();
+
+  constructor(
+    parent: HTMLElement,
+    private readonly config: SheetEditorOptions,
+  ) {
+    this.options = config.options;
+    const extensions: Extension[] = [
+      history(),
+      keymap.of([...defaultKeymap, ...historyKeymap]),
+      EditorView.lineWrapping,
+      resultsField,
+      lineKeysField,
+      sheetTheme,
+      EditorView.contentAttributes.of({
+        'aria-label': 'Sheet',
+        spellcheck: 'false',
+        autocapitalize: 'off',
+        autocorrect: 'off',
+        ...(config.systemKeyboard === false ? { inputmode: 'none' } : {}),
+      }),
+      EditorView.updateListener.of((u) => {
+        const before = u.startState.doc.lineAt(u.startState.selection.main.head).number;
+        const after = u.state.doc.lineAt(u.state.selection.main.head).number;
+        const leftKey = lineKey(u.startState, before);
+        if (u.focusChanged && !u.view.hasFocus) this.leftLines.add(lineKey(u.state, after));
+        else if (lineWithKey(u.state, leftKey) !== after) this.leftLines.add(leftKey);
+        if (u.docChanged) {
+          this.config.onChange?.(u.state.doc.toString());
+          this.requestEvaluation();
+        } else if (this.leftLines.size && !this.pending) {
+          this.reportLeftLines();
+        }
+      }),
+    ];
+    if (config.copy) extensions.push(copyResult.of(config.copy));
+    const doc = config.text ?? '';
+    this.view = new EditorView({
+      parent,
+      // An opened sheet starts with the cursor at the end, ready to add a line.
+      state: EditorState.create({ doc, selection: EditorSelection.cursor(doc.length), extensions }),
+    });
+    this.requestEvaluation();
+  }
+
+  get results(): LineResult[] {
+    return currentResults(this.view.state);
+  }
+
+  /** Waits until the latest edit's results are shown. */
+  async idle(): Promise<void> {
+    let last: Promise<void>;
+    do {
+      last = this.settled;
+      await last;
+    } while (last !== this.settled || this.pending);
+  }
+
+  setOptions(options: EngineOptions): void {
+    this.options = options;
+    this.requestEvaluation();
+  }
+
+  private requestEvaluation(): void {
+    if (this.pending) return;
+    this.pending = true;
+    const schedule = this.config.schedule ?? ((run) => requestAnimationFrame(run));
+    let done!: () => void;
+    const settled = new Promise<void>((r) => (done = r));
+    this.settled = settled;
+    schedule(() => {
+      this.pending = false;
+      void this.evaluate().finally(done);
+    });
+  }
+
+  private async evaluate(): Promise<void> {
+    const doc = this.view.state.doc;
+    const text = doc.toString();
+    const results = await this.config.engine.evaluateSheet(text, this.options);
+    // A newer edit has its own evaluation coming; drop this stale one.
+    if (this.view.state.doc !== doc) return;
+    this.view.dispatch({ effects: setResults.of(results) });
+    this.config.onResults?.(results, text);
+    this.reportLeftLines();
+  }
+
+  private reportLeftLines(): void {
+    const { state } = this.view;
+    const results = currentResults(state);
+    for (const key of this.leftLines) {
+      const number = lineWithKey(state, key);
+      const result = number === null ? undefined : results[number - 1];
+      if (number !== null && result?.kind === 'value') {
+        this.config.onLineLeave?.({ lineKey: key, lineNumber: number - 1, text: state.doc.line(number).text, result });
+      }
+    }
+    this.leftLines.clear();
+  }
+
+  destroy(): void {
+    this.view.destroy();
+  }
+
+  // EditorCommands
+
+  private replaceSelection(text: string): void {
+    this.view.dispatch(this.view.state.replaceSelection(text), { scrollIntoView: true, userEvent: 'input' });
+  }
+
+  insertText(text: string): void {
+    this.replaceSelection(text);
+  }
+
+  insertChip(word: string): void {
+    const { state } = this.view;
+    const from = state.selection.main.from;
+    this.replaceSelection(chipText(state.sliceDoc(from - 1, from), word));
+  }
+
+  deleteBackward(): void {
+    deleteCharBackward(this.view);
+  }
+
+  enter(): void {
+    this.replaceSelection('\n');
+  }
+
+  moveCursor(direction: CursorDirection): void {
+    const { state } = this.view;
+    const { anchor, head } = state.selection.main;
+    const goal = this.goalAt === head ? this.goal : null;
+    const next = moveTarget(state.doc.toString(), anchor, head, goal, direction);
+    this.view.dispatch({ selection: EditorSelection.cursor(next.pos), scrollIntoView: true, userEvent: 'select' });
+    this.goal = next.goal;
+    this.goalAt = next.pos;
+  }
+
+  currentLine(): { text: string; number: number } {
+    const { state } = this.view;
+    return lineAt(state.doc.toString(), state.selection.main.head);
+  }
+
+  setText(text: string): void {
+    const { state } = this.view;
+    // Leaving the sheet leaves its current line; report with the results we have.
+    this.leftLines.add(lineKey(state, state.doc.lineAt(state.selection.main.head).number));
+    this.reportLeftLines();
+    this.view.dispatch({
+      changes: { from: 0, to: state.doc.length, insert: text },
+      selection: EditorSelection.cursor(text.length),
+    });
+  }
+
+  getText(): string {
+    return this.view.state.doc.toString();
+  }
+
+  focus(): void {
+    this.view.focus();
+  }
+}

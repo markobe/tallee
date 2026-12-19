@@ -46,12 +46,13 @@ export function evaluateLine(line: string, options: EngineOptions): LineResult {
   if (trimmed.startsWith('#')) return lineResult('header', whole);
   if (trimmed.startsWith('//')) return lineResult('comment', [{ ...whole[0], kind: 'comment' }]);
 
-  const tokens = tokenize(line, options);
-  const spans: Span[] = (tokens ?? []).map((t) => ({
-    start: t.start,
-    end: t.end,
-    kind: t.kind === 'number' ? 'number' : 'operator',
-  }));
+  // `Label: expr` evaluates the text after the colon.
+  const label = /^\s*[A-Za-z][\w ]*:/.exec(line);
+  const tokens = tokenize(label ? ' '.repeat(label[0].length) + line.slice(label[0].length) : line, options);
+  const spans: Span[] = label ? [{ start, end: label[0].length, kind: 'label' }] : [];
+  for (const t of tokens ?? []) {
+    spans.push({ start: t.start, end: t.end, kind: t.kind === 'number' ? 'number' : 'operator' });
+  }
   try {
     if (!tokens) throw new SyntaxError();
     const n = parse(tokens);
