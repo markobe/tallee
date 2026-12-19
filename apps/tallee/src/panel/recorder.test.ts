@@ -52,4 +52,24 @@ describe('HistoryRecorder (spec: "When history records")', () => {
     await history.clear();
     expect(await rec.lineLeft({ sheetId: 's1', lineKey: 'a', text: '1+1', result: value('2') })).not.toBeNull();
   });
+
+  it('adds no duplicate after a restart, when line keys are new', async () => {
+    const { history, rec } = setup();
+    await rec.lineLeft({ sheetId: 's1', lineKey: 'a', text: '1+1', result: value('2') });
+    await rec.lineLeft({ sheetId: 's1', lineKey: 'b', text: '5', result: value('5') });
+    const restarted = new HistoryRecorder(history, () => 500);
+    expect(await restarted.lineLeft({ sheetId: 's1', lineKey: 'new-a', text: '1+1', result: value('2') })).toBeNull();
+    expect((await history.list()).map((e) => e.expression)).toEqual(['5', '1+1']);
+    // The same calculation in another sheet is its own entry.
+    expect(await restarted.lineLeft({ sheetId: 's2', lineKey: 'x', text: '1+1', result: value('2') })).not.toBeNull();
+  });
+
+  it('after a restart, editing a line replaces the entry it had', async () => {
+    const { history, rec } = setup();
+    await rec.lineLeft({ sheetId: 's1', lineKey: 'a', text: '1+1', result: value('2') });
+    const restarted = new HistoryRecorder(history, () => 500);
+    await restarted.lineLeft({ sheetId: 's1', lineKey: 'new-a', text: '1+1', result: value('2') });
+    await restarted.lineLeft({ sheetId: 's1', lineKey: 'new-a', text: '1+2', result: value('3') });
+    expect((await history.list()).map((e) => e.expression)).toEqual(['1+2']);
+  });
 });
