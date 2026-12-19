@@ -6,11 +6,13 @@ import './app/theme.css';
 
 import { createShell } from './app/shell';
 import { SheetEditor } from './editor';
-import { createEngineBridge } from './engine-bridge';
-import { engineOptions, loadSettings, openSettings, saveSettings } from './settings';
+import { createEngineBridge, type LineResult } from './engine-bridge';
+import { mountKeyboard } from './keyboard';
+import { createStores } from './panel';
+import { engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
 
 const WELCOME = `# Welcome to Tallee
-// Type on the left, results appear on the right. Click a result to copy it.
+// Type on the left, results appear on the right. Tap a result to copy it.
 Rent: 1200 * 12
 Groceries: 85 * 52
 sum
@@ -19,24 +21,42 @@ sum
 20% of 340
 `;
 
-// Until the Sheets panel (track 3) stores sheets, one scratch sheet is kept here.
-const SCRATCH_KEY = 'tallee.scratch';
+const SAVE_DELAY_MS = 400;
+
+/** The result shown in the sheet list: the last line that has one. */
+function lastResult(results: LineResult[]): string {
+  return [...results].reverse().find((r) => r.kind === 'value')?.display ?? '';
+}
 
 async function start() {
   const shell = createShell(document.getElementById('app')!);
   const engine = createEngineBridge();
+  const { sheets } = createStores();
   let settings = loadSettings();
-  const phone = matchMedia('(pointer: coarse)').matches;
+  // A touch screen gets our keyboard instead of the system one (spec: phone keyboard B).
+  const touch = matchMedia('(pointer: coarse)').matches;
+
+  // Open the last edited sheet, or start with the welcome sheet.
+  const recent = (await sheets.list())[0];
+  const current = recent ? await sheets.open(recent.id) : { ...(await sheets.create(WELCOME)), text: WELCOME };
+  let results: LineResult[] = [];
+  let saveTimer: ReturnType<typeof setTimeout> | undefined;
 
   const editor = new SheetEditor(shell.sheet, {
     engine,
     options: engineOptions(settings),
-    text: localStorage.getItem(SCRATCH_KEY) ?? WELCOME,
-    onChange: (text) => localStorage.setItem(SCRATCH_KEY, text),
-    // The phone keyboard (track 2) replaces the system keyboard once it lands.
-    systemKeyboard: true,
+    text: current.text,
+    systemKeyboard: !touch,
+    onResults: (r) => (results = r),
+    onChange: (text) => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => void sheets.save(current.id, text, lastResult(results)), SAVE_DELAY_MS);
+    },
   });
-  if (!phone) editor.focus();
+
+  const keyboardOptions = (s: Settings) => ({ hand: s.keyboardHand, decimalSeparator: s.decimalSeparator });
+  const keyboard = touch ? mountKeyboard(shell.keyboard, editor, keyboardOptions(settings)) : undefined;
+  editor.focus();
 
   const info = await engine.engineInfo();
   const label = document.createElement('span');
@@ -50,6 +70,7 @@ async function start() {
       settings = next;
       saveSettings(settings);
       editor.setOptions(engineOptions(settings));
+      keyboard?.setOptions(keyboardOptions(settings));
     }),
   );
   shell.status.append(label, gear);
