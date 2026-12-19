@@ -153,12 +153,18 @@ body {
 .settings {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  /* Scrolls when the card is taller than the screen, so Done stays reachable. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0)
+    env(safe-area-inset-left, 0);
   background: rgba(10, 11, 14, 0.6);
   z-index: 10;
 }
 .settings-card {
+  /* Centred when it fits, top-aligned (not cut off) when it doesn't. */
+  margin: auto;
   width: min(360px, calc(100vw - 32px));
   padding: 20px;
   border: 1px solid var(--line-strong);
@@ -243,14 +249,23 @@ body {
 /* Phone: settings fill the screen. */
 @media (max-width: 720px) {
   .settings {
-    place-items: stretch;
+    background: var(--bg-sheet);
   }
   .settings-card {
+    margin: 0;
+    min-height: 100%;
+    box-sizing: border-box;
     width: 100%;
     border-radius: 0;
     border: none;
     align-content: start;
     padding: 24px 20px;
+  }
+  /* Done stays in view at the bottom while the settings scroll. */
+  .settings button[data-action='close'] {
+    position: sticky;
+    bottom: 12px;
+    box-shadow: 0 0 0 6px var(--bg-sheet);
   }
   .settings label {
     min-height: 40px;
