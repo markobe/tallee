@@ -97,3 +97,89 @@ body {
     --sheet-size: 15px;
   }
 }
+
+.shell-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.icon-button {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+.icon-button:hover {
+  color: var(--accent);
+}
+
+.settings {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 11, 14, 0.6);
+  z-index: 10;
+}
+.settings-card {
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg-sheet);
+  display: grid;
+  gap: 16px;
+}
+.settings h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.settings fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.settings legend,
+.settings-row {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.settings-row input {
+  width: 72px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+}
+.settings-example {
+  color: var(--text-faint);
+  font-family: var(--font-sheet);
+  margin-left: 8px;
+}
+.settings input[type='radio'] {
+  accent-color: var(--accent);
+}
+.settings button[data-action='close'] {
+  justify-self: end;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #1a1205;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

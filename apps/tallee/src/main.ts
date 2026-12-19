@@ -7,7 +7,7 @@ import './app/theme.css';
 import { createShell } from './app/shell';
 import { SheetEditor } from './editor';
 import { createEngineBridge } from './engine-bridge';
-import { engineOptions, loadSettings } from './settings';
+import { engineOptions, loadSettings, openSettings, saveSettings } from './settings';
 
 const WELCOME = `# Welcome to Tallee
 // Type on the left, results appear on the right. Click a result to copy it.
@@ -25,7 +25,7 @@ const SCRATCH_KEY = 'tallee.scratch';
 async function start() {
   const shell = createShell(document.getElementById('app')!);
   const engine = createEngineBridge();
-  const settings = loadSettings();
+  let settings = loadSettings();
   const phone = matchMedia('(pointer: coarse)').matches;
 
   const editor = new SheetEditor(shell.sheet, {
@@ -39,7 +39,20 @@ async function start() {
   if (!phone) editor.focus();
 
   const info = await engine.engineInfo();
-  shell.status.textContent = `engine ${info.engineVersion} · API ${info.apiVersion}`;
+  const label = document.createElement('span');
+  label.textContent = `engine ${info.engineVersion} · API ${info.apiVersion}`;
+  const gear = document.createElement('button');
+  gear.className = 'icon-button';
+  gear.type = 'button';
+  gear.textContent = 'Settings';
+  gear.addEventListener('click', () =>
+    openSettings(document.body, settings, (next) => {
+      settings = next;
+      saveSettings(settings);
+      editor.setOptions(engineOptions(settings));
+    }),
+  );
+  shell.status.append(label, gear);
 }
 
 void start();
