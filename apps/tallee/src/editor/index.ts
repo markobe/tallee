@@ -3,3 +3,4 @@
 export type { CursorDirection, EditorCommands } from './commands';
 export { TextEditorCommands } from './text-commands';
 export { type LineLeave, SheetEditor, type SheetEditorOptions } from './sheet';
+export { lineWithResult, sheetWithResults } from './copy';
