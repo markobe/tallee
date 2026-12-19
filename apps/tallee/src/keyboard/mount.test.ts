@@ -63,6 +63,38 @@ describe('mountKeyboard', () => {
     expect(ed.getText()).toBe('5 km in m ');
   });
 
+  describe('chips act on a tap, not when a swipe scrolls the row', () => {
+    const chip = () => host.querySelector<HTMLButtonElement>('button[data-chip="km"]')!;
+    const ev = (type: string, clientX: number, clientY = 10) =>
+      chip().dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, clientX, clientY, pointerId: 3 }));
+    beforeEach(() => ed.setText('5'));
+
+    it('inserts on release after a tap, once', () => {
+      ev('pointerdown', 100);
+      expect(ed.getText()).toBe('5');
+      ev('pointerup', 103);
+      expect(ed.getText()).toBe('5 km ');
+      chip().dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+      expect(ed.getText()).toBe('5 km ');
+    });
+
+    it('inserts nothing when the finger moves 10 px or more', () => {
+      ev('pointerdown', 100);
+      ev('pointermove', 80);
+      ev('pointerup', 80);
+      ev('pointerdown', 100, 10);
+      ev('pointerup', 100, 22);
+      expect(ed.getText()).toBe('5');
+    });
+
+    it('inserts nothing when the browser takes the touch to scroll', () => {
+      ev('pointerdown', 100);
+      ev('pointercancel', 100);
+      ev('pointerup', 100);
+      expect(ed.getText()).toBe('5');
+    });
+  });
+
   it('switches to letters and back, with one-shot shift', () => {
     press('Letters');
     expect(host.querySelector('button[data-chip]')).not.toBeNull();
