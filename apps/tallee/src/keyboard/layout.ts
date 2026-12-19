@@ -32,6 +32,8 @@ export interface Key {
   style: KeyStyle;
   /** Relative width in its row. */
   flex: number;
+  /** Space on the ABC layer: slide or hold to move the cursor; types on release. */
+  cursorPad?: boolean;
 }
 
 export type ChipTone = 'keyword' | 'unit' | 'money';
@@ -135,7 +137,8 @@ function letterRows(s: KeyboardState): Key[][] {
   const bottom = [
     key('123', { kind: 'layer', layer: 'numbers' }, 'utility', 1.5, 'Numbers'),
     key(':', text(': '), 'operator', 1, 'Label colon'),
-    key('space', text(' '), 'digit', 4, 'Space'),
+    { ...key('space', text(' '), 'digit', 3.5, 'Space'), cursorPad: true },
+    key('=', { kind: 'chip', word: '=' }, 'advanced', 1, 'Assign'),
     key('"', text('"'), 'operator', 1, 'Quote, for inline comments'),
     enterKey(1.5),
   ];
