@@ -72,6 +72,10 @@
   flex-direction: column;
   gap: 4px;
 }
+.panel .list > * {
+  /* Rows keep their height; the list scrolls (a column flexbox would squash them). */
+  flex-shrink: 0;
+}
 .panel .item {
   border-radius: 8px;
   background: var(--bg-sheet);
