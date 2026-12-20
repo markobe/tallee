@@ -4,7 +4,7 @@ Tallee is a notepad calculator inspired by [Numi](https://numi.app). This spec d
 
 ## Summary
 
-We can rebuild Numi’s engine from its documented and observed behavior, but numi-cli 0.18 should not be the only source of truth: it disagrees with Numi’s own docs or plain maths on 548 of 3,125 test cases. Those are mostly trig in degrees, implicit multiplication, CSS and speed units, data units, time zones and `fromunix`.
+This spec defines Tallee’s own engine, written from scratch from public documentation and observed input and output. numi-cli 0.18 is a useful reference, but not the only source of truth: on 548 of 3,125 test cases its answers differ from the published docs, the Mac app or plain maths. Those are mostly trig in degrees, implicit multiplication, CSS and speed units, data units, time zones and `fromunix`.
 
 This spec describes what our engine should do. Where numi-cli matches the docs, it is the reference and the test harness compares against it line by line. Where it doesn’t, the spec’s expected answer wins, and those cases are marked in the test file.
 
@@ -482,7 +482,7 @@ The suite has 3,125 point-mode cases, plus a comma-mode copy of each one and 24 
 
 Most cases are generated with an independent reference answer, worked out from public unit definitions, percent formulas and plain maths rather than from numi-cli. Answers checked on Marko’s Mac override both. Where numi-cli agrees with the reference (2,577 cases), it is the expected answer. Where it doesn’t (548 cases, tagged `cli-bug`), the reference wins. Run against itself, numi-cli fails exactly those 548. Cases for behavior the Mac app lacks (speed units, log x, n!) are tagged addition.
 
-| Category | Cases | numi-cli bugs |
+| Category | Cases | Differs from numi-cli |
 | --- | --- | --- |
 | Arithmetic, precedence, powers, mod, word operators, bitwise | 901 | 6 |
 | Number bases and scales | 248 | 34 |
@@ -494,7 +494,7 @@ Most cases are generated with an independent reference answer, worked out from p
 
 Comparison ignores trailing zeros (20.00 matches 20); `--strict` turns that off.
 
-Examples of numi-cli bugs:
+Examples where the spec differs from numi-cli 0.18:
 
 | Area | Input | numi-cli 0.18 | Spec expects |
 | --- | --- | --- | --- |
