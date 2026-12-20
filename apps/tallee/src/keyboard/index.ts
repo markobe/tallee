@@ -7,6 +7,11 @@ export interface KeyboardOptions {
   hand: 'right' | 'left';
   /** What the decimal key types: `.` for point, `,` for comma (Settings.decimalSeparator). */
   decimalSeparator: DecimalSeparator;
+  /**
+   * ABC layer layout (Settings → Keyboard): `hold` = F, digits carry operators on hold (default);
+   * `column` = H, an operator column. "System" in Settings means the shell doesn't mount this keyboard.
+   */
+  abcLayout?: 'hold' | 'column';
 }
 
 /** Mounts the custom keyboard into `host`. It edits the sheet only through `commands`. */
