@@ -10,6 +10,15 @@ import { linePicks, pickedLines, pickedText, setPicks } from './line-picks';
 import { copyResult, currentResults, resultsField, setResults } from './results';
 import { sheetTheme } from './theme';
 
+/**
+ * On Android, CodeMirror types through the EditContext API, which can show the
+ * system keyboard despite inputmode="none". The phone sheet types only through
+ * our keyboard, so it uses plain contenteditable instead.
+ */
+class PhoneEditorView extends EditorView {
+  static EDIT_CONTEXT = false;
+}
+
 /** The cursor left a line that has a result (spec: "When history records"). */
 export interface LineLeave {
   /** Stable while the sheet is open, through edits above the line. */
@@ -81,7 +90,8 @@ export class SheetEditor implements EditorCommands {
         spellcheck: 'false',
         autocapitalize: 'off',
         autocorrect: 'off',
-        ...(config.systemKeyboard === false ? { inputmode: 'none' } : {}),
+        // Never show the system keyboard on its own; ours is the only one (spec: "Phone keyboard").
+        ...(config.systemKeyboard === false ? { inputmode: 'none', virtualkeyboardpolicy: 'manual' } : {}),
       }),
       EditorView.updateListener.of((u) => {
         const picksBefore = pickedLines(u.startState);
@@ -104,7 +114,8 @@ export class SheetEditor implements EditorCommands {
     ];
     if (config.copy) extensions.push(copyResult.of(config.copy));
     const doc = config.text ?? '';
-    this.view = new EditorView({
+    const View = config.systemKeyboard === false ? PhoneEditorView : EditorView;
+    this.view = new View({
       parent,
       // An opened sheet starts with the cursor at the end, ready to add a line.
       state: EditorState.create({ doc, selection: EditorSelection.cursor(doc.length), extensions }),
