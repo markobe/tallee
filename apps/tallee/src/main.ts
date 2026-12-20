@@ -9,7 +9,7 @@ import { Autosave } from './app/autosave';
 import { createShell } from './app/shell';
 import { showTitle } from './app/title';
 import { toast } from './app/toast';
-import { SheetEditor } from './editor';
+import { SheetEditor, type UndoState } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
 import { type KeyboardHandle, type KeyboardOptions, mountKeyboard } from './keyboard';
 import { createStores, HistoryRecorder, mountPanel } from './panel';
@@ -71,6 +71,8 @@ async function start() {
 
   // Set once the bottom bar exists: shows Copy N lines while lines are ticked.
   let showPicks: (count: number) => void = () => {};
+  // Set once the top bar exists: greys out Undo and Clear all when they can't act.
+  let showUndoState: (state: UndoState) => void = () => {};
   const editor = new SheetEditor(shell.sheet, {
     engine,
     options: engineOptions(settings),
@@ -78,6 +80,7 @@ async function start() {
     systemKeyboard: !ours,
     copy: (text) => copyText(text),
     onPicks: (n) => showPicks(n),
+    onUndoState: (state) => showUndoState(state),
     onResults: (r) => (results = r),
     onChange: (text) => {
       autosave.edited(text);
@@ -142,9 +145,26 @@ async function start() {
       shell.panel.dataset.tab = tab;
     }
   };
+  // Top right: Undo, Clear all, History (spec: "Undo and Clear all").
+  const undoButton = button('Undo', '↶', () => editor.undo());
+  const clearButton = button('Clear all', '🧹', () => {
+    editor.clearAll();
+    toast('Sheet cleared · ↶ to undo');
+  });
+  for (const b of [undoButton, clearButton]) {
+    // Keep the sheet's focus and selection while pressing.
+    b.addEventListener('mousedown', (e) => e.preventDefault());
+  }
+  showUndoState = ({ canUndo, empty }) => {
+    undoButton.disabled = !canUndo;
+    clearButton.disabled = empty;
+  };
+  showUndoState({ canUndo: editor.canUndo(), empty: editor.getText() === '' });
   shell.topbar.append(
     button('Sheets', '☰', toggle('sheets')),
     title,
+    undoButton,
+    clearButton,
     button('History', '🕘', toggle('history')),
   );
 
