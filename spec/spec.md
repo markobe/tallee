@@ -222,7 +222,7 @@ An unparseable line, an unknown word with nothing to evaluate, unbalanced parent
 
 ### Additions (not in Numi)
 
-- `div` is integer division, rounding down like Python’s `//`: `7 div 2` is 3, `-7 div 2` is -4, `7.5 div 2` is 3. It sits with `*`, `/` and `mod`. A unit on the left stays (`7 m div 2` is 3 m); dividing by zero is an error.
+- `div` is integer division, rounding down (floor division): `7 div 2` is 3, `-7 div 2` is -4, `7.5 div 2` is 3. It sits with `*`, `/` and `mod`. A unit on the left stays (`7 m div 2` is 3 m); dividing by zero is an error. `//` is not an operator: at the start of a line it makes a comment (Marko, 2026-12-20).
 - `%` as modulo is a setting, `percent_meaning` (Percent by default, as in Numi). With Modulo, `%` followed by a value is modulo, Python style, so the result has the sign of the right side: `10 % 3` is 1, `-7 % 3` is 2, `7 % -3` is -2. When nothing follows or a percent word follows (`of`, `on`, `off`), `%` stays a percentage: `10%`, `5% of 20`, `$10 - 40%`. `mod` keeps the reference behavior (`-10 mod 3` is -1) in both settings.
 
 ## Engine: numbers, percentages and functions
