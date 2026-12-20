@@ -11,6 +11,7 @@ package app.tallee
 import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -23,6 +24,15 @@ class MainActivity : TauriActivity() {
 
     // Portrait only for now; landscape is issue #56.
     requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+
+    // The sheet uses Tallee's own keyboard, so the system keyboard must not
+    // open when the window gets focus back (after the app switcher). Text
+    // fields that ask for it (search, rename, the System keyboard setting)
+    // still get it.
+    window.setSoftInputMode(
+      WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN or
+        WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
+    )
 
     // The graphite background behind the bars; light icons on top of it.
     window.decorView.setBackgroundColor(Color.parseColor("#14161B"))
