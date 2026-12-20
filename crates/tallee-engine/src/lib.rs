@@ -146,9 +146,10 @@ impl std::error::Error for EvalError {}
 pub enum LineKind {
     /// Blank line: no result shown; ends a block for `sum`.
     Empty,
-    /// A `#` header line.
+    /// A line that starts with `#`: a comment that also names the sheet.
     Header,
-    /// A `//` comment line.
+    /// Not produced since API 4 (`//` became floor division); kept so front ends
+    /// that match on it still compile.
     Comment,
     /// A line with a value.
     Value,
@@ -259,7 +260,6 @@ impl LineResult {
 enum Prepared {
     Empty,
     Header(Vec<(usize, usize, SpanKind)>),
-    Comment(Vec<(usize, usize, SpanKind)>),
     /// The expression text, with the same char positions as the line: labels,
     /// quoted text and comments are blanked out. Plus the spans for those parts.
     Expr(String, Vec<(usize, usize, SpanKind)>),
@@ -276,9 +276,6 @@ fn prepare(text: &str) -> Prepared {
     let starts = |p: &str| cs[first..].iter().collect::<String>().starts_with(p);
     if starts("#") {
         return Prepared::Header(vec![(first, last, SpanKind::Header)]);
-    }
-    if starts("//") {
-        return Prepared::Comment(vec![(first, last, SpanKind::Comment)]);
     }
     let mut out = cs.clone();
     let mut spans = Vec::new();
@@ -297,7 +294,8 @@ fn prepare(text: &str) -> Prepared {
             i = stop;
             continue;
         }
-        if c == '/' && cs.get(i + 1) == Some(&'/') {
+        // `#` comments out the rest of the line (spec: "Line types")
+        if c == '#' {
             for o in out.iter_mut().skip(i) {
                 *o = ' ';
             }
@@ -335,12 +333,6 @@ fn eval_one(text: &str, options: &Options, sheet: &mut Sheet) -> LineResult {
             return LineResult {
                 spans: spans::to_utf16(text, r),
                 ..LineResult::of_kind(LineKind::Header)
-            };
-        }
-        Prepared::Comment(r) => {
-            return LineResult {
-                spans: spans::to_utf16(text, r),
-                ..LineResult::of_kind(LineKind::Comment)
             };
         }
         Prepared::Expr(s, r) => (s, r),
