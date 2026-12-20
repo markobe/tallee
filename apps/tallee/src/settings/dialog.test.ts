@@ -89,10 +89,11 @@ describe('settings dialog', () => {
     dialog.remove();
   });
 
-  it('picks the phone keyboard: F, H or System', () => {
+  it('picks the phone keyboard: F or System', () => {
     const { dialog, onChange } = open();
     expect(dialog.querySelector<HTMLInputElement>('input[name=keyboard][value=F]')!.checked).toBe(true);
-    for (const value of ['H', 'system', 'F'] as const) {
+    expect(dialog.querySelector('input[name=keyboard][value=H]')).toBeNull();
+    for (const value of ['system', 'F'] as const) {
       const radio = dialog.querySelector<HTMLInputElement>(`input[name=keyboard][value=${value}]`)!;
       radio.checked = true;
       radio.dispatchEvent(new Event('change', { bubbles: true }));

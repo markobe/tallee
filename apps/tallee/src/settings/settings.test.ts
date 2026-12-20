@@ -91,16 +91,17 @@ describe('phone keyboard setting', () => {
   it('defaults to F and repairs unknown values', () => {
     expect(DEFAULT_SETTINGS.keyboard).toBe('F');
     const storage = new MemoryStorage();
-    storage.setItem('tallee.settings', JSON.stringify({ keyboard: 'H' }));
-    expect(loadSettings(storage).keyboard).toBe('H');
+    storage.setItem('tallee.settings', JSON.stringify({ keyboard: 'system' }));
+    expect(loadSettings(storage).keyboard).toBe('system');
+    storage.setItem('tallee.settings', JSON.stringify({ keyboard: 'H' })); // H was dropped
+    expect(loadSettings(storage).keyboard).toBe('F');
     storage.setItem('tallee.settings', JSON.stringify({ keyboard: 'Q' }));
     expect(loadSettings(storage).keyboard).toBe('F');
   });
 
   it("mounts Tallee's keyboard on a touch screen unless System is chosen", () => {
-    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, true)).toMatchObject({ ours: true, abcLayout: 'hold' });
-    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'H' }, true)).toMatchObject({ ours: true, abcLayout: 'column' });
-    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'system' }, true)).toMatchObject({ ours: false, abcLayout: 'hold' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, true)).toEqual({ ours: true, numbersHeight: 1, lettersHeight: 1 });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'system' }, true).ours).toBe(false);
     expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, false).ours).toBe(false);
   });
 
@@ -117,9 +118,9 @@ describe('phone keyboard setting', () => {
 
   it('resets heights saved before the new 100% (keyboards 1.2 x the old ABC height) once', () => {
     const storage = new MemoryStorage();
-    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 1.2, lettersHeight: 0.8, keyboard: 'H' }));
+    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 1.2, lettersHeight: 0.8, keyboard: 'system' }));
     const s = loadSettings(storage);
-    expect(s).toMatchObject({ numbersHeight: 1, lettersHeight: 1, keyboard: 'H' });
+    expect(s).toMatchObject({ numbersHeight: 1, lettersHeight: 1, keyboard: 'system' });
     saveSettings({ ...s, numbersHeight: 1.2 }, storage);
     expect(loadSettings(storage).numbersHeight).toBe(1.2);
   });
@@ -131,7 +132,7 @@ describe('phone keyboard setting', () => {
 
   it('reloads only when switching between System and our keyboards on a touch screen', () => {
     const f = { ...DEFAULT_SETTINGS, keyboard: 'F' as const };
-    expect(needsReload(f, { ...f, keyboard: 'H' }, true)).toBe(false);
+    expect(needsReload(f, { ...f }, true)).toBe(false);
     expect(needsReload(f, { ...f, keyboard: 'system' }, true)).toBe(true);
     expect(needsReload({ ...f, keyboard: 'system' }, f, true)).toBe(true);
     expect(needsReload(f, { ...f, keyboard: 'system' }, false)).toBe(false);
