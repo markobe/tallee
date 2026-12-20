@@ -57,6 +57,11 @@ export function mountKeyboard(
   /** Chips: act only on a tap, so a swipe that scrolls their row presses nothing. */
   let tapOnly = new Set<HTMLElement>();
   let tap: { button: HTMLElement; pointerId: number; x: number; y: number } | null = null;
+  /** Keys with a hold alternative (ABC layer's 0): what holding them types. */
+  let holdKeys = new Map<HTMLElement, KeyAction>();
+  /** The touch on such a key now in progress, if any. */
+  let press: { button: HTMLElement; pointerId: number; timer: ReturnType<typeof setTimeout>; fired: boolean } | null =
+    null;
   /** The held repeating key (⌫), if any. */
   let held: { pointerId: number; timer: ReturnType<typeof setTimeout> } | null = null;
 
@@ -91,6 +96,14 @@ export function mountKeyboard(
     const b = button(k.label, k.aria, `kb-key kb-${k.style}`, k.action);
     b.style.flex = String(k.flex);
     if (k.repeat) repeatingKeys.add(b);
+    if (k.hold) {
+      holdKeys.set(b, k.hold.action);
+      const hint = document.createElement('span');
+      hint.className = 'kb-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = k.hold.label;
+      b.append(hint);
+    }
     if (k.cursorPad) {
       cursorPads.add(b);
       b.classList.add('kb-pad');
@@ -113,6 +126,8 @@ export function mountKeyboard(
     cursorPads = new Set();
     repeatingKeys = new Set();
     tapOnly = new Set();
+    endPress(false);
+    holdKeys = new Map();
     tap = null;
     root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
@@ -157,6 +172,8 @@ export function mountKeyboard(
       tap = { button: b, pointerId: e.pointerId, x: e.clientX, y: e.clientY };
       return;
     }
+    const alt = holdKeys.get(b);
+    if (alt) return startPress(b, e.pointerId, alt);
     run(action);
     if (repeatingKeys.has(b)) {
       // Capture, so the lift still reaches us if the finger slides off the keyboard.
@@ -214,8 +231,30 @@ export function mountKeyboard(
       if (e.type === 'pointerup' && !movedTooFar(e, t) && action) run(action);
     }
     if (held && e.pointerId === held.pointerId) stopRepeat();
+    if (press && e.pointerId === press.pointerId) endPress(e.type === 'pointerup');
     if (!pad || e.pointerId !== pad.pointerId) return;
     endPad(e.type === 'pointerup');
+  }
+
+  function startPress(b: HTMLElement, pointerId: number, alt: KeyAction): void {
+    endPress(false);
+    capture(b, pointerId);
+    const p = { button: b, pointerId, fired: false, timer: setTimeout(() => {}, 0) };
+    p.timer = setTimeout(() => {
+      p.fired = true;
+      run(alt);
+    }, HOLD_MS);
+    press = p;
+  }
+
+  /** Finish a touch on a key with a hold alternative: a lift before the hold types the key. */
+  function endPress(lifted: boolean): void {
+    if (!press) return;
+    const { button: b, timer, fired } = press;
+    press = null;
+    clearTimeout(timer);
+    const action = actions.get(b);
+    if (lifted && !fired && action) run(action);
   }
 
   /** Finish the space-bar touch; `typed` is true when the finger lifted normally. */
@@ -261,6 +300,7 @@ export function mountKeyboard(
       render();
     },
     destroy(): void {
+      endPress(false);
       endPad(false);
       stopRepeat();
       root.removeEventListener('pointerdown', onPointerDown);
