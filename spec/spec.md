@@ -169,6 +169,7 @@ Both layouts insert operators as the number layer does. There are no `:` and `"`
   - Portrait only for now (Marko, 2026-12-19): the Android app stays upright when the phone is turned. Landscape support is [issue #56](https://github.com/markobe/tallee/issues/56).
   - No pinch or double-tap zoom; text size is a setting instead.
   - The top bar shows the open sheet's title: its first non-empty line, without a leading `#` header mark (`# Rent` shows as `Rent`), or `Tallee` if there is none. It follows the sheet as you type, updating with each autosave, so a new sheet's `Untitled-2` turns into its first line.
+  - **Undo and Clear all** (Marko, 2026-12-20): the top bar's right end holds ↶ Undo, 🧹 Clear all, then 🕘 History. Undo steps back through the open sheet's edits (Ctrl+Z does the same) and is greyed out when there is nothing to undo. Clear all empties the sheet in one step, which Undo brings back whole; it is greyed out when the sheet is already empty, and a short note says "Sheet cleared · ↶ to undo". Opening another sheet starts a fresh undo history, so Undo never brings one sheet's text into another.
 - **Windows:** a small window with a global hotkey to show or hide it, and optionally a tray icon.
 - **Plugins:** Numi’s JavaScript extensions (`numi.addUnit`, `numi.addFunction`, `numi.setVariable`) are out of scope for the first version, but the engine keeps units and functions in tables so they can be added later.
 
