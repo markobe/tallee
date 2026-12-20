@@ -67,6 +67,11 @@ export function openSettings(
         <label><input type="radio" name="hand" value="right"> Right</label>
         <label><input type="radio" name="hand" value="left"> Left</label>
       </fieldset>
+      <fieldset>
+        <legend>Phone keyboard height</legend>
+        <label class="settings-slider"><span class="settings-slider-name">Numbers</span><input type="range" name="numbers-height" min="0.7" max="1.5" step="0.05"> <span data-value="numbers-height"></span></label>
+        <label class="settings-slider"><span class="settings-slider-name">ABC</span><input type="range" name="letters-height" min="0.7" max="1.5" step="0.05"> <span data-value="letters-height"></span></label>
+      </fieldset>
       <div class="settings-row settings-rates" ${rates ? '' : 'hidden'}>
         <span data-rates>Currency rates…</span>
         <button type="button" class="icon-button" data-action="refresh-rates">Refresh</button>
@@ -82,6 +87,23 @@ export function openSettings(
   input(`input[name=percent][value=${settings.percentMeaning}]`).checked = true;
   input(`input[name=format][value=${settings.numberFormat}]`).checked = true;
   input('input[name=precision]').value = String(settings.precision);
+  const sliders = { 'numbers-height': 'numbersHeight', 'letters-height': 'lettersHeight' } as const;
+  const showHeight = (name: keyof typeof sliders, v: number) =>
+    (dialog.querySelector<HTMLElement>(`[data-value=${name}]`)!.textContent = `${Math.round(v * 100)}%`);
+  for (const [name, key] of Object.entries(sliders) as [keyof typeof sliders, 'numbersHeight' | 'lettersHeight'][]) {
+    input(`input[name=${name}]`).value = String(settings[key]);
+    showHeight(name, settings[key]);
+  }
+  // Sliders report while they move, so the keyboard resizes live.
+  dialog.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (!(t.name in sliders)) return;
+    const name = t.name as keyof typeof sliders;
+    const v = Number(t.value);
+    showHeight(name, v);
+    settings = { ...settings, [sliders[name]]: v };
+    onChange(settings);
+  });
 
   dialog.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;

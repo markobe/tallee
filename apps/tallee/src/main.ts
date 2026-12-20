@@ -168,11 +168,11 @@ async function start() {
     button('History', '🕘', toggle('history')),
   );
 
-  const keyboardOptions = (s: Settings): KeyboardOptions => ({
-    hand: s.keyboardHand,
-    decimalSeparator: s.decimalSeparator,
-    abcLayout: keyboardSetup(s, touch).abcLayout, // F = 'hold', H = 'column'
-  });
+  const keyboardOptions = (s: Settings): KeyboardOptions => {
+    const { abcLayout, numbersHeight, lettersHeight } = keyboardSetup(s, touch);
+    // F = 'hold', H = 'column'; heights come from the Settings sliders.
+    return { hand: s.keyboardHand, decimalSeparator: s.decimalSeparator, abcLayout, numbersHeight, lettersHeight };
+  };
   if (ours) keyboard = mountKeyboard(shell.keyboard, editor, keyboardOptions(settings));
   editor.focus();
 
