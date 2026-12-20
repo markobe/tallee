@@ -132,9 +132,9 @@ A variable is defined by a line that starts with its name and `=` (`rent = $900`
 | ⌫ | Deletes the selection, or the character before the cursor. Holding it keeps deleting, like the standard Android keyboard: one delete on press, then after 400 ms a delete every 100 ms, speeding up to every 40 ms after 10 repeats, until the finger lifts. Same on both layers. |
 | ◀ ▶ | Move the cursor one character left or right |
 
-**ABC layer** (Marko, 2026-12-20, so a whole line can be typed without going back to numbers): ABC switches to letters with digits and operators, and no chip rows. There are two layouts, picked by the keyboard's `abcLayout` option (Settings → Keyboard): **F** (`hold`, the default) and **H** (`column`). Settings → Keyboard also offers **System**: Tallee's keyboard is not shown and the sheet takes Android's own keyboard (the shell's part).
+**ABC layer** (Marko, 2026-12-20, so a whole line can be typed without going back to numbers): ABC switches to letters with digits and operators, and no chip rows. This is layout **F**; Settings → Phone keyboard offers it (the default) or **System**: Tallee's keyboard is not shown and the sheet takes Android's own keyboard (the shell's part). Layout H (an operator column) was tried and dropped (Marko, 2026-12-20).
 
-**F, digits with operators on hold** (default), right hand, top to bottom:
+**F, digits with operators on hold**, right hand, top to bottom:
 
 - `1` `2` `3` `4` `5` `6` `7` `8` `9` `0`; each digit also carries an operator, shown small in its corner: 1 `+`, 2 `−`, 3 `×`, 4 `/`, 5 `^`, 6 `%`, 7 `(`, 8 `)`, 9 `=`, 0 the decimal.
 - `qwertyuiop`
@@ -142,21 +142,11 @@ A variable is defined by a line that starts with its name and `=` (`rent = $900`
 - ⇧ `zxcvbnm` ⌫
 - **123** (back to numbers), `(`, space, `)`, `=` (assign, a word chip like the number layer's `=`), ⏎
 
-**H, operator column**, right hand, top to bottom:
+On the left hand the bottom row reads ⏎ `=` `)` space `(` **123**.
 
-| Keys | Operator column |
-| --- | --- |
-| `1` `2` `3` `4` `5` `6` `7` `8` `9` `0` | `%` |
-| `qwertyuiop` | `/` |
-| `asdfghjkl` `+` | `×` |
-| ⇧ `zxcvbnm` ⌫ | `−` |
-| **123**, `(`, space, `)`, `=`, ⏎ | |
+**Hold keys:** a digit types itself when the finger lifts; holding it for 400 ms types its second character instead (at that moment) and nothing more on lift. A cancelled touch types nothing. The second character inserts what the number layer's key for it inserts (` + `, `^`, the `=` word chip). The decimal follows the setting (`.` or `,`). The accessible name says both, for example "1, hold for plus" and "0, hold for decimal point"; keyboard or screen-reader activation types the digit.
 
-In H the operators sit in a column on the same side as the number layer's, so they are in the same place on both layers. On the left hand H mirrors every row (the operator column is on the left); in both layouts the bottom row reads ⏎ `=` `)` space `(` **123**.
-
-**Hold keys** (both layouts): a digit that carries a second character types the digit when the finger lifts; holding it for 400 ms types the second character instead (at that moment) and nothing more on lift. A cancelled touch types nothing. The second character inserts what the number layer's key for it inserts (` + `, `^`, the `=` word chip). In H only `0` carries one, the decimal (Marko, 2026-12-20, for now). The decimal follows the setting (`.` or `,`). The accessible name says both, for example "1, hold for plus" and "0, hold for decimal point"; keyboard or screen-reader activation types the digit.
-
-Both layouts insert operators as the number layer does. There are no `:` and `"` keys. ⇧ capitalises the next letter only.
+There are no `:` and `"` keys. ⇧ capitalises the next letter only.
 
 **Space bar as a cursor pad** (ABC layer), like the standard Android keyboard: sliding a finger sideways along space moves the cursor one character per 12 px of travel (left or right, following the finger), and holding space for 400 ms without moving also starts cursor mode, so a slide after it moves the cursor too. Once cursor mode starts, lifting the finger types nothing; a plain tap types one space when the finger lifts. While in cursor mode the space key is highlighted. Keyboard or screen-reader activation of space types a space. The keyboard opens on the number layer.
 
