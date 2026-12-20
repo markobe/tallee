@@ -130,7 +130,6 @@ describe('mountKeyboard', () => {
   describe('0 on the letter layer: tap for 0, hold for the decimal', () => {
     beforeEach(() => {
       vi.useFakeTimers();
-      kb.setOptions({ hand: 'right', decimalSeparator: 'point', abcLayout: 'column' });
       press('Letters');
     });
     afterEach(() => vi.useRealTimers());
@@ -147,12 +146,12 @@ describe('mountKeyboard', () => {
     });
 
     it('types the decimal after a 400 ms hold, and nothing on lift', () => {
-      press('1');
+      press('1, hold for plus');
       ptr('pointerdown');
       vi.advanceTimersByTime(400);
       expect(ed.getText()).toBe('1.');
       ptr('pointerup');
-      press('5');
+      press('5, hold for power');
       expect(ed.getText()).toBe('1.5');
     });
 
@@ -168,13 +167,14 @@ describe('mountKeyboard', () => {
     });
   });
 
-  it('types a whole line without leaving the letter layer (H)', () => {
+  it('shows layout F even when the old H option is passed (H was dropped)', () => {
     kb.setOptions({ hand: 'right', decimalSeparator: 'point', abcLayout: 'column' });
-    press('Letters', 'r', 'Assign', '1', '2', 'Multiply', 'Open bracket', 'r', 'Plus', '3', 'Close bracket');
-    expect(ed.getText()).toBe('r = 12 × (r + 3)');
+    press('Letters');
+    expect(host.querySelector('button[aria-label="Percent"]')).toBeNull();
+    expect(host.querySelector('button[aria-label="1, hold for plus"]')).not.toBeNull();
   });
 
-  it('types operators from held digits on the letter layer (F, the default)', () => {
+  it('types operators from held digits on the letter layer', () => {
     vi.useFakeTimers();
     try {
       press('Letters', 'r');
