@@ -15,6 +15,10 @@ export interface Settings {
   keyboard: PhoneKeyboard;
   /** Size of the sheet's text. */
   fontSize: FontSize;
+  /** Height scale of the keyboard's number layer, 0.7 to 1.5 (spec: "Settings"). */
+  numbersHeight: number;
+  /** Height scale of the keyboard's ABC layer, 0.7 to 1.5. */
+  lettersHeight: number;
 }
 
 export type FontSize = 'small' | 'medium' | 'large';
@@ -35,10 +39,21 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   keyboardHand: 'right',
   keyboard: 'F',
   fontSize: 'medium',
+  numbersHeight: 1,
+  lettersHeight: 1,
 });
 
 const KEY = 'tallee.settings';
 const MAX_PRECISION = 20;
+export const KEYBOARD_HEIGHT = { min: 0.7, max: 1.5, step: 0.05 } as const;
+
+/** A keyboard height scale clamped to its range and rounded to a slider step. */
+function keyboardHeight(v: unknown, fallback: number): number {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return fallback;
+  const { min, max, step } = KEYBOARD_HEIGHT;
+  const stepped = Math.round(v / step) * step;
+  return Number(Math.min(max, Math.max(min, stepped)).toFixed(2));
+}
 
 /** The part of `Storage` we use, so tests can pass an in-memory one. */
 export interface KeyValueStore {
@@ -72,6 +87,8 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     keyboardHand: oneOf(raw.keyboardHand, ['right', 'left'], d.keyboardHand),
     keyboard: oneOf(raw.keyboard, ['F', 'H', 'system'], d.keyboard),
     fontSize: oneOf(raw.fontSize, ['small', 'medium', 'large'], d.fontSize),
+    numbersHeight: keyboardHeight(raw.numbersHeight, d.numbersHeight),
+    lettersHeight: keyboardHeight(raw.lettersHeight, d.lettersHeight),
   };
 }
 
@@ -105,8 +122,16 @@ export function applySettings(
  * (F or H, which differ in the ABC layer) on a touch screen, unless System is
  * chosen; then the sheet takes Android's keyboard.
  */
-export function keyboardSetup(s: Settings, touch: boolean): { ours: boolean; abcLayout: 'hold' | 'column' } {
-  return { ours: touch && s.keyboard !== 'system', abcLayout: s.keyboard === 'H' ? 'column' : 'hold' };
+export function keyboardSetup(
+  s: Settings,
+  touch: boolean,
+): { ours: boolean; abcLayout: 'hold' | 'column'; numbersHeight: number; lettersHeight: number } {
+  return {
+    ours: touch && s.keyboard !== 'system',
+    abcLayout: s.keyboard === 'H' ? 'column' : 'hold',
+    numbersHeight: s.numbersHeight,
+    lettersHeight: s.lettersHeight,
+  };
 }
 
 /** Switching between System and our keyboards needs a fresh editor, so the screen reloads. */
