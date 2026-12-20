@@ -353,6 +353,11 @@ describe('SheetEditor copy lines', () => {
       expect(editor.pickedLines()).toEqual([]);
       await vi.advanceTimersByTimeAsync(1);
       expect(editor.pickedLines()).toEqual([3]);
+      // Lifting the finger isn't a tap that would drop the line again.
+      line(host, 3).dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerType: 'touch' }));
+      line(host, 3).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+      line(host, 3).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      expect(editor.pickedLines()).toEqual([3]);
       editor.clearPicks();
       // Moving the finger (scrolling) or lifting it early cancels the hold.
       down(line(host, 2));
@@ -365,6 +370,16 @@ describe('SheetEditor copy lines', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('a stray caret move from a tap keeps the pick', async () => {
+    const { editor } = sheet(text, { systemKeyboard: false });
+    await editor.idle();
+    editor.view.dispatch({ selection: EditorSelection.range(0, 5) });
+    expect(editor.pickedLines()).toEqual([1]);
+    editor.view.dispatch({ selection: EditorSelection.cursor(text.indexOf('Food')), userEvent: 'select.pointer' });
+    expect(editor.pickedLines()).toEqual([1]);
+    expect(editor.view.state.selection.main.empty).toBe(false);
   });
 
   it('Escape ends picking', async () => {

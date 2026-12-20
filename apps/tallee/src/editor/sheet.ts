@@ -6,7 +6,7 @@ import type { CursorDirection, EditorCommands } from './commands';
 import { sheetWithResults } from './copy';
 import { chipText, lineAt, moveTarget } from './motion';
 import { lineKey, lineKeysField, lineWithKey } from './line-keys';
-import { linePicks, pickedLines, pickedText, setPicks } from './line-picks';
+import { clearSpec, linePicks, pickedLines, pickedText } from './line-picks';
 import { copyResult, currentResults, resultsField, setResults } from './results';
 import { sheetTheme } from './theme';
 
@@ -83,7 +83,7 @@ export class SheetEditor implements EditorCommands {
       EditorView.lineWrapping,
       resultsField,
       lineKeysField,
-      linePicks,
+      linePicks(config.systemKeyboard === false),
       sheetTheme,
       EditorView.contentAttributes.of({
         'aria-label': 'Sheet',
@@ -144,10 +144,7 @@ export class SheetEditor implements EditorCommands {
 
   /** Stop picking: drop the ticks and the selection. */
   clearPicks(): void {
-    this.view.dispatch({
-      effects: setPicks.of(null),
-      selection: EditorSelection.cursor(this.view.state.selection.main.head),
-    });
+    this.view.dispatch(clearSpec(this.view.state));
   }
 
   /** Waits until the latest edit's results are shown. */
