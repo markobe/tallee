@@ -140,8 +140,30 @@ export class SheetEditor implements EditorCommands {
       // An opened sheet starts with the cursor at the end, ready to add a line.
       state: EditorState.create({ doc, selection: EditorSelection.cursor(doc.length), extensions }),
     });
+    if (config.systemKeyboard === false) this.keepSystemKeyboardHidden();
     this.reportUndoState(this.view.state);
     this.requestEvaluation();
+  }
+
+  private stopHidingKeyboard?: () => void;
+
+  /**
+   * Coming back from the app switcher, Android can show the system keyboard
+   * for the focused sheet even with inputmode none (spec: "Phone keyboard").
+   * The window keeps it hidden too (MainActivity); this hides it on the web side.
+   */
+  private keepSystemKeyboardHidden(): void {
+    const hide = () => {
+      if (document.visibilityState === 'hidden') return;
+      const vk = (navigator as Navigator & { virtualKeyboard?: { hide(): void } }).virtualKeyboard;
+      vk?.hide();
+    };
+    document.addEventListener('visibilitychange', hide);
+    window.addEventListener('focus', hide);
+    this.stopHidingKeyboard = () => {
+      document.removeEventListener('visibilitychange', hide);
+      window.removeEventListener('focus', hide);
+    };
   }
 
   get results(): LineResult[] {
@@ -250,6 +272,7 @@ export class SheetEditor implements EditorCommands {
   }
 
   destroy(): void {
+    this.stopHidingKeyboard?.();
     this.view.destroy();
   }
 
