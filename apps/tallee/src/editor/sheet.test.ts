@@ -285,19 +285,94 @@ describe('SheetEditor copy lines', () => {
     expect(host.querySelector('.cm-editor')!.classList.contains('cm-tl-picking')).toBe(false);
   });
 
-  it('tapping a tick adds or drops that line', async () => {
+  const tap = (el: Element) => {
+    el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  };
+  const line = (host: HTMLElement, n: number) => host.querySelectorAll<HTMLElement>('.cm-line')[n - 1]!;
+
+  it('tapping a line below or above extends the block; the end lines drop', async () => {
     const onPicks = vi.fn();
-    const { editor, host } = sheet(text, { onPicks });
+    const copy = vi.fn();
+    const { editor, host } = sheet(text, { onPicks, copy });
     await editor.idle();
     editor.view.dispatch({ selection: EditorSelection.range(text.indexOf('Fuel'), text.indexOf(': 40')) });
     expect(editor.pickedLines()).toEqual([2]);
-    const tick = (n: number) => host.querySelectorAll<HTMLElement>('.cm-tl-pick')[n - 1]!;
-    tick(4).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-    tick(1).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-    tick(2).dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
-    expect(editor.pickedLines()).toEqual([1, 4]);
+    tap(line(host, 4)); // below: extend down
+    expect(editor.pickedLines()).toEqual([2, 3, 4]);
+    tap(host.querySelectorAll('.cm-tl-pick')[0]!); // the tick above: extend up
+    expect(editor.pickedLines()).toEqual([1, 2, 3, 4]);
+    tap(host.querySelectorAll('.cm-tl-result')[0]!); // the result on line 2: a middle line, no change
+    expect(editor.pickedLines()).toEqual([1, 2, 3, 4]);
+    expect(copy).not.toHaveBeenCalled(); // a tap on a result picks, it doesn't copy
+    tap(line(host, 4)); // the last line: drop it
+    tap(line(host, 1)); // the first line: drop it
+    expect(editor.pickedLines()).toEqual([2, 3]);
     expect(onPicks).toHaveBeenLastCalledWith(2);
-    expect(editor.copyPickedText()).toBe('# Trip\n40 + 50 = 90');
+    // The selection covers exactly the picked lines, for the system Copy.
+    const { from, to } = editor.view.state.selection.main;
+    expect(editor.view.state.sliceDoc(from, to)).toBe('Fuel: 40\nFood: 25 * 2');
+    expect(editor.copyPickedText()).toBe('Fuel: 40\nFood: 25 * 2 = 50');
+    tap(line(host, 3));
+    tap(line(host, 2)); // dropping the last ticked line ends picking
+    expect(editor.pickedLines()).toEqual([]);
+  });
+
+  it('snaps a selection to whole lines on the phone', async () => {
+    const { editor } = sheet(text, { systemKeyboard: false });
+    await editor.idle();
+    const sel = () => {
+      const { anchor, head } = editor.view.state.selection.main;
+      return [anchor, head];
+    };
+    const l = (n: number) => editor.view.state.doc.line(n);
+    // Dragging down from the middle of line 2 into line 3.
+    editor.view.dispatch({ selection: EditorSelection.range(l(2).from + 3, l(3).from + 4), userEvent: 'select' });
+    expect(sel()).toEqual([l(2).from, l(3).to]);
+    // Dragging up: the head goes to the start of line 1.
+    editor.view.dispatch({ selection: EditorSelection.range(l(3).to - 2, l(1).from + 2), userEvent: 'select' });
+    expect(sel()).toEqual([l(3).to, l(1).from]);
+    // A plain cursor isn't touched.
+    editor.view.dispatch({ selection: EditorSelection.cursor(l(2).from + 3), userEvent: 'select' });
+    expect(sel()).toEqual([l(2).from + 3, l(2).from + 3]);
+    // Not on the desktop: there a selection stays as made.
+    const desk = sheet(text);
+    desk.editor.view.dispatch({ selection: EditorSelection.range(l(2).from + 3, l(3).from + 4), userEvent: 'select' });
+    expect(desk.editor.view.state.selection.main.from).toBe(l(2).from + 3);
+  });
+
+  it('a 400 ms hold on a line picks it on the phone', async () => {
+    vi.useFakeTimers();
+    try {
+      const { editor, host } = sheet(text, { systemKeyboard: false });
+      await vi.runAllTimersAsync();
+      const down = (el: Element, x = 10, y = 10) =>
+        el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch', clientX: x, clientY: y }));
+      down(line(host, 3));
+      await vi.advanceTimersByTimeAsync(399);
+      expect(editor.pickedLines()).toEqual([]);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(editor.pickedLines()).toEqual([3]);
+      editor.clearPicks();
+      // Moving the finger (scrolling) or lifting it early cancels the hold.
+      down(line(host, 2));
+      line(host, 2).dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'touch', clientX: 10, clientY: 40 }));
+      await vi.advanceTimersByTimeAsync(500);
+      down(line(host, 2));
+      line(host, 2).dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerType: 'touch' }));
+      await vi.advanceTimersByTimeAsync(500);
+      expect(editor.pickedLines()).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('Escape ends picking', async () => {
+    const { editor } = sheet(text);
+    await editor.idle();
+    editor.view.dispatch({ selection: EditorSelection.range(0, 5) });
+    editor.view.contentDOM.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(editor.pickedLines()).toEqual([]);
   });
 
   it('clears the ticks on typing, an empty selection, or clearPicks', async () => {
