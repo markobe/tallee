@@ -83,8 +83,14 @@ describe('left hand', () => {
     ]);
   });
 
-  it('mirrors the bottom row of the letter layer', () => {
-    expect(labels({ layer: 'letters', hand: 'left' })[3]).toEqual(['⏎', '"', '=', 'space', ':', '123']);
+  it('mirrors every row of the letter layer', () => {
+    expect(labels({ layer: 'letters', hand: 'left' })).toEqual([
+      ['%', ...'1234567890'.split('')],
+      ['/', ...'qwertyuiop'.split('')],
+      ['×', '+', ...'asdfghjkl'.split('')],
+      ['−', '⇧', ...'zxcvbnm'.split(''), '⌫'],
+      ['⏎', '=', ')', 'space', '(', '123'],
+    ]);
   });
 });
 
@@ -131,7 +137,6 @@ describe('what keys insert', () => {
     expect(row.slice(0, 3).map((c) => c.label)).toEqual(['rent', 'food', 'km']);
     expect(row[0].tone).toBe('variable');
     expect(row[0].action).toEqual({ kind: 'chip', word: 'rent' });
-    expect(buildLayout({ ...base, layer: 'letters', variables: ['rent'] }).chipRows[1][0].label).toBe('rent');
   });
 
   it('colours chips by syntax class', () => {
@@ -144,23 +149,45 @@ describe('what keys insert', () => {
 });
 
 describe('letter layer', () => {
-  it('has qwerty rows with shift, backspace and a bottom row', () => {
+  it('has a digit row, qwerty rows and an operator column, with no chip rows', () => {
     expect(labels({ layer: 'letters' })).toEqual([
-      'qwertyuiop'.split(''),
-      'asdfghjkl'.split(''),
-      ['⇧', ...'zxcvbnm'.split(''), '⌫'],
-      ['123', ':', 'space', '=', '"', '⏎'],
+      [...'1234567890'.split(''), '%'],
+      [...'qwertyuiop'.split(''), '/'],
+      [...'asdfghjkl'.split(''), '+', '×'],
+      ['⇧', ...'zxcvbnm'.split(''), '⌫', '−'],
+      ['123', '(', 'space', ')', '=', '⏎'],
     ]);
+    expect(buildLayout({ ...base, layer: 'letters', variables: ['x'] }).chipRows).toEqual([]);
+  });
+
+  it('types digits and operators like the number layer', () => {
+    const keys = buildLayout({ ...base, layer: 'letters' }).keyRows.flat();
+    const act = (l: string) => keys.find((k) => k.label === l)!.action;
+    expect(act('7')).toEqual({ kind: 'text', text: '7' });
+    expect(act('+')).toEqual({ kind: 'text', text: ' + ' });
+    expect(act('×')).toEqual({ kind: 'text', text: ' × ' });
+    expect(act('/')).toEqual({ kind: 'text', text: ' / ' });
+    expect(act('−')).toEqual({ kind: 'text', text: ' − ' });
+    expect(act('(')).toEqual({ kind: 'text', text: '(' });
+    expect(act(')')).toEqual({ kind: 'text', text: ')' });
+    expect(act('%')).toEqual({ kind: 'text', text: '%' });
+  });
+
+  it('gives each row the same total width', () => {
+    const widths = buildLayout({ ...base, layer: 'letters' }).keyRows.map((r) =>
+      r.reduce((sum, k) => sum + k.flex, 0),
+    );
+    expect(new Set(widths).size).toBe(1);
   });
 
   it('shows capitals while shift is on', () => {
-    expect(labels({ layer: 'letters', shift: true })[0][0]).toBe('Q');
-    const q = buildLayout({ ...base, layer: 'letters', shift: true }).keyRows[0][0];
+    expect(labels({ layer: 'letters', shift: true })[1][0]).toBe('Q');
+    const q = buildLayout({ ...base, layer: 'letters', shift: true }).keyRows[1][0];
     expect(q.action).toEqual({ kind: 'text', text: 'Q' });
   });
 
-  it('keeps = next to space as an assign chip, and marks space as a cursor pad', () => {
-    const keys = buildLayout({ ...base, layer: 'letters' }).keyRows[3];
+  it('has = as an assign chip, and marks space as a cursor pad', () => {
+    const keys = buildLayout({ ...base, layer: 'letters' }).keyRows[4];
     const eq = keys.find((k) => k.label === '=')!;
     expect(eq.action).toEqual({ kind: 'chip', word: '=' });
     expect(eq.aria).toBe('Assign');
@@ -175,9 +202,9 @@ describe('letter layer', () => {
     }
   });
 
-  it('types ": " for labels and a plain space', () => {
+  it('types a plain space and has no : or " keys', () => {
     const keys = buildLayout({ ...base, layer: 'letters' }).keyRows.flat();
-    expect(keys.find((k) => k.label === ':')!.action).toEqual({ kind: 'text', text: ': ' });
+    expect(keys.filter((k) => k.label === ':' || k.label === '"')).toEqual([]);
     expect(keys.find((k) => k.label === 'space')!.action).toEqual({ kind: 'text', text: ' ' });
   });
 });
