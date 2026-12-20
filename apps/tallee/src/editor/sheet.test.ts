@@ -43,12 +43,12 @@ describeEditorCommands('SheetEditor', (text, cursor) => {
 
 describe('SheetEditor results', () => {
   it('shows a result on each line that has one', async () => {
-    const { editor, host } = sheet('# Rent\n1200 * 12\n\n// note\n10 / 4');
+    const { editor, host } = sheet('# Rent\n1200 * 12\n\n7 // 2 # half\n10 / 4');
     await editor.idle();
-    expect(shownResults(host)).toEqual(['14,400', '2.5']);
-    expect(editor.results.map((r) => r.kind)).toEqual(['header', 'value', 'empty', 'comment', 'value']);
+    expect(shownResults(host)).toEqual(['14,400', '3', '2.5']);
+    expect(editor.results.map((r) => r.kind)).toEqual(['header', 'value', 'empty', 'value', 'value']);
     expect(host.querySelector('.cm-tl-header-line')?.textContent).toContain('# Rent');
-    expect(host.querySelector('.cm-tl-comment-line')).not.toBeNull();
+    expect(host.querySelector('.cm-tl-comment')?.textContent).toBe('# half');
   });
 
   it('re-evaluates after every edit', async () => {
