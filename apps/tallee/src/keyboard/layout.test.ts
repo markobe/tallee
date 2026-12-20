@@ -37,10 +37,10 @@ describe('number layer (keyboard D), right hand', () => {
     ]);
   });
 
-  it('has two chip rows: functions and words, then money and units', () => {
+  it('has two chip rows: functions and words, then units and money', () => {
     expect(chipLabels()).toEqual([
       ['sqrt', 'round', '^', 'pi', 'k', 'M', 'div', 'mod', 'in', '%', 'of', 'off', 'on', 'sum', 'prev'],
-      ['$', '€', '£', 'EUR', 'USD', 'GBP', 'CHF', 'km', 'm', 'cm', 'mi', 'kg', 'g', 'lb', 'h', 'min', 'GB', 'MB'],
+      ['km', 'm', 'cm', 'mi', 'kg', 'g', 'lb', 'h', 'min', 'GB', 'MB', '$', '€', '£', 'EUR', 'USD', 'GBP', 'CHF'],
     ]);
   });
 
@@ -124,6 +124,14 @@ describe('what keys insert', () => {
     expect(chip('€')).toEqual({ kind: 'text', text: '€' });
     expect(chip('k')).toEqual({ kind: 'text', text: 'k' });
     expect(chip('sqrt')).toEqual({ kind: 'function', name: 'sqrt' });
+  });
+
+  it('starts the second chip row with the sheet\'s recent variables, in orange', () => {
+    const row = buildLayout({ ...base, variables: ['rent', 'food'] }).chipRows[1];
+    expect(row.slice(0, 3).map((c) => c.label)).toEqual(['rent', 'food', 'km']);
+    expect(row[0].tone).toBe('variable');
+    expect(row[0].action).toEqual({ kind: 'chip', word: 'rent' });
+    expect(buildLayout({ ...base, layer: 'letters', variables: ['rent'] }).chipRows[1][0].label).toBe('rent');
   });
 
   it('colours chips by syntax class', () => {
