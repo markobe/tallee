@@ -94,3 +94,7 @@ export function applySettings(
   style.setProperty('--sheet-size', `${size}px`);
   style.setProperty('--sheet-line', `${line}px`);
 }
+
+// Placeholders so the failing tests compile; the real ones come with the fix.
+export const keyboardSetup = (..._a: unknown[]) => ({ ours: false, abcLayout: '' });
+export const needsReload = (..._a: unknown[]) => false;
