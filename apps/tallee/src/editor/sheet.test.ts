@@ -268,6 +268,35 @@ describe('SheetEditor copying', () => {
   });
 });
 
+describe("SheetEditor without Android's text selection UI", () => {
+  it('blocks the long-press menu on the phone sheet only', () => {
+    const press = (host: HTMLElement) => {
+      const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      host.querySelector('.cm-content')!.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    expect(press(sheet('1', { systemKeyboard: false }).host)).toBe(true);
+    expect(press(sheet('1').host)).toBe(false);
+  });
+});
+
+describe('SheetEditor paste', () => {
+  it('puts text at the cursor, replacing a selection, ending picking, in one undo step', async () => {
+    const { editor } = sheet('1 + 1\n2 * 3');
+    await editor.idle();
+    editor.view.dispatch({ selection: EditorSelection.cursor(5) });
+    editor.paste(' + 40');
+    expect(editor.view.state.doc.toString()).toBe('1 + 1 + 40\n2 * 3');
+    editor.view.dispatch({ selection: EditorSelection.range(0, 10) });
+    expect(editor.pickedLines()).toEqual([1]);
+    editor.paste('7\n8');
+    expect(editor.view.state.doc.toString()).toBe('7\n8\n2 * 3');
+    expect(editor.pickedLines()).toEqual([]);
+    editor.undo();
+    expect(editor.view.state.doc.toString()).toBe('1 + 1 + 40\n2 * 3');
+  });
+});
+
 describe('SheetEditor copy lines', () => {
   const text = '# Trip\nFuel: 40\nFood: 25 * 2\n40 + 50';
   // Picked lines are marked by their whole-line highlight; there are no tick boxes.

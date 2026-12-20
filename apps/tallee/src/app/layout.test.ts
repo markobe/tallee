@@ -32,6 +32,17 @@ describe('phone layout', () => {
     expect(read('android/MainActivity.kt')).toContain('SOFT_INPUT_STATE_ALWAYS_HIDDEN');
   });
 
+  it("turns off Android's copy/paste pop-up (Paste is in the bottom bar)", () => {
+    const activity = read('android/MainActivity.kt');
+    expect(activity).toContain('override fun onActionModeStarted');
+    expect(activity).toContain('mode.finish()');
+  });
+
+  it('may read the clipboard for Paste', () => {
+    expect(read('src-tauri/capabilities/default.json')).toContain('clipboard-manager:allow-read-text');
+    expect(read('src-tauri/src/lib.rs')).toContain('tauri_plugin_clipboard_manager::init()');
+  });
+
   it('keeps the Android app in portrait (landscape is issue #56)', () => {
     expect(read('android/MainActivity.kt')).toContain('ActivityInfo.SCREEN_ORIENTATION_PORTRAIT');
   });
