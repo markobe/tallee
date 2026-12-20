@@ -63,6 +63,31 @@ describe('mountKeyboard', () => {
     expect(ed.getText()).toBe('5 km in m ');
   });
 
+  describe('variable chips', () => {
+    const variableChips = () =>
+      [...host.querySelectorAll<HTMLButtonElement>('.kb-variable')].map((b) => b.textContent);
+
+    it('follow the sheet as keys are pressed', () => {
+      expect(variableChips()).toEqual([]);
+      ed.setText('rent = 900\nx = 2\n');
+      press('1');
+      expect(variableChips()).toEqual(['x', 'rent']);
+    });
+
+    it('follow the sheet on refresh (another sheet opened)', () => {
+      ed.setText('tax = 0.2');
+      kb.refresh();
+      expect(variableChips()).toEqual(['tax']);
+    });
+
+    it('insert the name as a word chip', () => {
+      ed.setText('rent = 900\n');
+      kb.refresh();
+      host.querySelector<HTMLButtonElement>('.kb-variable')!.click();
+      expect(ed.getText()).toBe('rent = 900\nrent ');
+    });
+  });
+
   describe('chips act on a tap, not when a swipe scrolls the row', () => {
     const chip = () => host.querySelector<HTMLButtonElement>('button[data-chip="km"]')!;
     const ev = (type: string, clientX: number, clientY = 10) =>
