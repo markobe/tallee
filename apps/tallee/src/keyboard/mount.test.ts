@@ -122,9 +122,14 @@ describe('mountKeyboard', () => {
 
   it('switches to letters and back, with one-shot shift', () => {
     press('Letters');
-    expect(host.querySelector('button[data-chip]')).not.toBeNull();
+    expect(host.querySelector('button[data-chip]')).toBeNull();
     press('Shift', 'Q', 'q', 'Space', 'Numbers', '1');
     expect(ed.getText()).toBe('Qq 1');
+  });
+
+  it('types a whole line without leaving the letter layer', () => {
+    press('Letters', 'r', 'Assign', '1', '2', 'Multiply', 'Open bracket', 'r', 'Plus', '3', 'Close bracket');
+    expect(ed.getText()).toBe('r = 12 × (r + 3)');
   });
 
   it('types = from the letter layer', () => {
