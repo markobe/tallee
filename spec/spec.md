@@ -136,7 +136,7 @@ A variable is defined by a line that starts with its name and `=` (`rent = $900`
 
 **F, digits with operators on hold**, right hand, top to bottom:
 
-- `1` `2` `3` `4` `5` `6` `7` `8` `9` `0`; each digit also carries an operator, shown small in its corner: 1 `+`, 2 `−`, 3 `×`, 4 `/`, 5 `^`, 6 `%`, 7 `(`, 8 `)`, 9 `=`, 0 the decimal.
+- `1` `2` `3` `4` `5` `6` `7` `8` `9` `0`; each digit also carries a second key, shown small in its corner (Marko, 2026-12-20; `(` `)` `=` have their own keys, so the digits don't repeat them, and `^` sits next to `√`): 1 `+`, 2 `−`, 3 `×`, 4 `/`, 5 `^`, 6 `√` (the `sqrt` function chip: `sqrt(`), 7 `%`, 8 `in` (word chip), 9 `prev` (word chip), 0 the decimal.
 - `qwertyuiop`
 - `asdfghjkl`
 - ⇧ `zxcvbnm` ⌫
