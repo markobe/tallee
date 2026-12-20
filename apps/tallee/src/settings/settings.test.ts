@@ -108,10 +108,20 @@ describe('phone keyboard setting', () => {
     expect(DEFAULT_SETTINGS.numbersHeight).toBe(1);
     expect(DEFAULT_SETTINGS.lettersHeight).toBe(1);
     const storage = new MemoryStorage();
-    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 1.23, lettersHeight: 9 }));
+    const v = { keyboardHeights: 2 };
+    storage.setItem('tallee.settings', JSON.stringify({ ...v, numbersHeight: 1.23, lettersHeight: 9 }));
     expect(loadSettings(storage)).toMatchObject({ numbersHeight: 1.25, lettersHeight: 1.5 });
-    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 'tall', lettersHeight: 0.1 }));
+    storage.setItem('tallee.settings', JSON.stringify({ ...v, numbersHeight: 'tall', lettersHeight: 0.1 }));
     expect(loadSettings(storage)).toMatchObject({ numbersHeight: 1, lettersHeight: 0.7 });
+  });
+
+  it('resets heights saved before the new 100% (keyboards 1.2 x the old ABC height) once', () => {
+    const storage = new MemoryStorage();
+    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 1.2, lettersHeight: 0.8, keyboard: 'H' }));
+    const s = loadSettings(storage);
+    expect(s).toMatchObject({ numbersHeight: 1, lettersHeight: 1, keyboard: 'H' });
+    saveSettings({ ...s, numbersHeight: 1.2 }, storage);
+    expect(loadSettings(storage).numbersHeight).toBe(1.2);
   });
 
   it("passes the heights to Tallee's keyboard", () => {
