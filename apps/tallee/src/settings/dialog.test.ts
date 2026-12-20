@@ -89,6 +89,18 @@ describe('settings dialog', () => {
     dialog.remove();
   });
 
+  it('picks the phone keyboard: F, H or System', () => {
+    const { dialog, onChange } = open();
+    expect(dialog.querySelector<HTMLInputElement>('input[name=keyboard][value=F]')!.checked).toBe(true);
+    for (const value of ['H', 'system', 'F'] as const) {
+      const radio = dialog.querySelector<HTMLInputElement>(`input[name=keyboard][value=${value}]`)!;
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+      expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_SETTINGS, keyboard: value });
+    }
+    dialog.remove();
+  });
+
   it('credits the rates source', () => {
     const { dialog } = open(vi.fn(), { status: async () => ({ asOf: null, source: 'builtin' }), refresh: vi.fn() });
     const credit = dialog.querySelector<HTMLAnchorElement>('a[data-rates-credit]')!;

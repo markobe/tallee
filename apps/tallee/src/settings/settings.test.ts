@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import {
+  keyboardSetup,
+  needsReload, describe, expect, it } from 'vitest';
 import { applySettings, DEFAULT_SETTINGS, engineOptions, loadSettings, saveSettings } from './settings';
 
 class MemoryStorage {
@@ -76,5 +78,31 @@ describe('font size', () => {
     expect(style.get('--sheet-line')).toBe('32px');
     applySettings({ ...DEFAULT_SETTINGS, fontSize: 'small' }, target);
     expect(style.get('--sheet-size')).toBe('14px');
+  });
+});
+
+describe('phone keyboard setting', () => {
+  it('defaults to F and repairs unknown values', () => {
+    expect(DEFAULT_SETTINGS.keyboard).toBe('F');
+    const storage = new MemoryStorage();
+    storage.setItem('tallee.settings', JSON.stringify({ keyboard: 'H' }));
+    expect(loadSettings(storage).keyboard).toBe('H');
+    storage.setItem('tallee.settings', JSON.stringify({ keyboard: 'Q' }));
+    expect(loadSettings(storage).keyboard).toBe('F');
+  });
+
+  it("mounts Tallee's keyboard on a touch screen unless System is chosen", () => {
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, true)).toEqual({ ours: true, abcLayout: 'hold' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'H' }, true)).toEqual({ ours: true, abcLayout: 'column' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'system' }, true)).toEqual({ ours: false, abcLayout: 'hold' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, false).ours).toBe(false);
+  });
+
+  it('reloads only when switching between System and our keyboards on a touch screen', () => {
+    const f = { ...DEFAULT_SETTINGS, keyboard: 'F' as const };
+    expect(needsReload(f, { ...f, keyboard: 'H' }, true)).toBe(false);
+    expect(needsReload(f, { ...f, keyboard: 'system' }, true)).toBe(true);
+    expect(needsReload({ ...f, keyboard: 'system' }, f, true)).toBe(true);
+    expect(needsReload(f, { ...f, keyboard: 'system' }, false)).toBe(false);
   });
 });
