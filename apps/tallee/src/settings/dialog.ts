@@ -57,6 +57,12 @@ export function openSettings(
         <label><input type="radio" name="font" value="large"> Large</label>
       </fieldset>
       <fieldset>
+        <legend>Phone keyboard</legend>
+        <label><input type="radio" name="keyboard" value="F"> F <span class="settings-example">Tallee, the default</span></label>
+        <label><input type="radio" name="keyboard" value="H"> H <span class="settings-example">Tallee</span></label>
+        <label><input type="radio" name="keyboard" value="system"> System <span class="settings-example">Android's keyboard</span></label>
+      </fieldset>
+      <fieldset>
         <legend>Phone keyboard operators</legend>
         <label><input type="radio" name="hand" value="right"> Right</label>
         <label><input type="radio" name="hand" value="left"> Left</label>
@@ -72,6 +78,7 @@ export function openSettings(
   input(`input[name=decimal][value=${settings.decimalSeparator}]`).checked = true;
   input(`input[name=hand][value=${settings.keyboardHand}]`).checked = true;
   input(`input[name=font][value=${settings.fontSize}]`).checked = true;
+  input(`input[name=keyboard][value=${settings.keyboard}]`).checked = true;
   input(`input[name=percent][value=${settings.percentMeaning}]`).checked = true;
   input(`input[name=format][value=${settings.numberFormat}]`).checked = true;
   input('input[name=precision]').value = String(settings.precision);
@@ -82,6 +89,7 @@ export function openSettings(
     if (t.name === 'percent') settings = { ...settings, percentMeaning: t.value as Settings['percentMeaning'] };
     if (t.name === 'format') settings = { ...settings, numberFormat: t.value as Settings['numberFormat'] };
     if (t.name === 'font') settings = { ...settings, fontSize: t.value as Settings['fontSize'] };
+    if (t.name === 'keyboard') settings = { ...settings, keyboard: t.value as Settings['keyboard'] };
     if (t.name === 'hand') settings = { ...settings, keyboardHand: t.value as Settings['keyboardHand'] };
     if (t.name === 'precision') {
       const n = Math.min(20, Math.max(0, Math.round(Number(t.value) || 0)));
