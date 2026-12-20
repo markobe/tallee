@@ -44,7 +44,10 @@ export function evaluateLine(line: string, options: EngineOptions): LineResult {
   const whole: Span[] = trimmed ? [{ start, end: start + trimmed.length, kind: 'header' }] : [];
   if (!trimmed) return lineResult('empty', []);
   if (trimmed.startsWith('#')) return lineResult('header', whole);
-  if (trimmed.startsWith('//')) return lineResult('comment', [{ ...whole[0], kind: 'comment' }]);
+  // API v4: `#` after an expression comments out the rest of the line.
+  const hash = line.indexOf('#');
+  const note: Span[] = hash >= 0 ? [{ start: hash, end: start + trimmed.length, kind: 'comment' }] : [];
+  if (hash >= 0) line = line.slice(0, hash);
 
   // `Label: expr` evaluates the text after the colon.
   const label = /^\s*[A-Za-z][\w ]*:/.exec(line);
@@ -53,6 +56,7 @@ export function evaluateLine(line: string, options: EngineOptions): LineResult {
   for (const t of tokens ?? []) {
     spans.push({ start: t.start, end: t.end, kind: t.kind === 'number' ? 'number' : 'operator' });
   }
+  spans.push(...note);
   try {
     if (!tokens) throw new SyntaxError();
     const n = parse(tokens);
@@ -78,6 +82,9 @@ function tokenize(line: string, options: EngineOptions): Token[] | null {
     const c = line[i];
     if (c === ' ' || c === '\t') {
       i++;
+    } else if (c === '/' && line[i + 1] === '/') {
+      tokens.push({ kind: 'op', op: '//', start: i, end: i + 2 });
+      i += 2;
     } else if ('+-*/()'.includes(c) || (c === '%' && options.percentMeaning === 'modulo')) {
       tokens.push({ kind: 'op', op: c, start: i, end: i + 1 });
       i++;
@@ -95,7 +102,7 @@ function tokenize(line: string, options: EngineOptions): Token[] | null {
   return tokens;
 }
 
-/** expr := term (('+'|'-') term)*; term := unary (('*'|'/') unary)*; unary := '-' unary | atom */
+/** expr := term (('+'|'-') term)*; term := unary (('*'|'/'|'//'|'%') unary)*; unary := '-' unary | atom */
 function parse(tokens: Token[]): number {
   let pos = 0;
   const peek = () => {
@@ -112,12 +119,13 @@ function parse(tokens: Token[]): number {
   };
   const term = (): number => {
     let v = unary();
-    for (let op = peek(); op === '*' || op === '/' || op === '%'; op = peek()) {
+    for (let op = peek(); op === '*' || op === '/' || op === '//' || op === '%'; op = peek()) {
       pos++;
       const r = unary();
-      if ((op === '/' || op === '%') && r === 0) throw new MathError();
-      // `%` is Python-style modulo: the result has the sign of the right side.
-      v = op === '*' ? v * r : op === '/' ? v / r : v - r * Math.floor(v / r);
+      if (op !== '*' && r === 0) throw new MathError();
+      // `//` floors like Python; `%` is Python-style modulo (sign of the right side).
+      if (op === '//') v = Math.floor(v / r);
+      else v = op === '*' ? v * r : op === '/' ? v / r : v - r * Math.floor(v / r);
     }
     return v;
   };
