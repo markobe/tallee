@@ -12,6 +12,9 @@ export interface KeyboardOptions {
    * `column` = H, an operator column. "System" in Settings means the shell doesn't mount this keyboard.
    */
   abcLayout?: 'hold' | 'column';
+  /** Settings height sliders: key height scale for the number layer and the ABC layer (default 1, clamped 0.7–1.5). */
+  numbersHeight?: number;
+  lettersHeight?: number;
 }
 
 /** Mounts the custom keyboard into `host`. It edits the sheet only through `commands`. */
