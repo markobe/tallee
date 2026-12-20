@@ -4,7 +4,7 @@
  */
 
 /** The `tallee_engine::API_VERSION` this front end is written against. */
-export const ENGINE_API_VERSION = 3;
+export const ENGINE_API_VERSION = 4;
 
 export type DecimalSeparator = 'point' | 'comma';
 
