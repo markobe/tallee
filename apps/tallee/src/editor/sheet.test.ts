@@ -144,6 +144,21 @@ describe('SheetEditor results', () => {
     expect(other.host.querySelector('.cm-content')?.hasAttribute('virtualkeyboardpolicy')).toBe(false);
   });
 
+  it('hides a system keyboard that shows up when the app comes back to the front', () => {
+    const hide = vi.fn();
+    Object.defineProperty(navigator, 'virtualKeyboard', { value: { hide }, configurable: true });
+    try {
+      sheet('', { systemKeyboard: false });
+      sheet(''); // System keyboard chosen: left alone
+      Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('focus'));
+      expect(hide).toHaveBeenCalledTimes(2);
+    } finally {
+      delete (navigator as unknown as { virtualKeyboard?: unknown }).virtualKeyboard;
+    }
+  });
+
   it("doesn't use EditContext on the phone, which ignores inputmode", () => {
     const { editor } = sheet('', { systemKeyboard: false });
     expect((editor.view.constructor as unknown as { EDIT_CONTEXT?: boolean }).EDIT_CONTEXT).toBe(false);

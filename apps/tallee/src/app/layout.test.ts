@@ -28,6 +28,10 @@ describe('phone layout', () => {
     expect(settings).toContain('env(safe-area-inset-bottom');
   });
 
+  it('keeps the system keyboard hidden when the window regains focus (app switcher)', () => {
+    expect(read('android/MainActivity.kt')).toContain('SOFT_INPUT_STATE_ALWAYS_HIDDEN');
+  });
+
   it('keeps the Android app in portrait (landscape is issue #56)', () => {
     expect(read('android/MainActivity.kt')).toContain('ActivityInfo.SCREEN_ORIENTATION_PORTRAIT');
   });
