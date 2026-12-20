@@ -1,9 +1,27 @@
 name: CI
 
+# Only the root Rust workspace and the spec cases. The app (apps/**) has its
+# own workflows, and spec/spec.md is prose that no test reads.
 on:
   push:
     branches: [main]
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "crates/**"
+      - "spec/cases/**"
+      - "tools/harness/**"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "crates/**"
+      - "spec/cases/**"
+      - "tools/harness/**"
+      - ".github/workflows/ci.yml"
   workflow_dispatch:
 
 permissions:

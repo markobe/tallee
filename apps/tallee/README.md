@@ -31,7 +31,7 @@ The tests next to each interface are the reference behaviour: a new implementati
 
 ## Android builds and phone updates
 
-`.github/workflows/android.yml` builds an arm64 APK on every pull request that touches the app shell, and on every push to `main`. On `main` it also signs the APK and publishes it as a GitHub release tagged `android-v0.1.<build>`; the build number is the Android `versionCode`, so each build installs over the last. The Android project (`src-tauri/gen/android`) is generated in CI and not committed yet.
+`.github/workflows/android.yml` builds an arm64 APK on pull requests that touch the Rust side, `android/`, npm dependencies or the Tauri config, and on every push to `main` that changes the app. Front-end-only PRs skip it; the App workflow's web job runs the same `tsc` and `vite build`. On `main` it also signs the APK and publishes it as a GitHub release tagged `android-v0.1.<build>`; the build number is the Android `versionCode`, so each build installs over the last. The Android project (`src-tauri/gen/android`) is generated in CI and not committed yet.
 
 On the phone, [Obtainium](https://github.com/ImranR98/Obtainium) tracks this repo's releases and offers each new build. One-time setup:
 
