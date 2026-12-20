@@ -125,7 +125,17 @@ A variable is defined by a line that starts with its name and `=` (`rent = $900`
 | ⌫ | Deletes the selection, or the character before the cursor. Holding it keeps deleting, like the standard Android keyboard: one delete on press, then after 400 ms a delete every 100 ms, speeding up to every 40 ms after 10 repeats, until the finger lifts. Same on both layers. |
 | ◀ ▶ | Move the cursor one character left or right |
 
-**ABC layer:** ABC switches to letters: `qwertyuiop`, `asdfghjkl`, ⇧ `zxcvbnm` ⌫, then a bottom row of **123** (back to numbers), `:` (inserts `: `, for labels), space, `=` (assign, a word chip like the number layer's `=`), `"` (for inline comments) and ⏎. `=` always sits right next to space, on the operator side: right of space on the right hand, left of it on the left hand. ⇧ capitalises the next letter only. On the left hand the bottom row is mirrored.
+**ABC layer** (Marko, 2026-12-20, so a whole line can be typed without going back to numbers): ABC switches to letters with digits and operators, and no chip rows. Right hand, top to bottom:
+
+| Keys | Operator column |
+| --- | --- |
+| `1` `2` `3` `4` `5` `6` `7` `8` `9` `0` | `%` |
+| `qwertyuiop` | `/` |
+| `asdfghjkl` `+` | `×` |
+| ⇧ `zxcvbnm` ⌫ | `−` |
+| **123** (back to numbers), `(`, space, `)`, `=` (assign, a word chip like the number layer's `=`), ⏎ | |
+
+The operators sit in a column on the same side as the number layer's, so they are in the same place on both layers; they insert what the number layer's keys insert. There are no `:` and `"` keys. ⇧ capitalises the next letter only. On the left hand every row is mirrored: the operator column is on the left and the bottom row reads ⏎ `=` `)` space `(` **123**.
 
 **Space bar as a cursor pad** (ABC layer), like the standard Android keyboard: sliding a finger sideways along space moves the cursor one character per 12 px of travel (left or right, following the finger), and holding space for 400 ms without moving also starts cursor mode, so a slide after it moves the cursor too. Once cursor mode starts, lifting the finger types nothing; a plain tap types one space when the finger lifts. While in cursor mode the space key is highlighted. Keyboard or screen-reader activation of space types a space. The keyboard opens on the number layer.
 
