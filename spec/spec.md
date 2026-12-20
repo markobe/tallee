@@ -104,7 +104,9 @@ All 25 keys are the same size.
 Above it, two chip rows that scroll sideways:
 
 1. Functions and words: `sqrt` `round` `^` `pi` `k` `M` `div` `mod` `in` `%` `of` `off` `on` `sum` `prev`
-2. Money and units: `$` `€` `£` `EUR` `USD` `GBP` `CHF` `km` `m` `cm` `mi` `kg` `g` `lb` `h` `min` `GB` `MB`
+2. Variables, units, then money (Marko, 2026-12-20): first up to three chips for the sheet's three most recently defined variables, newest first, in orange like variables in the sheet; then `km` `m` `cm` `mi` `kg` `g` `lb` `h` `min` `GB` `MB`; then `$` `€` `£` `EUR` `USD` `GBP` `CHF`
+
+A variable is defined by a line that starts with its name and `=` (`rent = $900`); a name defined on several lines counts at its latest line. The variable chips follow the sheet: they change as lines are typed, deleted or another sheet is opened.
 
 **What each key inserts:**
 
@@ -116,6 +118,7 @@ Above it, two chip rows that scroll sideways:
 | `( ) % ^` | The character, no spaces |
 | `=` (assign) | A word chip: `=` |
 | Word, unit and currency-code chips (`in`, `km`, `EUR`, `div`) | The word as a chip: a space before it unless the cursor is at a line start, after a space or after `(`, and one space after it |
+| Variable chips | The name as a word chip |
 | Symbol chips (`$`, `€`, `£`, `%`, `^`, `k`, `M`) | The symbol, no spaces |
 | Function chips (`sqrt`, `round`) | The name and `(`, with a space before it by the chip rule and none after |
 | ⏎ | A new line at the cursor |
@@ -126,7 +129,7 @@ Above it, two chip rows that scroll sideways:
 
 **Space bar as a cursor pad** (ABC layer), like the standard Android keyboard: sliding a finger sideways along space moves the cursor one character per 12 px of travel (left or right, following the finger), and holding space for 400 ms without moving also starts cursor mode, so a slide after it moves the cursor too. Once cursor mode starts, lifting the finger types nothing; a plain tap types one space when the finger lifts. While in cursor mode the space key is highlighted. Keyboard or screen-reader activation of space types a space. The keyboard opens on the number layer.
 
-**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), round on the number layer, ⏎ in the accent colour, ABC tinted warm like Pixel's AC, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint). Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay, except the ABC layer's space, which types on release so it can be a cursor pad, and the chips. A chip acts on a tap only: when the finger lifts having moved less than 10 px. A swipe that scrolls a chip row presses nothing (Marko, 2026-12-19).
+**Look:** dark graphite keys (digits brightest, operators tinted violet, navigation dimmest), round on the number layer, ⏎ in the accent colour, ABC tinted warm like Pixel's AC, chips in JetBrains Mono coloured like the sheet's syntax (keywords violet, units blue, money mint, variables orange). **Size** (Marko, 2026-12-20): about a quarter shorter than the first version: chips 30 px tall, round keys 44 px, letter keys 34 px, 4 px between rows. Every key has an accessible name (for example "Decimal comma", "Cursor left", "New line"). Keys act on press, with no delay, except the ABC layer's space, which types on release so it can be a cursor pad, and the chips. A chip acts on a tap only: when the finger lifts having moved less than 10 px. A swipe that scrolls a chip row presses nothing (Marko, 2026-12-19).
 
 ### Platform shells (ours)
 
