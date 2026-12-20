@@ -143,7 +143,7 @@ function zeroWithDecimal(s: KeyboardState): Key {
   return holdDigit('0', dec, text(dec), dec === ',' ? 'decimal comma' : 'decimal point');
 }
 
-/** F: each digit carries an operator on hold. */
+/** F: each digit carries a second key on hold; ( ) = have their own keys, so none repeats them. */
 function holdDigits(s: KeyboardState): Key[] {
   const ops: [string, string, KeyAction, string][] = [
     ['1', '+', text(' + '), 'plus'],
@@ -151,10 +151,10 @@ function holdDigits(s: KeyboardState): Key[] {
     ['3', '×', text(' × '), 'multiply'],
     ['4', '/', text(' / '), 'divide'],
     ['5', '^', text('^'), 'power'],
-    ['6', '%', text('%'), 'percent'],
-    ['7', '(', text('('), 'open bracket'],
-    ['8', ')', text(')'), 'close bracket'],
-    ['9', '=', { kind: 'chip', word: '=' }, 'assign'],
+    ['6', '√', { kind: 'function', name: 'sqrt' }, 'square root'],
+    ['7', '%', text('%'), 'percent'],
+    ['8', 'in', { kind: 'chip', word: 'in' }, 'in'],
+    ['9', 'prev', { kind: 'chip', word: 'prev' }, 'prev'],
   ];
   return [...ops.map(([d, label, action, name]) => holdDigit(d, label, action, name)), zeroWithDecimal(s)];
 }
