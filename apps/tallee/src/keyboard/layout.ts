@@ -3,7 +3,6 @@ import type { CursorDirection } from '../editor';
 import type { DecimalSeparator } from '../engine-bridge';
 
 export type Layer = 'numbers' | 'letters';
-export type AbcLayout = 'hold' | 'column';
 
 export interface KeyboardState {
   layer: Layer;
@@ -11,8 +10,6 @@ export interface KeyboardState {
   decimalSeparator: DecimalSeparator;
   /** Next letter is a capital (one-shot). */
   shift: boolean;
-  /** ABC layer layout: F (`hold`, digits carry operators, the default) or H (`column`). */
-  abcLayout?: AbcLayout;
   /** The sheet's recently defined variables, newest first: the start of chip row 2. */
   variables?: string[];
 }
@@ -162,17 +159,16 @@ function holdDigits(s: KeyboardState): Key[] {
   return [...ops.map(([d, label, action, name]) => holdDigit(d, label, action, name)), zeroWithDecimal(s)];
 }
 
-/** ABC layer: digits and operators too, so a whole line can be typed without leaving it. */
+/** ABC layer (layout F): digits that carry operators on hold, so a whole line can be typed without leaving it. */
 function letterRows(s: KeyboardState): Key[][] {
   const letter = (c: string) => {
     const ch = s.shift ? c.toUpperCase() : c;
     return key(ch, text(ch), 'digit');
   };
-  const column = s.abcLayout === 'column';
   const bottom = [
     key('123', { kind: 'layer', layer: 'numbers' }, 'utility', 1.5, 'Numbers'),
     key('(', text('('), 'advanced', 1, 'Open bracket'),
-    { ...key('space', text(' '), 'digit', column ? 5 : 4, 'Space'), cursorPad: true },
+    { ...key('space', text(' '), 'digit', 4, 'Space'), cursorPad: true },
     key(')', text(')'), 'advanced', 1, 'Close bracket'),
     key('=', { kind: 'chip', word: '=' }, 'advanced', 1, 'Assign'),
     enterKey(1.5),
@@ -183,24 +179,11 @@ function letterRows(s: KeyboardState): Key[][] {
     backKey(1.5),
   ];
   const left = s.hand === 'left';
-  if (!column) {
-    return [
-      holdDigits(s),
-      [...'qwertyuiop'].map(letter),
-      [...'asdfghjkl'].map(letter),
-      shiftRow,
-      left ? bottom.reverse() : bottom,
-    ];
-  }
-  // H: [keys, operator column keys]; the operators go to the hand's side, mirrored on the left.
-  const rows: [Key[], Key[]][] = [
-    [[...[...'123456789'].map(digit), zeroWithDecimal(s)], [key('%', text('%'), 'advanced', 1, 'Percent')]],
-    [[...'qwertyuiop'].map(letter), [binary('/', 'Divide')]],
-    [[...'asdfghjkl'].map(letter), [binary('+', 'Plus'), binary('×', 'Multiply')]],
-    [shiftRow, [binary('−', 'Minus')]],
-  ];
   return [
-    ...rows.map(([keys, ops]) => (left ? [...ops.reverse(), ...keys] : [...keys, ...ops])),
+    holdDigits(s),
+    [...'qwertyuiop'].map(letter),
+    [...'asdfghjkl'].map(letter),
+    shiftRow,
     left ? bottom.reverse() : bottom,
   ];
 }
