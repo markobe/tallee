@@ -42,10 +42,11 @@ fn sum_and_average_stop_at_an_empty_line() {
 
 #[test]
 fn headers_and_comments_do_not_count() {
-    let sheet = "# Groceries\n$3\n// on sale\n$4\nsum";
+    let sheet = "# Groceries\n$3\n# on sale\n$4 # bread\nsum";
     let r = evaluate_sheet(sheet, &Options::default());
     assert_eq!(r[0].kind, LineKind::Header);
-    assert_eq!(r[2].kind, LineKind::Comment);
+    assert_eq!(r[2].kind, LineKind::Header);
+    assert_eq!(r[3].display(), "$4");
     assert_eq!(r[4].display(), "$7");
 }
 

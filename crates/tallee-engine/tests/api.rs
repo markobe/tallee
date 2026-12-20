@@ -24,19 +24,23 @@ fn pairs(v: &[(&str, SpanKind)]) -> Vec<(String, SpanKind)> {
 }
 
 #[test]
-fn api_version_is_three() {
-    assert_eq!(API_VERSION, 3);
+fn api_version_is_four() {
+    assert_eq!(API_VERSION, 4);
 }
 
 #[test]
 fn line_kinds() {
-    let r = evaluate_sheet("# Head\n// note\n\n2 + 2\n1/0\n(2", &Options::default());
+    let r = evaluate_sheet(
+        "# Head\n// note\n\n2 + 2 # four\n1/0\n(2",
+        &Options::default(),
+    );
     let kinds: Vec<LineKind> = r.iter().map(|l| l.kind).collect();
     assert_eq!(
         kinds,
         [
             LineKind::Header,
-            LineKind::Comment,
+            // `//` is floor division now, so a `//` line is a broken expression
+            LineKind::Error,
             LineKind::Empty,
             LineKind::Value,
             LineKind::Error,
@@ -92,7 +96,7 @@ fn raw_value_of_a_repeating_decimal_is_long() {
 fn spans_colour_the_parts_of_a_line() {
     use SpanKind::*;
     assert_eq!(
-        spans("Rent: $800 + 5% in EUR // note"),
+        spans("Rent: $800 + 5% in EUR # note"),
         pairs(&[
             ("Rent:", Label),
             ("$", Currency),
@@ -102,7 +106,7 @@ fn spans_colour_the_parts_of_a_line() {
             ("%", Operator),
             ("in", Operator),
             ("EUR", Currency),
-            ("// note", Comment),
+            ("# note", Comment),
         ])
     );
     assert_eq!(

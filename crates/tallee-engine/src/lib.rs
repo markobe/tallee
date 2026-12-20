@@ -40,7 +40,7 @@ impl DecimalSeparator {
 }
 
 /// The version of the engine-to-front-end contract in spec.md "Engine API".
-pub const API_VERSION: u32 = 3;
+pub const API_VERSION: u32 = 4;
 
 /// Settings that change how a line is read and how its result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]

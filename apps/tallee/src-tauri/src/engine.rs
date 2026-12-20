@@ -230,7 +230,7 @@ mod tests {
 
     #[test]
     fn info_reports_the_api_version() {
-        assert_eq!(engine_info().api_version, 3);
+        assert_eq!(engine_info().api_version, 4);
     }
 
     #[test]

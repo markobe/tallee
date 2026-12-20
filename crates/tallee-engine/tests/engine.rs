@@ -223,10 +223,23 @@ fn errors_and_forgiving_input() {
 #[test]
 fn labels_comments_and_quotes() {
     check("Price: $11 + $34.45", "$45.45");
-    check("2 + 2 // comment", "4");
+    check("2 + 2 # comment", "4");
+    check("10 # 20", "10");
     check("$275 for the \"Model 227\"", "$275");
     assert_eq!(evaluate_line("# Header", &point()).kind, LineKind::Header);
-    assert_eq!(evaluate_line("// note", &point()).kind, LineKind::Comment);
+    // `#` is the only comment mark; `//` is floor division (Marko, 2026-12-20)
+    assert_eq!(evaluate_line("// note", &point()).kind, LineKind::Error);
+}
+
+#[test]
+fn double_slash_is_floor_division() {
+    check("7 // 2", "3");
+    check("-7 // 2", "-4");
+    check("7.5 // 2", "3");
+    check("7 m // 2", "3 m");
+    check("1 + 7 // 2 * 2", "7");
+    check("7 // 2 # half, rounded down", "3");
+    assert_eq!(evaluate_line("7 // 0", &point()).display(), "error");
 }
 
 #[test]
