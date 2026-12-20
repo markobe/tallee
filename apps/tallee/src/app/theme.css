@@ -303,3 +303,9 @@ body {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* Undo and Clear all grey out when they have nothing to do. */
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

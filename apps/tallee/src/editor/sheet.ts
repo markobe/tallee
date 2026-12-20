@@ -1,5 +1,13 @@
-import { defaultKeymap, deleteCharBackward, history, historyKeymap } from '@codemirror/commands';
-import { EditorSelection, EditorState, type Extension } from '@codemirror/state';
+import {
+  defaultKeymap,
+  deleteCharBackward,
+  history,
+  historyKeymap,
+  isolateHistory,
+  undo,
+  undoDepth,
+} from '@codemirror/commands';
+import { Compartment, EditorSelection, EditorState, type Extension } from '@codemirror/state';
 import { EditorView, keymap } from '@codemirror/view';
 import type { EngineBridge, EngineOptions, LineResult } from '../engine-bridge';
 import type { CursorDirection, EditorCommands } from './commands';
@@ -29,6 +37,12 @@ export interface LineLeave {
   result: LineResult;
 }
 
+export interface UndoState {
+  canUndo: boolean;
+  /** The sheet has no text, so Clear all has nothing to do. */
+  empty: boolean;
+}
+
 export interface SheetEditorOptions {
   engine: EngineBridge;
   options: EngineOptions;
@@ -45,6 +59,8 @@ export interface SheetEditorOptions {
   onChange?: (text: string) => void;
   /** Called with the number of ticked lines whenever it changes (0 when picking ends). */
   onPicks?: (count: number) => void;
+  /** Whether Undo and Clear all can do anything, whenever that changes (top bar buttons). */
+  onUndoState?: (state: UndoState) => void;
   /** What clicking a result does; the clipboard by default. */
   copy?: (text: string) => void;
   /**
@@ -69,6 +85,9 @@ export class SheetEditor implements EditorCommands {
   private goalAt = -1;
   /** Lines the cursor left, reported once their results are in. */
   private leftLines = new Set<string>();
+  /** Holds the undo history, so opening another sheet can start a fresh one. */
+  private readonly historySlot = new Compartment();
+  private lastUndoState = '';
   /** Resolves when the evaluation in flight (if any) has been applied. */
   private settled: Promise<void> = Promise.resolve();
 
@@ -78,7 +97,7 @@ export class SheetEditor implements EditorCommands {
   ) {
     this.options = config.options;
     const extensions: Extension[] = [
-      history(),
+      this.historySlot.of(history()),
       keymap.of([...defaultKeymap, ...historyKeymap]),
       EditorView.lineWrapping,
       resultsField,
@@ -94,6 +113,7 @@ export class SheetEditor implements EditorCommands {
         ...(config.systemKeyboard === false ? { inputmode: 'none', virtualkeyboardpolicy: 'manual' } : {}),
       }),
       EditorView.updateListener.of((u) => {
+        this.reportUndoState(u.state);
         const picksBefore = pickedLines(u.startState);
         const picksAfter = pickedLines(u.state);
         if (picksBefore !== picksAfter && picksBefore.join() !== picksAfter.join()) {
@@ -120,6 +140,7 @@ export class SheetEditor implements EditorCommands {
       // An opened sheet starts with the cursor at the end, ready to add a line.
       state: EditorState.create({ doc, selection: EditorSelection.cursor(doc.length), extensions }),
     });
+    this.reportUndoState(this.view.state);
     this.requestEvaluation();
   }
 
@@ -130,6 +151,36 @@ export class SheetEditor implements EditorCommands {
   /** The sheet with each line's result, for Copy all (spec: "Results column"). */
   copyAllText(): string {
     return sheetWithResults(this.view.state.doc.toString(), this.results);
+  }
+
+  canUndo(): boolean {
+    return undoDepth(this.view.state) > 0;
+  }
+
+  /** Undo the last edit of this sheet (Clear all included). False if there was none. */
+  undo(): boolean {
+    return undo(this.view);
+  }
+
+  /** Empty the sheet in one step that Undo brings back. */
+  clearAll(): void {
+    const { state } = this.view;
+    if (!state.doc.length) return;
+    this.view.dispatch({
+      changes: { from: 0, to: state.doc.length, insert: '' },
+      selection: EditorSelection.cursor(0),
+      annotations: isolateHistory.of('full'),
+      userEvent: 'delete',
+      scrollIntoView: true,
+    });
+  }
+
+  private reportUndoState(state: EditorState): void {
+    const now: UndoState = { canUndo: undoDepth(state) > 0, empty: state.doc.length === 0 };
+    const key = JSON.stringify(now);
+    if (key === this.lastUndoState) return;
+    this.lastUndoState = key;
+    this.config.onUndoState?.(now);
   }
 
   /** The ticked lines (1-based), empty when not picking. */
@@ -246,10 +297,13 @@ export class SheetEditor implements EditorCommands {
     // Leaving the sheet leaves its current line; report with the results we have.
     this.leftLines.add(lineKey(state, state.doc.lineAt(state.selection.main.head).number));
     this.reportLeftLines();
+    // Another sheet: its undo history starts fresh (spec: "Undo and Clear all").
     this.view.dispatch({
       changes: { from: 0, to: state.doc.length, insert: text },
       selection: EditorSelection.cursor(text.length),
+      effects: this.historySlot.reconfigure([]),
     });
+    this.view.dispatch({ effects: this.historySlot.reconfigure(history()) });
   }
 
   getText(): string {
