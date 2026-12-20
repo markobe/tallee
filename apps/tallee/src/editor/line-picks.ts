@@ -8,7 +8,7 @@ import {
   StateField,
   type TransactionSpec,
 } from '@codemirror/state';
-import { Decoration, type DecorationSet, EditorView, keymap, ViewPlugin, WidgetType } from '@codemirror/view';
+import { Decoration, type DecorationSet, EditorView, keymap, ViewPlugin } from '@codemirror/view';
 import type { LineResult } from '../engine-bridge';
 import { lineWithResult } from './copy';
 
@@ -16,7 +16,7 @@ import { lineWithResult } from './copy';
  * Copy lines (spec: "Results column"): picked lines are one block of whole
  * lines. Selecting text (or, on the phone, holding a line for 400 ms) starts
  * a pick; tapping a line below or above extends it, tapping an end line drops
- * it; the ticked lines are copied whole with their results.
+ * it; the picked lines are copied whole with their results.
  */
 
 /** How long a finger must rest on a line to pick it (phone). */
@@ -24,10 +24,10 @@ export const HOLD_MS = 400;
 /** A finger that moves further than this is scrolling, not holding. */
 const HOLD_SLOP_PX = 10;
 
-/** Replace the ticked lines (1-based, sorted), or stop picking with null. */
+/** Replace the picked lines (1-based, sorted), or stop picking with null. */
 export const setPicks = StateEffect.define<number[] | null>();
 
-/** The ticked lines, or null when not picking. */
+/** The picked lines, or null when not picking. */
 export const picksField = StateField.define<number[] | null>({
   create: () => null,
   update(picks, tr) {
@@ -51,7 +51,7 @@ export function pickedLines(state: EditorState): number[] {
   return state.field(picksField, false) ?? [];
 }
 
-/** Pick lines `first`..`last` (1-based): ticks, plus a selection over exactly those lines. */
+/** Pick lines `first`..`last` (1-based): a highlight, plus a selection over exactly those lines. */
 export function pickSpec(state: EditorState, first: number, last: number): TransactionSpec {
   if (first > last) return clearSpec(state);
   const lines = Array.from({ length: last - first + 1 }, (_, i) => first + i);
@@ -61,7 +61,7 @@ export function pickSpec(state: EditorState, first: number, last: number): Trans
   };
 }
 
-/** End picking: no ticks, the selection collapsed to its head. */
+/** End picking: no highlight, the selection collapsed to its head. */
 export function clearSpec(state: EditorState): TransactionSpec {
   return { effects: setPicks.of(null), selection: EditorSelection.cursor(state.selection.main.head) };
 }
@@ -79,51 +79,22 @@ export function tapSpec(state: EditorState, n: number): TransactionSpec | null {
   return null; // a middle line: nothing to do
 }
 
-/** The ticked lines as copied: `line = result`, one per line, in sheet order. */
+/** The picked lines as copied: `line = result`, one per line, in sheet order. */
 export function pickedText(state: EditorState, results: readonly LineResult[]): string {
   return pickedLines(state)
     .map((n) => lineWithResult(state.doc.line(n).text, results[n - 1]))
     .join('\n');
 }
 
-class TickWidget extends WidgetType {
-  constructor(
-    readonly line: number,
-    readonly picked: boolean,
-  ) {
-    super();
-  }
-
-  eq(other: TickWidget): boolean {
-    return other.line === this.line && other.picked === this.picked;
-  }
-
-  toDOM(): HTMLElement {
-    const tick = document.createElement('span');
-    tick.className = this.picked ? 'cm-tl-pick cm-tl-picked' : 'cm-tl-pick';
-    tick.setAttribute('role', 'checkbox');
-    tick.setAttribute('aria-checked', String(this.picked));
-    tick.setAttribute('aria-label', `Line ${this.line}`);
-    tick.contentEditable = 'false';
-    // Taps are handled for the whole row by pickTaps below.
-    return tick;
-  }
-
-  ignoreEvent(): boolean {
-    return true;
-  }
-}
-
 const pickedLine = Decoration.line({ class: 'cm-tl-picked-line' });
 
-const tickDecorations = EditorView.decorations.compute([picksField], (state): DecorationSet => {
+const pickedDecorations = EditorView.decorations.compute([picksField], (state): DecorationSet => {
   const picks = state.field(picksField);
   if (!picks) return Decoration.none;
   const builder = new RangeSetBuilder<Decoration>();
   for (let n = 1; n <= state.doc.lines; n++) {
     const from = state.doc.line(n).from;
     if (picks.includes(n)) builder.add(from, from, pickedLine);
-    builder.add(from, from, Decoration.widget({ widget: new TickWidget(n, picks.includes(n)), side: -1 }));
   }
   return builder.finish();
 });
@@ -143,7 +114,7 @@ function lineOf(view: EditorView, e: MouseEvent): number | null {
 }
 
 /**
- * While picking, a tap anywhere on a row (tick, text or result) adjusts the
+ * While picking, a tap anywhere on a row (text or result) adjusts the
  * pick instead of moving the cursor or copying a result. On the phone, a
  * finger resting on a line for HOLD_MS picks it.
  */
@@ -170,7 +141,7 @@ const pickTaps = (phone: boolean) =>
                 return;
               }
               const target = p.target as Element | null;
-              if (!phone || p.pointerType !== 'touch' || target?.closest?.('.cm-tl-result, .cm-tl-pick')) return;
+              if (!phone || p.pointerType !== 'touch' || target?.closest?.('.cm-tl-result')) return;
               this.cancelHold();
               const n = lineOf(view, p);
               if (n === null) return;
@@ -292,7 +263,7 @@ const escapeEndsPicking = Prec.high(
 export function linePicks(phone: boolean): Extension {
   return [
     picksField,
-    tickDecorations,
+    pickedDecorations,
     pickingClass,
     pickTaps(phone),
     escapeEndsPicking,
