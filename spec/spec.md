@@ -87,7 +87,7 @@ A line that can’t be parsed shows no result rather than an error message (numi
 
 ### Settings
 
-- Precision (decimal places), number format (auto, scientific or engineering; see Number formatting), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, font size, the phone keyboard hand (right or left), and the phone **keyboard** (Marko, 2026-12-20): F (the default) or H, Tallee's own keyboards that differ in the ABC layer, or System, Android's own keyboard. With System, Tallee's keyboard isn't shown and the sheet is an ordinary text field. Switching between System and F or H reloads the screen, after the sheet is saved.
+- Precision (decimal places), number format (auto, scientific or engineering; see Number formatting), locale (decimal and thousands separators, and the UI language: English, French, German, Spanish, Italian, Russian, Traditional Chinese, Korean), theme, font size, the phone keyboard hand (right or left), and the phone **keyboard** (Marko, 2026-12-20): F (the default) or H, Tallee's own keyboards that differ in the ABC layer, or System, Android's own keyboard. With System, Tallee's keyboard isn't shown and the sheet is an ordinary text field. Switching between System and F or H reloads the screen, after the sheet is saved. Two sliders, **Numbers keyboard height** and **ABC keyboard height** (Marko, 2026-12-20), set the keyboard's `numbersHeight` and `lettersHeight` from 70% to 150% in 5% steps (default 100%); the keyboard follows the slider while it moves, with no reload.
 - Rates refresh: see Currency. The app must work offline with the last cached rates.
 
 ### Phone keyboard
