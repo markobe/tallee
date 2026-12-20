@@ -98,10 +98,25 @@ describe('phone keyboard setting', () => {
   });
 
   it("mounts Tallee's keyboard on a touch screen unless System is chosen", () => {
-    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, true)).toEqual({ ours: true, abcLayout: 'hold' });
-    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'H' }, true)).toEqual({ ours: true, abcLayout: 'column' });
-    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'system' }, true)).toEqual({ ours: false, abcLayout: 'hold' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, true)).toMatchObject({ ours: true, abcLayout: 'hold' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'H' }, true)).toMatchObject({ ours: true, abcLayout: 'column' });
+    expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'system' }, true)).toMatchObject({ ours: false, abcLayout: 'hold' });
     expect(keyboardSetup({ ...DEFAULT_SETTINGS, keyboard: 'F' }, false).ours).toBe(false);
+  });
+
+  it('keeps each keyboard height between 0.7 and 1.5 in 0.05 steps, default 1', () => {
+    expect(DEFAULT_SETTINGS.numbersHeight).toBe(1);
+    expect(DEFAULT_SETTINGS.lettersHeight).toBe(1);
+    const storage = new MemoryStorage();
+    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 1.23, lettersHeight: 9 }));
+    expect(loadSettings(storage)).toMatchObject({ numbersHeight: 1.25, lettersHeight: 1.5 });
+    storage.setItem('tallee.settings', JSON.stringify({ numbersHeight: 'tall', lettersHeight: 0.1 }));
+    expect(loadSettings(storage)).toMatchObject({ numbersHeight: 1, lettersHeight: 0.7 });
+  });
+
+  it("passes the heights to Tallee's keyboard", () => {
+    const s = { ...DEFAULT_SETTINGS, numbersHeight: 0.9, lettersHeight: 1.2 };
+    expect(keyboardSetup(s, true)).toMatchObject({ numbersHeight: 0.9, lettersHeight: 1.2 });
   });
 
   it('reloads only when switching between System and our keyboards on a touch screen', () => {

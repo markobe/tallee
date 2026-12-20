@@ -101,6 +101,25 @@ describe('settings dialog', () => {
     dialog.remove();
   });
 
+  it('has a height slider for each keyboard that reports while it moves', () => {
+    const { dialog, onChange } = open();
+    for (const [name, key] of [
+      ['numbers-height', 'numbersHeight'],
+      ['letters-height', 'lettersHeight'],
+    ] as const) {
+      const slider = dialog.querySelector<HTMLInputElement>(`input[type=range][name=${name}]`)!;
+      expect(slider.min).toBe('0.7');
+      expect(slider.max).toBe('1.5');
+      expect(slider.step).toBe('0.05');
+      expect(slider.value).toBe('1');
+      slider.value = '1.3';
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+      expect(onChange.mock.lastCall![0]).toMatchObject({ [key]: 1.3 });
+      expect(dialog.querySelector(`[data-value=${name}]`)!.textContent).toBe('130%');
+    }
+    dialog.remove();
+  });
+
   it('credits the rates source', () => {
     const { dialog } = open(vi.fn(), { status: async () => ({ asOf: null, source: 'builtin' }), refresh: vi.fn() });
     const credit = dialog.querySelector<HTMLAnchorElement>('a[data-rates-credit]')!;
