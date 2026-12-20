@@ -11,9 +11,18 @@ import { showTitle } from './app/title';
 import { toast } from './app/toast';
 import { SheetEditor } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
-import { mountKeyboard } from './keyboard';
+import { type KeyboardHandle, type KeyboardOptions, mountKeyboard } from './keyboard';
 import { createStores, HistoryRecorder, mountPanel } from './panel';
-import { applySettings, engineOptions, loadSettings, openSettings, saveSettings, type Settings } from './settings';
+import {
+  applySettings,
+  engineOptions,
+  keyboardSetup,
+  loadSettings,
+  needsReload,
+  openSettings,
+  saveSettings,
+  type Settings,
+} from './settings';
 
 const WELCOME = `# Welcome to Tallee
 // Type on the left, results appear on the right.
@@ -47,8 +56,11 @@ async function start() {
   const { sheets, history } = createStores();
   let settings = loadSettings();
   applySettings(settings);
-  // A touch screen gets our keyboard instead of the system one (spec: phone keyboard B).
+  // A touch screen gets our keyboard instead of the system one, unless
+  // Settings picks System (spec: "Settings", "Phone keyboard").
   const touch = matchMedia('(pointer: coarse)').matches;
+  const ours = keyboardSetup(settings, touch).ours;
+  let keyboard: KeyboardHandle | undefined;
 
   // Open the last edited sheet, or start with the welcome sheet.
   const recent = (await sheets.list())[0];
@@ -63,11 +75,15 @@ async function start() {
     engine,
     options: engineOptions(settings),
     text: first.text,
-    systemKeyboard: !touch,
+    systemKeyboard: !ours,
     copy: (text) => copyText(text),
     onPicks: (n) => showPicks(n),
     onResults: (r) => (results = r),
-    onChange: (text) => autosave.edited(text),
+    onChange: (text) => {
+      autosave.edited(text);
+      // The variable chips follow the sheet, also when it changes other than by a key.
+      keyboard?.refresh();
+    },
     onLineLeave: (e) =>
       void recorder
         .lineLeft({ sheetId: autosave.currentId, lineKey: e.lineKey, text: e.text, result: e.result })
@@ -132,8 +148,12 @@ async function start() {
     button('History', '🕘', toggle('history')),
   );
 
-  const keyboardOptions = (s: Settings) => ({ hand: s.keyboardHand, decimalSeparator: s.decimalSeparator });
-  const keyboard = touch ? mountKeyboard(shell.keyboard, editor, keyboardOptions(settings)) : undefined;
+  const keyboardOptions = (s: Settings): KeyboardOptions => ({
+    hand: s.keyboardHand,
+    decimalSeparator: s.decimalSeparator,
+    abcLayout: keyboardSetup(s, touch).abcLayout, // F = 'hold', H = 'column'
+  });
+  if (ours) keyboard = mountKeyboard(shell.keyboard, editor, keyboardOptions(settings));
   editor.focus();
 
   // New rates (downloaded in the background) change currency results.
@@ -151,11 +171,14 @@ async function start() {
       document.body,
       settings,
       (next) => {
+        const reload = needsReload(settings, next, touch);
         settings = next;
         saveSettings(settings);
         applySettings(settings);
         editor.setOptions(engineOptions(settings));
         keyboard?.setOptions(keyboardOptions(settings));
+        // System <-> our keyboard needs a fresh editor: save, then reload.
+        if (reload) void autosave.flush().then(() => location.reload());
       },
       { status: () => engine.ratesStatus(), refresh: () => engine.refreshRates() },
     ),

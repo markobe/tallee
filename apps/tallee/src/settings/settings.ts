@@ -11,11 +11,14 @@ export interface Settings {
   numberFormat: NumberFormat;
   /** Which side the phone keyboard's operator column sits on. */
   keyboardHand: 'right' | 'left';
+  /** The phone keyboard: Tallee's F (default) or H, or Android's own. */
+  keyboard: PhoneKeyboard;
   /** Size of the sheet's text. */
   fontSize: FontSize;
 }
 
 export type FontSize = 'small' | 'medium' | 'large';
+export type PhoneKeyboard = 'F' | 'H' | 'system';
 
 /** Sheet text size and line height for each font size. */
 const FONT_SIZES: Record<FontSize, { size: number; line: number }> = {
@@ -30,6 +33,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
   percentMeaning: 'percent',
   numberFormat: 'auto',
   keyboardHand: 'right',
+  keyboard: 'F',
   fontSize: 'medium',
 });
 
@@ -66,6 +70,7 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     percentMeaning: oneOf(raw.percentMeaning, ['percent', 'modulo'], d.percentMeaning),
     numberFormat: oneOf(raw.numberFormat, ['auto', 'scientific', 'engineering'], d.numberFormat),
     keyboardHand: oneOf(raw.keyboardHand, ['right', 'left'], d.keyboardHand),
+    keyboard: oneOf(raw.keyboard, ['F', 'H', 'system'], d.keyboard),
     fontSize: oneOf(raw.fontSize, ['small', 'medium', 'large'], d.fontSize),
   };
 }
@@ -95,6 +100,16 @@ export function applySettings(
   style.setProperty('--sheet-line', `${line}px`);
 }
 
-// Placeholders so the failing tests compile; the real ones come with the fix.
-export const keyboardSetup = (..._a: unknown[]) => ({ ours: false, abcLayout: '' });
-export const needsReload = (..._a: unknown[]) => false;
+/**
+ * How the phone keyboard is set up (spec: "Settings"): Tallee's own keyboard
+ * (F or H, which differ in the ABC layer) on a touch screen, unless System is
+ * chosen; then the sheet takes Android's keyboard.
+ */
+export function keyboardSetup(s: Settings, touch: boolean): { ours: boolean; abcLayout: 'hold' | 'column' } {
+  return { ours: touch && s.keyboard !== 'system', abcLayout: s.keyboard === 'H' ? 'column' : 'hold' };
+}
+
+/** Switching between System and our keyboards needs a fresh editor, so the screen reloads. */
+export function needsReload(before: Settings, after: Settings, touch: boolean): boolean {
+  return keyboardSetup(before, touch).ours !== keyboardSetup(after, touch).ours;
+}

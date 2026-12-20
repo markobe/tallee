@@ -1,7 +1,13 @@
+import { describe, expect, it } from 'vitest';
 import {
+  applySettings,
+  DEFAULT_SETTINGS,
+  engineOptions,
   keyboardSetup,
-  needsReload, describe, expect, it } from 'vitest';
-import { applySettings, DEFAULT_SETTINGS, engineOptions, loadSettings, saveSettings } from './settings';
+  loadSettings,
+  needsReload,
+  saveSettings,
+} from './settings';
 
 class MemoryStorage {
   data = new Map<string, string>();
