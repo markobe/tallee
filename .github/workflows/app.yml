@@ -1,11 +1,25 @@
 name: App
 
+# The app links tallee-engine and tallee-rates, which take their version and
+# edition from the root Cargo.toml.
 on:
   push:
     branches: [main]
-    paths: ["apps/**", "crates/tallee-engine/**", ".github/workflows/app.yml"]
+    paths:
+      - "apps/**"
+      - "crates/tallee-engine/**"
+      - "crates/tallee-rates/**"
+      - "Cargo.toml"
+      - "rust-toolchain.toml"
+      - ".github/workflows/app.yml"
   pull_request:
-    paths: ["apps/**", "crates/tallee-engine/**", ".github/workflows/app.yml"]
+    paths:
+      - "apps/**"
+      - "crates/tallee-engine/**"
+      - "crates/tallee-rates/**"
+      - "Cargo.toml"
+      - "rust-toolchain.toml"
+      - ".github/workflows/app.yml"
   workflow_dispatch:
 
 permissions:

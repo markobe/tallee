@@ -5,10 +5,29 @@ name: Android
 on:
   push:
     branches: [main]
-    paths: ["apps/**", "crates/tallee-engine/**", ".github/workflows/android.yml"]
-  # The same paths as main, so a PR runs every check main will run.
+    paths:
+      - "apps/**"
+      - "crates/tallee-engine/**"
+      - "crates/tallee-rates/**"
+      - "Cargo.toml"
+      - "rust-toolchain.toml"
+      - ".github/workflows/android.yml"
+  # PRs build the APK only when something the Android build alone uses
+  # changes: the Rust side, the Android activity, npm dependencies or the
+  # Tauri config. Front-end changes (apps/tallee/src/**) are covered by the
+  # App workflow's web job, which runs the same `tsc` and `vite build` as
+  # the APK's beforeBuildCommand. Main still builds on every app change.
   pull_request:
-    paths: ["apps/**", "crates/tallee-engine/**", ".github/workflows/android.yml"]
+    paths:
+      - "apps/tallee/android/**"
+      - "apps/tallee/src-tauri/**"
+      - "apps/tallee/package.json"
+      - "apps/tallee/package-lock.json"
+      - "crates/tallee-engine/**"
+      - "crates/tallee-rates/**"
+      - "Cargo.toml"
+      - "rust-toolchain.toml"
+      - ".github/workflows/android.yml"
   workflow_dispatch:
 
 permissions:
@@ -73,6 +92,18 @@ jobs:
       # (adaptive foreground, background colour and monochrome layer).
       - name: Install the app icons
         run: cp -R src-tauri/icons/android/. src-tauri/gen/android/app/src/main/res/
+      # Gradle's distribution and dependencies took about 3 of the 6 minutes.
+      # Restored on every run, saved only from main (PR caches are private
+      # to the PR and would only use up the cache quota).
+      - name: Restore Gradle cache
+        id: gradle-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ hashFiles('apps/tallee/package-lock.json', 'apps/tallee/src-tauri/Cargo.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: Build release APK
         run: |
           npx tauri android build --ci --apk --target aarch64 \
@@ -103,6 +134,15 @@ jobs:
           grep -q "certificate SHA-256 digest: $RELEASE_CERT_SHA256" "$RUNNER_TEMP/certs.txt" \
             || { echo "::error::The APK is not signed with the release key ($RELEASE_CERT_SHA256)."; exit 1; }
           rm "$RUNNER_TEMP/tallee.p12"
+
+      - name: Save Gradle cache
+        if: github.event_name != 'pull_request' && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
 
       - name: Publish release
         if: github.event_name != 'pull_request'

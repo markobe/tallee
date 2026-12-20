@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# A newer push to the PR cancels the older emulator run (about 14 minutes).
+concurrency:
+  group: android-screenshot-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CARGO_TERM_COLOR: always
 
