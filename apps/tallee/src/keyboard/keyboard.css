@@ -1,5 +1,8 @@
 /* Keyboard D: dark graphite keys, accent ⏎, chips coloured like the sheet's syntax. */
+/* Both layers are one height (--kb-height, set from the height setting) so the sheet never moves. */
 .kb {
+  box-sizing: border-box;
+  height: calc(var(--kb-height, 268px) + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -12,6 +15,7 @@
 }
 
 .kb-chips {
+  flex: none;
   display: flex;
   gap: 6px;
   overflow-x: auto;
@@ -22,6 +26,8 @@
 }
 
 .kb-row {
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   gap: 6px;
 }
@@ -65,7 +71,6 @@
 
 .kb-key {
   min-width: 0;
-  height: 40px;
   border-radius: 8px;
   font-size: 22px;
   font-weight: 500;
@@ -78,16 +83,13 @@
   gap: 8px;
 }
 .kb-round .kb-key {
-  height: calc(44px * var(--kb-scale, 1));
-  border-radius: 22px;
+  border-radius: 999px;
   font-size: 22px;
 }
 .kb-letters .kb-key {
-  height: calc(39px * var(--kb-scale, 1));
   font-size: 17px;
 }
 .kb-letters .kb-row:last-child .kb-key {
-  height: calc(39px * var(--kb-scale, 1));
   font-size: 14px;
 }
 

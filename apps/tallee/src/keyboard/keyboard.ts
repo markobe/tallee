@@ -32,6 +32,9 @@ interface PadTouch {
  * row presses nothing) and the ABC layer's space (a cursor pad). A click with
  * no pointer before it (keyboard or screen-reader activation) acts on click.
  */
+/** Both layers' height at 100% (spec: Phone keyboard → Look → Size). */
+const KEYBOARD_HEIGHT_PX = 268;
+
 export function mountKeyboard(
   host: HTMLElement,
   commands: EditorCommands,
@@ -136,6 +139,7 @@ export function mountKeyboard(
     holdKeys = new Map();
     tap = null;
     root.style.setProperty('--kb-scale', String(heightScale()));
+    root.style.setProperty('--kb-height', `${Math.round(KEYBOARD_HEIGHT_PX * heightScale())}px`);
     root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
