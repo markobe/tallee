@@ -312,6 +312,23 @@ describe('mountKeyboard', () => {
     expect(host.querySelector('.kb')!.classList.contains('kb-left')).toBe(true);
   });
 
+  describe('one height for both layers', () => {
+    const height = () => host.querySelector<HTMLElement>('.kb')!.style.getPropertyValue('--kb-height');
+
+    it('is 268 px on both layers at 100%', () => {
+      expect(height()).toBe('268px');
+      press('Letters');
+      expect(height()).toBe('268px');
+    });
+
+    it('scales with each layer\'s height option', () => {
+      kb.setOptions({ hand: 'right', decimalSeparator: 'point', numbersHeight: 1.25, lettersHeight: 0.75 });
+      expect(height()).toBe('335px');
+      press('Letters');
+      expect(height()).toBe('201px');
+    });
+  });
+
   describe('height scale per keyboard', () => {
     const scale = () => host.querySelector<HTMLElement>('.kb')!.style.getPropertyValue('--kb-scale');
 
