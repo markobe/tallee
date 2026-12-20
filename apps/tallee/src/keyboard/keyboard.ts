@@ -118,6 +118,12 @@ export function mountKeyboard(
     return b;
   }
 
+  /** The current layer's key height scale, from the options, clamped to 0.7–1.5. */
+  function heightScale(): number {
+    const v = state.layer === 'numbers' ? options.numbersHeight : options.lettersHeight;
+    return typeof v === 'number' && Number.isFinite(v) ? Math.min(1.5, Math.max(0.7, v)) : 1;
+  }
+
   function render(): void {
     const layout = buildLayout(state);
     endPad(false);
@@ -129,6 +135,7 @@ export function mountKeyboard(
     endPress(false);
     holdKeys = new Map();
     tap = null;
+    root.style.setProperty('--kb-scale', String(heightScale()));
     root.className = `kb kb-${state.layer}${layout.round ? ' kb-round' : ''}${state.hand === 'left' ? ' kb-left' : ''}`;
     root.replaceChildren(
       ...layout.chipRows.map((row) => {
@@ -297,6 +304,7 @@ export function mountKeyboard(
     },
     setOptions(next: KeyboardOptions): void {
       Object.assign(state, next);
+      options = next;
       render();
     },
     destroy(): void {

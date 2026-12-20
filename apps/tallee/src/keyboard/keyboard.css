@@ -78,16 +78,16 @@
   gap: 8px;
 }
 .kb-round .kb-key {
-  height: 44px;
+  height: calc(44px * var(--kb-scale, 1));
   border-radius: 22px;
   font-size: 22px;
 }
 .kb-letters .kb-key {
-  height: 34px;
+  height: calc(39px * var(--kb-scale, 1));
   font-size: 17px;
 }
 .kb-letters .kb-row:last-child .kb-key {
-  height: 34px;
+  height: calc(39px * var(--kb-scale, 1));
   font-size: 14px;
 }
 
