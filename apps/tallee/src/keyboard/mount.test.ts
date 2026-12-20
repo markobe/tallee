@@ -174,6 +174,22 @@ describe('mountKeyboard', () => {
     expect(host.querySelector('button[aria-label="1, hold for plus"]')).not.toBeNull();
   });
 
+  it('types sqrt( from a held 6 on the letter layer', () => {
+    vi.useFakeTimers();
+    try {
+      press('Letters');
+      const six = key('6, hold for square root');
+      const ptr = (type: string) =>
+        six.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 5 }));
+      ptr('pointerdown');
+      vi.advanceTimersByTime(400);
+      ptr('pointerup');
+      expect(ed.getText()).toBe('sqrt(');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('types operators from held digits on the letter layer', () => {
     vi.useFakeTimers();
     try {

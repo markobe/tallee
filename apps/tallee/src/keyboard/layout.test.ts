@@ -195,12 +195,16 @@ describe('letter layer F (digits with operators on hold)', () => {
 
   it('puts an operator on a hold of each digit', () => {
     const digits = f().keyRows[0];
-    expect(digits.map((k) => k.hold!.label)).toEqual(['+', '−', '×', '/', '^', '%', '(', ')', '=', '.']);
+    expect(digits.map((k) => k.hold!.label)).toEqual(['+', '−', '×', '/', '^', '√', '%', 'in', 'prev', '.']);
     const hold = (d: string) => digits.find((k) => k.label === d)!.hold!.action;
     expect(hold('1')).toEqual({ kind: 'text', text: ' + ' });
     expect(hold('3')).toEqual({ kind: 'text', text: ' × ' });
     expect(hold('5')).toEqual({ kind: 'text', text: '^' });
-    expect(hold('9')).toEqual({ kind: 'chip', word: '=' });
+    expect(hold('6')).toEqual({ kind: 'function', name: 'sqrt' });
+    expect(hold('7')).toEqual({ kind: 'text', text: '%' });
+    expect(hold('8')).toEqual({ kind: 'chip', word: 'in' });
+    expect(hold('9')).toEqual({ kind: 'chip', word: 'prev' });
+    expect(digits[5].aria).toBe('6, hold for square root');
     expect(hold('0')).toEqual({ kind: 'text', text: '.' });
     expect(f({ decimalSeparator: 'comma' }).keyRows[0][9].hold!.action).toEqual({ kind: 'text', text: ',' });
     expect(digits[0].action).toEqual({ kind: 'text', text: '1' });
