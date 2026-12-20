@@ -13,9 +13,9 @@ async function one(line: string, options = point) {
 
 describe('MockEngineBridge', () => {
   it('returns one result per line, in order', async () => {
-    const results = await engine.evaluateSheet('1+1\n\n# Head\n// note\n2*3', point);
-    expect(results.map((r) => r.kind)).toEqual(['value', 'empty', 'header', 'comment', 'value']);
-    expect(results.map((r) => r.display)).toEqual(['2', '', '', '', '6']);
+    const results = await engine.evaluateSheet('1+1\n\n# Head\n7 // 2 # half\n2*3', point);
+    expect(results.map((r) => r.kind)).toEqual(['value', 'empty', 'header', 'value', 'value']);
+    expect(results.map((r) => r.display)).toEqual(['2', '', '', '3', '6']);
   });
 
   it('respects precedence and parentheses', async () => {
@@ -58,7 +58,11 @@ describe('MockEngineBridge', () => {
       { start: 5, end: 6, kind: 'number' },
     ]);
     expect((await one('# Rent')).spans).toEqual([{ start: 0, end: 6, kind: 'header' }]);
-    expect((await one('  // x')).spans).toEqual([{ start: 2, end: 6, kind: 'comment' }]);
+    expect((await one('  # x')).spans).toEqual([{ start: 2, end: 5, kind: 'header' }]);
+    expect((await one('1 # x')).spans).toEqual([
+      { start: 0, end: 1, kind: 'number' },
+      { start: 2, end: 5, kind: 'comment' },
+    ]);
   });
 
   it('reports the API version it implements', async () => {
@@ -84,7 +88,14 @@ describe('MockEngineBridge % as modulo', () => {
     expect((await one('10 % 3')).kind).toBe('error');
   });
 
-  it('implements API version 3', () => {
-    expect(ENGINE_API_VERSION).toBe(3);
+  it('implements API version 4: # comments, // floor division', async () => {
+    expect(ENGINE_API_VERSION).toBe(4);
+    expect((await one('7 // 2')).display).toBe('3');
+    expect((await one('-7 // 2')).display).toBe('-4');
+    expect((await one('7 // 0')).error).toBe('math');
+    const noted = await one('10 / 4 # quarter');
+    expect(noted.display).toBe('2.5');
+    expect(noted.spans.at(-1)).toEqual({ start: 7, end: 16, kind: 'comment' });
+    expect((await one('# Title')).kind).toBe('header');
   });
 });
