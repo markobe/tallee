@@ -270,8 +270,12 @@ describe('SheetEditor copying', () => {
 
 describe('SheetEditor copy lines', () => {
   const text = '# Trip\nFuel: 40\nFood: 25 * 2\n40 + 50';
-  const ticks = (host: HTMLElement) =>
-    [...host.querySelectorAll<HTMLElement>('.cm-tl-pick')].map((el) => el.classList.contains('cm-tl-picked'));
+  // Picked lines are marked by their whole-line highlight; there are no tick boxes.
+  const ticks = (host: HTMLElement) => {
+    expect(host.querySelector('.cm-tl-pick')).toBeNull();
+    if (!host.querySelector('.cm-tl-picking')) return [];
+    return [...host.querySelectorAll('.cm-line')].map((el) => el.classList.contains('cm-tl-picked-line'));
+  };
 
   it('picks every line a selection touches and copies them whole', async () => {
     const onPicks = vi.fn();
@@ -287,7 +291,7 @@ describe('SheetEditor copy lines', () => {
     expect(editor.copyPickedText()).toBe('Food: 25 * 2 = 50\n40 + 50 = 90');
   });
 
-  it('highlights ticked lines whole while picking', async () => {
+  it('highlights picked lines whole while picking', async () => {
     const { editor, host } = sheet(text);
     await editor.idle();
     const highlighted = () =>
@@ -315,7 +319,7 @@ describe('SheetEditor copy lines', () => {
     expect(editor.pickedLines()).toEqual([2]);
     tap(line(host, 4)); // below: extend down
     expect(editor.pickedLines()).toEqual([2, 3, 4]);
-    tap(host.querySelectorAll('.cm-tl-pick')[0]!); // the tick above: extend up
+    tap(line(host, 1)); // above: extend up
     expect(editor.pickedLines()).toEqual([1, 2, 3, 4]);
     tap(host.querySelectorAll('.cm-tl-result')[0]!); // the result on line 2: a middle line, no change
     expect(editor.pickedLines()).toEqual([1, 2, 3, 4]);
@@ -329,7 +333,7 @@ describe('SheetEditor copy lines', () => {
     expect(editor.view.state.sliceDoc(from, to)).toBe('Fuel: 40\nFood: 25 * 2');
     expect(editor.copyPickedText()).toBe('Fuel: 40\nFood: 25 * 2 = 50');
     tap(line(host, 3));
-    tap(line(host, 2)); // dropping the last ticked line ends picking
+    tap(line(host, 2)); // dropping the last picked line ends picking
     expect(editor.pickedLines()).toEqual([]);
   });
 
@@ -405,7 +409,7 @@ describe('SheetEditor copy lines', () => {
     expect(editor.pickedLines()).toEqual([]);
   });
 
-  it('clears the ticks on typing, an empty selection, or clearPicks', async () => {
+  it('ends picking on typing, an empty selection, or clearPicks', async () => {
     const onPicks = vi.fn();
     const { editor, host } = sheet(text, { onPicks });
     await editor.idle();
