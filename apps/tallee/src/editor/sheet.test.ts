@@ -138,8 +138,17 @@ describe('SheetEditor results', () => {
   it('keeps the system keyboard closed when asked', () => {
     const { host } = sheet('', { systemKeyboard: false });
     expect(host.querySelector('.cm-content')?.getAttribute('inputmode')).toBe('none');
+    expect(host.querySelector('.cm-content')?.getAttribute('virtualkeyboardpolicy')).toBe('manual');
     const other = sheet('');
     expect(other.host.querySelector('.cm-content')?.hasAttribute('inputmode')).toBe(false);
+    expect(other.host.querySelector('.cm-content')?.hasAttribute('virtualkeyboardpolicy')).toBe(false);
+  });
+
+  it("doesn't use EditContext on the phone, which ignores inputmode", () => {
+    const { editor } = sheet('', { systemKeyboard: false });
+    expect((editor.view.constructor as unknown as { EDIT_CONTEXT?: boolean }).EDIT_CONTEXT).toBe(false);
+    const other = sheet('');
+    expect((other.editor.view.constructor as unknown as { EDIT_CONTEXT?: boolean }).EDIT_CONTEXT).not.toBe(false);
   });
 });
 
