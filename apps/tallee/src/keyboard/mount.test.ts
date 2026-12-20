@@ -130,6 +130,7 @@ describe('mountKeyboard', () => {
   describe('0 on the letter layer: tap for 0, hold for the decimal', () => {
     beforeEach(() => {
       vi.useFakeTimers();
+      kb.setOptions({ hand: 'right', decimalSeparator: 'point', abcLayout: 'column' });
       press('Letters');
     });
     afterEach(() => vi.useRealTimers());
@@ -167,9 +168,28 @@ describe('mountKeyboard', () => {
     });
   });
 
-  it('types a whole line without leaving the letter layer', () => {
+  it('types a whole line without leaving the letter layer (H)', () => {
+    kb.setOptions({ hand: 'right', decimalSeparator: 'point', abcLayout: 'column' });
     press('Letters', 'r', 'Assign', '1', '2', 'Multiply', 'Open bracket', 'r', 'Plus', '3', 'Close bracket');
     expect(ed.getText()).toBe('r = 12 × (r + 3)');
+  });
+
+  it('types operators from held digits on the letter layer (F, the default)', () => {
+    vi.useFakeTimers();
+    try {
+      press('Letters', 'r');
+      const one = key('1, hold for plus');
+      const ptr = (type: string) =>
+        one.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 4 }));
+      ptr('pointerdown');
+      vi.advanceTimersByTime(400);
+      ptr('pointerup');
+      ptr('pointerdown');
+      ptr('pointerup');
+      expect(ed.getText()).toBe('r + 1');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('types = from the letter layer', () => {
