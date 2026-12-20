@@ -215,6 +215,12 @@ pub fn lex_spanned(src: &str, dec: char) -> Result<Vec<(Tok, usize, usize)>, Lex
             i += 2;
             continue;
         }
+        // `//` is floor division, the same as `div`
+        if two == "//" {
+            out.push(Tok::Word("div".into()));
+            i += 2;
+            continue;
+        }
         let op = match c {
             '+' => Some("+"),
             '-' | '−' | '–' => Some("-"),

@@ -663,8 +663,8 @@ point	Cost: $20 + 56 EUR
 comma	Cost: $20 + 56 EUR
 point	Line 1: $10
 comma	Line 1: $10
-point	2 + 2 // comment
-comma	2 + 2 // comment
+point	2 + 2 # comment
+comma	2 + 2 # comment
 point	prev
 comma	prev
 point	sum
@@ -717,6 +717,21 @@ point	C = 16 × 32
 comma	C = 16 × 32
 point	GB = 3
 comma	GB = 3
+point	7 // 2
+comma	7 // 2
+point	-7 // 2
+comma	-7 // 2
+point	7.5 // 2
+comma	7,5 // 2
+point	7 m // 2
+comma	7 m // 2
+point	1 + 7 // 2 * 2
+comma	1 + 7 // 2 * 2
+point	7 // 0
+comma	7 // 0
+point	7 // 2 # half, rounded down
+point	10 # 20
+comma	10 # 20
 point	10 / 765
 comma	10 / 765
 point	(549 / 815)
@@ -6055,8 +6070,8 @@ point	UTC time
 comma	UTC time
 point	time in UTC
 comma	time in UTC
-point	274 * 6 // note
-comma	274 * 6 // note
+point	274 * 6 # note
+comma	274 * 6 # note
 point	Total cost: $83 + $229
 comma	Total cost: $83 + $229
 point	Item 8: 200 + 203
@@ -6071,14 +6086,14 @@ point	167 + 85 "for the rent"
 comma	167 + 85 "for the rent"
 point	Total cost: $123 + $270
 comma	Total cost: $123 + $270
-point	13 * 271 // note
-comma	13 * 271 // note
+point	13 * 271 # note
+comma	13 * 271 # note
 point	Total cost: $139 + $102
 comma	Total cost: $139 + $102
-point	157 * 287 // note
-comma	157 * 287 // note
-point	261 * 194 // note
-comma	261 * 194 // note
+point	157 * 287 # note
+comma	157 * 287 # note
+point	261 * 194 # note
+comma	261 * 194 # note
 point	Total cost: $228 + $299
 comma	Total cost: $228 + $299
 point	Item 7: 205 + 170
@@ -6097,12 +6112,12 @@ point	Total cost: $79 + $275
 comma	Total cost: $79 + $275
 point	Total cost: $267 + $46
 comma	Total cost: $267 + $46
-point	188 * 47 // note
-comma	188 * 47 // note
+point	188 * 47 # note
+comma	188 * 47 # note
 point	Total cost: $88 + $83
 comma	Total cost: $88 + $83
-point	171 * 241 // note
-comma	171 * 241 // note
+point	171 * 241 # note
+comma	171 * 241 # note
 point	292 + 65 "for the rent"
 comma	292 + 65 "for the rent"
 point	Total cost: $107 + $60
@@ -6111,16 +6126,16 @@ point	277 + 261 "for the rent"
 comma	277 + 261 "for the rent"
 point	Total cost: $203 + $66
 comma	Total cost: $203 + $66
-point	143 * 195 // note
-comma	143 * 195 // note
-point	199 * 199 // note
-comma	199 * 199 // note
+point	143 * 195 # note
+comma	143 * 195 # note
+point	199 * 199 # note
+comma	199 * 199 # note
 point	Total cost: $139 + $207
 comma	Total cost: $139 + $207
 point	Total cost: $23 + $25
 comma	Total cost: $23 + $25
-point	75 * 189 // note
-comma	75 * 189 // note
+point	75 * 189 # note
+comma	75 * 189 # note
 point	263 + 27 "for the rent"
 comma	263 + 27 "for the rent"
 point	Item 5: 23 + 275
@@ -6133,8 +6148,8 @@ point	Total cost: $144 + $78
 comma	Total cost: $144 + $78
 point	Total cost: $298 + $5
 comma	Total cost: $298 + $5
-point	27 * 238 // note
-comma	27 * 238 // note
+point	27 * 238 # note
+comma	27 * 238 # note
 point	300 + 92 "for the rent"
 comma	300 + 92 "for the rent"
 point	Item 2: 220 + 215
@@ -6153,14 +6168,14 @@ point	Item 9: 43 + 290
 comma	Item 9: 43 + 290
 point	Total cost: $75 + $73
 comma	Total cost: $75 + $73
-point	143 * 220 // note
-comma	143 * 220 // note
+point	143 * 220 # note
+comma	143 * 220 # note
 point	Total cost: $71 + $57
 comma	Total cost: $71 + $57
 point	259 + 278 "for the rent"
 comma	259 + 278 "for the rent"
-point	147 * 155 // note
-comma	147 * 155 // note
+point	147 * 155 # note
+comma	147 * 155 # note
 point	Total cost: $275 + $60
 comma	Total cost: $275 + $60
 point	Total cost: $292 + $259
@@ -6183,16 +6198,16 @@ point	Total cost: $122 + $257
 comma	Total cost: $122 + $257
 point	Item 4: 168 + 199
 comma	Item 4: 168 + 199
-point	269 * 257 // note
-comma	269 * 257 // note
+point	269 * 257 # note
+comma	269 * 257 # note
 point	Total cost: $24 + $1
 comma	Total cost: $24 + $1
 point	Total cost: $203 + $42
 comma	Total cost: $203 + $42
-point	243 * 37 // note
-comma	243 * 37 // note
-point	92 * 38 // note
-comma	92 * 38 // note
+point	243 * 37 # note
+comma	243 * 37 # note
+point	92 * 38 # note
+comma	92 * 38 # note
 point	276 + 129 "for the rent"
 comma	276 + 129 "for the rent"
 point	total_cost = 4

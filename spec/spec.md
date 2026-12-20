@@ -397,7 +397,7 @@ pub struct Rates {
 }
 
 pub struct LineResult {
-    pub kind: LineKind,               // Empty | Header | Comment | Value | Error
+    pub kind: LineKind,               // Empty | Header | Comment | Value | Error (Comment is not produced since v4)
     pub display: String,              // what the results column shows; "" unless kind is Value
     pub error: Option<EvalError>,     // Syntax | Math, only when kind is Error (the app shows nothing)
     pub value: Option<Value>,         // the raw result, for copy, history and the app's own formatting
