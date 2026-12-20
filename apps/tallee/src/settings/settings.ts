@@ -45,6 +45,11 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = Object.freeze({
 
 const KEY = 'tallee.settings';
 const MAX_PRECISION = 20;
+/**
+ * Bumped when the keyboards' 100% changed (2: both 1.2 x the old ABC height,
+ * Marko 2026-12-20). Heights saved under an older scale start again at 100%.
+ */
+const KEYBOARD_HEIGHTS_VERSION = 2;
 export const KEYBOARD_HEIGHT = { min: 0.7, max: 1.5, step: 0.05 } as const;
 
 /** A keyboard height scale clamped to its range and rounded to a slider step. */
@@ -75,6 +80,7 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     // broken JSON: use the defaults
   }
   const d = DEFAULT_SETTINGS;
+  const heightsCurrent = raw.keyboardHeights === KEYBOARD_HEIGHTS_VERSION;
   const precision =
     typeof raw.precision === 'number' && Number.isFinite(raw.precision)
       ? Math.min(MAX_PRECISION, Math.max(0, Math.round(raw.precision)))
@@ -87,13 +93,13 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     keyboardHand: oneOf(raw.keyboardHand, ['right', 'left'], d.keyboardHand),
     keyboard: oneOf(raw.keyboard, ['F', 'H', 'system'], d.keyboard),
     fontSize: oneOf(raw.fontSize, ['small', 'medium', 'large'], d.fontSize),
-    numbersHeight: keyboardHeight(raw.numbersHeight, d.numbersHeight),
-    lettersHeight: keyboardHeight(raw.lettersHeight, d.lettersHeight),
+    numbersHeight: heightsCurrent ? keyboardHeight(raw.numbersHeight, d.numbersHeight) : d.numbersHeight,
+    lettersHeight: heightsCurrent ? keyboardHeight(raw.lettersHeight, d.lettersHeight) : d.lettersHeight,
   };
 }
 
 export function saveSettings(settings: Settings, store: KeyValueStore = localStorage): void {
-  store.setItem(KEY, JSON.stringify(settings));
+  store.setItem(KEY, JSON.stringify({ ...settings, keyboardHeights: KEYBOARD_HEIGHTS_VERSION }));
 }
 
 /** The options the engine gets. The app always groups thousands. */
