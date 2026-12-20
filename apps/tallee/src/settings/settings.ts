@@ -11,7 +11,7 @@ export interface Settings {
   numberFormat: NumberFormat;
   /** Which side the phone keyboard's operator column sits on. */
   keyboardHand: 'right' | 'left';
-  /** The phone keyboard: Tallee's F (default) or H, or Android's own. */
+  /** The phone keyboard: Tallee's F (default) or Android's own. */
   keyboard: PhoneKeyboard;
   /** Size of the sheet's text. */
   fontSize: FontSize;
@@ -22,7 +22,7 @@ export interface Settings {
 }
 
 export type FontSize = 'small' | 'medium' | 'large';
-export type PhoneKeyboard = 'F' | 'H' | 'system';
+export type PhoneKeyboard = 'F' | 'system';
 
 /** Sheet text size and line height for each font size. */
 const FONT_SIZES: Record<FontSize, { size: number; line: number }> = {
@@ -91,7 +91,7 @@ export function loadSettings(store: KeyValueStore = localStorage): Settings {
     percentMeaning: oneOf(raw.percentMeaning, ['percent', 'modulo'], d.percentMeaning),
     numberFormat: oneOf(raw.numberFormat, ['auto', 'scientific', 'engineering'], d.numberFormat),
     keyboardHand: oneOf(raw.keyboardHand, ['right', 'left'], d.keyboardHand),
-    keyboard: oneOf(raw.keyboard, ['F', 'H', 'system'], d.keyboard),
+    keyboard: oneOf(raw.keyboard, ['F', 'system'], d.keyboard), // H was dropped: becomes F
     fontSize: oneOf(raw.fontSize, ['small', 'medium', 'large'], d.fontSize),
     numbersHeight: heightsCurrent ? keyboardHeight(raw.numbersHeight, d.numbersHeight) : d.numbersHeight,
     lettersHeight: heightsCurrent ? keyboardHeight(raw.lettersHeight, d.lettersHeight) : d.lettersHeight,
@@ -131,10 +131,9 @@ export function applySettings(
 export function keyboardSetup(
   s: Settings,
   touch: boolean,
-): { ours: boolean; abcLayout: 'hold' | 'column'; numbersHeight: number; lettersHeight: number } {
+): { ours: boolean; numbersHeight: number; lettersHeight: number } {
   return {
     ours: touch && s.keyboard !== 'system',
-    abcLayout: s.keyboard === 'H' ? 'column' : 'hold',
     numbersHeight: s.numbersHeight,
     lettersHeight: s.lettersHeight,
   };

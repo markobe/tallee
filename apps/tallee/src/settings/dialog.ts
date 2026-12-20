@@ -59,7 +59,6 @@ export function openSettings(
       <fieldset>
         <legend>Phone keyboard</legend>
         <label><input type="radio" name="keyboard" value="F"> F <span class="settings-example">Tallee, the default</span></label>
-        <label><input type="radio" name="keyboard" value="H"> H <span class="settings-example">Tallee</span></label>
         <label><input type="radio" name="keyboard" value="system"> System <span class="settings-example">Android's keyboard</span></label>
       </fieldset>
       <fieldset>
