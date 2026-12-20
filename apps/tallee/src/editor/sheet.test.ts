@@ -410,3 +410,37 @@ describe('SheetEditor copy lines', () => {
     expect(editor.view.state.selection.main.empty).toBe(true);
   });
 });
+
+describe('SheetEditor undo and clear all (spec: "Undo and Clear all")', () => {
+  it('clears the sheet in one step that undo brings back', async () => {
+    const onUndoState = vi.fn();
+    const { editor } = sheet('1 + 1\n2 + 2', { onUndoState });
+    await editor.idle();
+    expect(editor.canUndo()).toBe(false);
+    editor.clearAll();
+    expect(editor.getText()).toBe('');
+    expect(editor.canUndo()).toBe(true);
+    expect(onUndoState).toHaveBeenLastCalledWith({ canUndo: true, empty: true });
+    expect(editor.undo()).toBe(true);
+    expect(editor.getText()).toBe('1 + 1\n2 + 2');
+    expect(onUndoState).toHaveBeenLastCalledWith({ canUndo: false, empty: false });
+    expect(editor.undo()).toBe(false);
+  });
+
+  it('undoes typing', async () => {
+    const { editor } = sheet('1');
+    editor.insertText('+2');
+    expect(editor.getText()).toBe('1+2');
+    editor.undo();
+    expect(editor.getText()).toBe('1');
+  });
+
+  it('starts a fresh undo history when another sheet opens', async () => {
+    const { editor } = sheet('sheet A');
+    editor.insertText(' edited');
+    editor.setText('sheet B');
+    expect(editor.canUndo()).toBe(false);
+    expect(editor.undo()).toBe(false);
+    expect(editor.getText()).toBe('sheet B');
+  });
+});
