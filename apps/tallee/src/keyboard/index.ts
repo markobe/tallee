@@ -7,8 +7,6 @@ export interface KeyboardOptions {
   hand: 'right' | 'left';
   /** What the decimal key types: `.` for point, `,` for comma (Settings.decimalSeparator). */
   decimalSeparator: DecimalSeparator;
-  /** @deprecated Ignored: layout H was dropped, the ABC layer is always F. Remove once the shell stops passing it. */
-  abcLayout?: 'hold' | 'column';
   /** Settings height sliders: key height scale for the number layer and the ABC layer (default 1, clamped 0.7–1.5). */
   numbersHeight?: number;
   lettersHeight?: number;

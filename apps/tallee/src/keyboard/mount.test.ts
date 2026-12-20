@@ -167,13 +167,6 @@ describe('mountKeyboard', () => {
     });
   });
 
-  it('shows layout F even when the old H option is passed (H was dropped)', () => {
-    kb.setOptions({ hand: 'right', decimalSeparator: 'point', abcLayout: 'column' });
-    press('Letters');
-    expect(host.querySelector('button[aria-label="Percent"]')).toBeNull();
-    expect(host.querySelector('button[aria-label="1, hold for plus"]')).not.toBeNull();
-  });
-
   it('types sqrt( from a held 6 on the letter layer', () => {
     vi.useFakeTimers();
     try {
