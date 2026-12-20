@@ -38,6 +38,8 @@ export interface Key {
   cursorPad?: boolean;
   /** Held down, the key repeats (⌫). */
   repeat?: boolean;
+  /** Tap types `action` on lift; holding it types this instead (ABC layer's 0 → decimal). */
+  hold?: { label: string; action: KeyAction };
 }
 
 export type ChipTone = 'keyword' | 'unit' | 'money' | 'variable';
@@ -131,6 +133,12 @@ function numberRows(s: KeyboardState): Key[][] {
   return grid.map((g, i) => (flip ? [ops[i], ...g, extra[i]] : [extra[i], ...g, ops[i]]));
 }
 
+function zeroWithDecimal(s: KeyboardState): Key {
+  const dec = s.decimalSeparator === 'comma' ? ',' : '.';
+  const name = dec === ',' ? 'decimal comma' : 'decimal point';
+  return { ...key('0', text('0'), 'digit', 1, `0, hold for ${name}`), hold: { label: dec, action: text(dec) } };
+}
+
 /** ABC layer: digits and operators too, so a whole line can be typed without leaving it. */
 function letterRows(s: KeyboardState): Key[][] {
   const letter = (c: string) => {
@@ -147,7 +155,7 @@ function letterRows(s: KeyboardState): Key[][] {
   ];
   // [keys, operator column keys]; the operators go to the hand's side, mirrored on the left.
   const rows: [Key[], Key[]][] = [
-    [[...'1234567890'].map(digit), [key('%', text('%'), 'advanced', 1, 'Percent')]],
+    [[...[...'123456789'].map(digit), zeroWithDecimal(s)], [key('%', text('%'), 'advanced', 1, 'Percent')]],
     [[...'qwertyuiop'].map(letter), [binary('/', 'Divide')]],
     [[...'asdfghjkl'].map(letter), [binary('+', 'Plus'), binary('×', 'Multiply')]],
     [

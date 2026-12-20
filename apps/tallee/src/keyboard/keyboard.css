@@ -130,3 +130,13 @@
 .kb-round .kb-utility {
   font-size: 18px;
 }
+.kb-key:has(.kb-hint) {
+  position: relative;
+}
+.kb-hint {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 11px;
+  color: var(--syn-keyword);
+}
