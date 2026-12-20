@@ -2766,7 +2766,7 @@ datetime	UTC time		volatile
 datetime	time in UTC		volatile
 
 # --- format (generated) ---
-format	274 * 6 // note
+format	274 * 6 # note
 format	Total cost: $83 + $229
 format	Item 8: 200 + 203	403	cli-bug
 format	Item 5: 238 + 6	244	cli-bug
@@ -2774,10 +2774,10 @@ format	Item 9: 52 + 220	272	cli-bug
 format	Total cost: $82 + $76
 format	167 + 85 "for the rent"	252	cli-bug
 format	Total cost: $123 + $270
-format	13 * 271 // note
+format	13 * 271 # note
 format	Total cost: $139 + $102
-format	157 * 287 // note
-format	261 * 194 // note
+format	157 * 287 # note
+format	261 * 194 # note
 format	Total cost: $228 + $299
 format	Item 7: 205 + 170	375	cli-bug
 format	Item 9: 227 + 89	316	cli-bug
@@ -2787,25 +2787,25 @@ format	Item 1: 240 + 98	338	cli-bug
 format	Item 3: 104 + 205	309	cli-bug
 format	Total cost: $79 + $275
 format	Total cost: $267 + $46
-format	188 * 47 // note
+format	188 * 47 # note
 format	Total cost: $88 + $83
-format	171 * 241 // note
+format	171 * 241 # note
 format	292 + 65 "for the rent"	357	cli-bug
 format	Total cost: $107 + $60
 format	277 + 261 "for the rent"	538	cli-bug
 format	Total cost: $203 + $66
-format	143 * 195 // note
-format	199 * 199 // note
+format	143 * 195 # note
+format	199 * 199 # note
 format	Total cost: $139 + $207
 format	Total cost: $23 + $25
-format	75 * 189 // note
+format	75 * 189 # note
 format	263 + 27 "for the rent"	290	cli-bug
 format	Item 5: 23 + 275	298	cli-bug
 format	Item 8: 185 + 83	268	cli-bug
 format	241 + 44 "for the rent"	285	cli-bug
 format	Total cost: $144 + $78
 format	Total cost: $298 + $5
-format	27 * 238 // note
+format	27 * 238 # note
 format	300 + 92 "for the rent"	392	cli-bug
 format	Item 2: 220 + 215	435	cli-bug
 format	Item 9: 253 + 214	467	cli-bug
@@ -2815,10 +2815,10 @@ format	139 + 67 "for the rent"	206	cli-bug
 format	Total cost: $244 + $107
 format	Item 9: 43 + 290	333	cli-bug
 format	Total cost: $75 + $73
-format	143 * 220 // note
+format	143 * 220 # note
 format	Total cost: $71 + $57
 format	259 + 278 "for the rent"	537	cli-bug
-format	147 * 155 // note
+format	147 * 155 # note
 format	Total cost: $275 + $60
 format	Total cost: $292 + $259
 format	Item 9: 50 + 146	196	cli-bug
@@ -2830,11 +2830,11 @@ format	109 + 123 "for the rent"	232	cli-bug
 format	Total cost: $6 + $45
 format	Total cost: $122 + $257
 format	Item 4: 168 + 199	367	cli-bug
-format	269 * 257 // note
+format	269 * 257 # note
 format	Total cost: $24 + $1
 format	Total cost: $203 + $42
-format	243 * 37 // note
-format	92 * 38 // note
+format	243 * 37 # note
+format	92 * 38 # note
 format	276 + 129 "for the rent"	405	cli-bug
 
 # --- variables (generated) ---
