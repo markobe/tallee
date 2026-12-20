@@ -58,12 +58,14 @@ One side panel holds two lists in tabs. On desktop it sits on the left and can b
 
 | Line starts with or contains | Meaning | Result shown |
 | --- | --- | --- |
-| `#` at line start | Header | None; styled as a heading |
-| `//` at line start | Comment line | None; dimmed |
+| `#` at line start | Header: a comment line that also names the sheet | None; styled as a heading |
+| `#` after an expression | Comment to the end of the line (`2 + 2 # rent` is 4) | Result of the text before `#` |
 | `"text"` anywhere | Inline comment, ignored by the engine | Result of the rest |
 | `Label:` before the expression | Label, not evaluated | Result of the text after the colon |
 | Empty line | Ends a block for `sum` and `average` | None |
 | Anything else | Expression | Result, or blank if it can’t be parsed |
+
+`#` is the only comment mark, as in Python (Marko, 2026-12-20, a deliberate break from Numi). `//` is not a comment: it is floor division (see Additions), so a Numi sheet's `// note` lines need changing to `# note`.
 
 A line that can’t be parsed shows no result rather than an error message (numi-cli prints `error`; the app shows nothing).
 
@@ -223,7 +225,7 @@ An unparseable line, an unknown word with nothing to evaluate, unbalanced parent
 
 ### Additions (not in Numi)
 
-- `div` is integer division, rounding down (floor division): `7 div 2` is 3, `-7 div 2` is -4, `7.5 div 2` is 3. It sits with `*`, `/` and `mod`. A unit on the left stays (`7 m div 2` is 3 m); dividing by zero is an error. `//` is not an operator: at the start of a line it makes a comment (Marko, 2026-12-20).
+- `div` and `//` are integer division, rounding down as in Python (Marko, 2026-12-20): `7 div 2` and `7 // 2` are 3, `-7 // 2` is -4, `7.5 // 2` is 3. They sit with `*`, `/` and `mod`. A unit on the left stays (`7 m // 2` is 3 m); dividing by zero is an error. `//` is always this operator, never a comment, just as `%` can be modulo.
 - `%` as modulo is a setting, `percent_meaning` (Percent by default, as in Numi). With Modulo, `%` followed by a value is modulo, Python style, so the result has the sign of the right side: `10 % 3` is 1, `-7 % 3` is 2, `7 % -3` is -2. When nothing follows or a percent word follows (`of`, `on`, `off`), `%` stays a percentage: `10%`, `5% of 20`, `$10 - 40%`. `mod` keeps the reference behavior (`-10 mod 3` is -1) in both settings.
 
 ## Engine: numbers, percentages and functions
@@ -368,12 +370,12 @@ numi-cli can’t test this part because it only reads one line, so these cases a
 
 ## Engine API
 
-The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `3`; version 2 added `percent_meaning`, version 3 `number_format`) goes up whenever it changes.
+The engine is a pure library with no I/O, so the same code runs inside the Tauri app (desktop and Android), the test CLI and anything later. Everything that changes over time (clock, rates, time zones) is passed in. This section is the contract between the engine and the front end: the front end codes against it, and a change to it is a spec change. `tallee_engine::API_VERSION` (now `4`; version 2 added `percent_meaning`, version 3 `number_format`, version 4 made `#` the only comment mark and `//` floor division) goes up whenever it changes.
 
 ### Rust API (crate `tallee-engine`)
 
 ```rust
-pub const API_VERSION: u32 = 3;
+pub const API_VERSION: u32 = 4;
 
 pub fn evaluate_sheet(text: &str, options: &Options) -> Vec<LineResult>; // one per line, same order
 pub fn evaluate_line(text: &str, options: &Options) -> LineResult;       // a one-line sheet; the test CLI uses it
@@ -421,7 +423,7 @@ pub enum SpanKind {
 }
 ```
 
-- **Spans** cover what the reader sees: numbers, unit and currency words and symbols, operators and operator words (`plus`, `in`, `of`), keywords (`prev`, `sum`, `today`), functions, constants, variables, a label before `:`, `//` comments, `#` headers and `"quoted"` text. Whitespace is not covered. `Unknown` marks words the parser skipped, so the editor can dim them.
+- **Spans** cover what the reader sees: numbers, unit and currency words and symbols, operators and operator words (`plus`, `in`, `of`), keywords (`prev`, `sum`, `today`), functions, constants, variables, a label before `:`, `#` comments (a whole `#` line is a `Header` span) and `"quoted"` text. Whitespace is not covered. `Unknown` marks words the parser skipped, so the editor can dim them.
 - **Dates and locale:** the engine prints dates as ISO (`2026-12-19`, `2026-12-19 09:41:58`). The app may reformat from `value.unix` to the device locale. Thousands grouping uses `,` in point mode and `.` in comma mode.
 - **Rates:** the app fetches and caches rates (fiat several times a day, crypto hourly) and passes the latest table in; the engine never fetches. A code missing from the table falls back to the built-in snapshot. With `rates: None` the built-in snapshot is used, so the first launch works offline.
 - **Errors** never panic and never abort the sheet: a bad line is `kind: Error`, and later lines still evaluate (they can't use its value).

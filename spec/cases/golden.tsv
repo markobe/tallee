@@ -607,8 +607,8 @@ point	currency	£5 in $	$6.39	volatile
 comma	currency	£5 in $	$6,39	volatile
 point	currency	10 roubles	10 ₽	volatile
 comma	currency	10 roubles	10 ₽	volatile
-point	currency	1 BTC in USD	$46893.32	volatile
-comma	currency	1 BTC in USD	$46893,32	volatile
+point	currency	1 BTC in USD	$46509.25	volatile
+comma	currency	1 BTC in USD	$46509,25	volatile
 point	currency	100 JPY in USD	$0.62	volatile
 comma	currency	100 JPY in USD	$0,62	volatile
 point	currency	$10 * 3	$30	volatile
@@ -627,26 +627,26 @@ point	currency	100 USD * 0.93 EUR/USD	€ 93	cli-bug
 comma	currency	100 USD * 0,93 EUR/USD	€ 93	cli-bug
 point	currency	$10 / 2	$5	volatile
 comma	currency	$10 / 2	$5	volatile
-point	datetime	today	2026-12-19	volatile
-comma	datetime	today	2026-12-19	volatile
-point	datetime	now	2026-12-19 20:35:18	volatile
-comma	datetime	now	2026-12-19 20:35:18	volatile
-point	datetime	time	2026-12-19 20:35:19	volatile
-comma	datetime	time	2026-12-19 20:35:19	volatile
-point	datetime	today + 3 days	2026-12-22	volatile
-comma	datetime	today + 3 days	2026-12-22	volatile
-point	datetime	today + 1 week	2026-12-26	volatile
-comma	datetime	today + 1 week	2026-12-26	volatile
-point	datetime	tomorrow	2026-12-20	volatile
-comma	datetime	tomorrow	2026-12-20	volatile
-point	datetime	yesterday	2026-12-18	volatile
-comma	datetime	yesterday	2026-12-18	volatile
-point	datetime	PST time	2026-12-19 20:35:18	volatile
-comma	datetime	PST time	2026-12-19 20:35:18	volatile
-point	datetime	New York time	2026-12-19 20:35:18	volatile
-comma	datetime	New York time	2026-12-19 20:35:18	volatile
-point	datetime	Time in Madrid	2026-12-19 20:35:18	volatile
-comma	datetime	Time in Madrid	2026-12-19 20:35:18	volatile
+point	datetime	today	2026-12-20	volatile
+comma	datetime	today	2026-12-20	volatile
+point	datetime	now	2026-12-20 15:43:11	volatile
+comma	datetime	now	2026-12-20 15:43:11	volatile
+point	datetime	time	2026-12-20 15:43:12	volatile
+comma	datetime	time	2026-12-20 15:43:12	volatile
+point	datetime	today + 3 days	2026-12-23	volatile
+comma	datetime	today + 3 days	2026-12-23	volatile
+point	datetime	today + 1 week	2026-12-27	volatile
+comma	datetime	today + 1 week	2026-12-27	volatile
+point	datetime	tomorrow	2026-12-21	volatile
+comma	datetime	tomorrow	2026-12-21	volatile
+point	datetime	yesterday	2026-12-19	volatile
+comma	datetime	yesterday	2026-12-19	volatile
+point	datetime	PST time	2026-12-20 15:43:11	volatile
+comma	datetime	PST time	2026-12-20 15:43:11	volatile
+point	datetime	New York time	2026-12-20 15:43:11	volatile
+comma	datetime	New York time	2026-12-20 15:43:11	volatile
+point	datetime	Time in Madrid	2026-12-20 15:43:11	volatile
+comma	datetime	Time in Madrid	2026-12-20 15:43:11	volatile
 point	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 comma	datetime	2:30 pm HKT in Berlin	07:30	volatile,cli-bug
 point	datetime	3pm in UTC	error	volatile
@@ -663,8 +663,8 @@ point	format	Cost: $20 + 56 EUR	€ 74.72
 comma	format	Cost: $20 + 56 EUR	€ 74,72	
 point	format	Line 1: $10	$10	
 comma	format	Line 1: $10	$10	
-point	format	2 + 2 // comment	4	
-comma	format	2 + 2 // comment	4	
+point	format	2 + 2 # comment	4	
+comma	format	2 + 2 # comment	4	
 point	prev-sum	prev	error	
 comma	prev-sum	prev	error	
 point	prev-sum	sum	error	
@@ -717,6 +717,21 @@ point	variables	C = 16 × 32	512	addition
 comma	variables	C = 16 × 32	512	addition
 point	variables	GB = 3	3	addition
 comma	variables	GB = 3	3	addition
+point	arithmetic	7 // 2	3	addition
+comma	arithmetic	7 // 2	3	addition
+point	arithmetic	-7 // 2	-4	addition
+comma	arithmetic	-7 // 2	-4	addition
+point	arithmetic	7.5 // 2	3	addition
+comma	arithmetic	7,5 // 2	3	addition
+point	arithmetic	7 m // 2	3 m	addition
+comma	arithmetic	7 m // 2	3 m	addition
+point	arithmetic	1 + 7 // 2 * 2	7	addition
+comma	arithmetic	1 + 7 // 2 * 2	7	addition
+point	arithmetic	7 // 0	error	addition
+comma	arithmetic	7 // 0	error	addition
+point	format	7 // 2 # half, rounded down	3	addition
+point	format	10 # 20	10	addition
+comma	format	10 # 20	10	addition
 point	arith-random	10 / 765	0.01	
 comma	arith-random	10 / 765	0,01	
 point	arith-random	(549 / 815)	0.67	
@@ -5647,10 +5662,10 @@ point	currency	12 AUD in €	€ 7.26	volatile
 comma	currency	12 AUD in €	€ 7,26	volatile
 point	currency	2.5 RSD + 2.5 BTC	2.50 B⃦	volatile
 comma	currency	2,5 RSD + 2,5 BTC	2,50 B⃦	volatile
-point	currency	3 BTC + $3	$140682.95	volatile
-comma	currency	3 BTC + $3	$140682,95	volatile
-point	currency	1 BTC in dollars	$46893.32	volatile
-comma	currency	1 BTC in dollars	$46893,32	volatile
+point	currency	3 BTC + $3	$139530.75	volatile
+comma	currency	3 BTC + $3	$139530,75	volatile
+point	currency	1 BTC in dollars	$46509.25	volatile
+comma	currency	1 BTC in dollars	$46509,25	volatile
 point	currency	100 CHF + 100 GBP	£ 190.05	volatile
 comma	currency	100 CHF + 100 GBP	£ 190,05	volatile
 point	currency	€3 in EUR	€ 3	volatile
@@ -5677,18 +5692,18 @@ point	currency	1 CAD in RUB	57.77 ₽	volatile
 comma	currency	1 CAD in RUB	57,77 ₽	volatile
 point	currency	100 CNY in AUD	$23.05 AUD	volatile
 comma	currency	100 CNY in AUD	$23,05 AUD	volatile
-point	currency	£100 in $	$127.71	volatile
-comma	currency	£100 in $	$127,71	volatile
+point	currency	£100 in $	$127.70	volatile
+comma	currency	£100 in $	$127,70	volatile
 point	currency	£2.5 in EUR	€ 2.99	volatile
 comma	currency	£2,5 in EUR	€ 2,99	volatile
 point	currency	3 JPY in AUD	$0.03 AUD	volatile
 comma	currency	3 JPY in AUD	$0,03 AUD	volatile
-point	currency	100 JPY + 100 CNY	104.16 ¥	volatile
-comma	currency	100 JPY + 100 CNY	104,16 ¥	volatile
+point	currency	100 JPY + 100 CNY	104.15 ¥	volatile
+comma	currency	100 JPY + 100 CNY	104,15 ¥	volatile
 point	currency	0.5 AUD in EUR	€ 0.30	volatile
 comma	currency	0,5 AUD in EUR	€ 0,30	volatile
-point	currency	7 euro in RUB	624.15 ₽	volatile
-comma	currency	7 euro in RUB	624,15 ₽	volatile
+point	currency	7 euro in RUB	624.07 ₽	volatile
+comma	currency	7 euro in RUB	624,07 ₽	volatile
 point	currency	10 dollars + 10 RUB	844.46 ₽	volatile
 comma	currency	10 dollars + 10 RUB	844,46 ₽	volatile
 point	currency	0.25 EUR + 0.25 euro	€ 0.50	volatile
@@ -5701,12 +5716,12 @@ point	currency	$60 + 60 RUB	5066.75 ₽	volatile
 comma	currency	$60 + 60 RUB	5066,75 ₽	volatile
 point	currency	10 GBP + £10	£ 20	volatile
 comma	currency	10 GBP + £10	£ 20	volatile
-point	currency	60 euro in dollars	$64.11	volatile
-comma	currency	60 euro in dollars	$64,11	volatile
+point	currency	60 euro in dollars	$64.10	volatile
+comma	currency	60 euro in dollars	$64,10	volatile
 point	currency	€10 in AUD	$16.54 AUD	volatile
 comma	currency	€10 in AUD	$16,54 AUD	volatile
-point	currency	7 AUD in JPY	¥ 730.87	volatile
-comma	currency	7 AUD in JPY	¥ 730,87	volatile
+point	currency	7 AUD in JPY	¥ 731.07	volatile
+comma	currency	7 AUD in JPY	¥ 731,07	volatile
 point	currency	3 GBP in euro	€ 3.59	volatile
 comma	currency	3 GBP in euro	€ 3,59	volatile
 point	currency	60 RSD in €	€ 0.51	volatile
@@ -5721,66 +5736,66 @@ point	currency	€60 in GBP	£ 50.20	volatile
 comma	currency	€60 in GBP	£ 50,20	volatile
 point	currency	0.5 AUD in $	$0.32	volatile
 comma	currency	0,5 AUD in $	$0,32	volatile
-point	currency	€1234.5 + £1234.5	£ 2267.36	volatile
-comma	currency	€1234,5 + £1234,5	£ 2267,36	volatile
+point	currency	€1234.5 + £1234.5	£ 2267.34	volatile
+comma	currency	€1234,5 + £1234,5	£ 2267,34	volatile
 point	currency	100 RSD + 100 EUR	€ 100.85	volatile
 comma	currency	100 RSD + 100 EUR	€ 100,85	volatile
 point	currency	£7 in EUR	€ 8.37	volatile
 comma	currency	£7 in EUR	€ 8,37	volatile
 point	currency	42 GBP + €42	€ 92.20	volatile
 comma	currency	42 GBP + €42	€ 92,20	volatile
-point	currency	1 BTC + £1	£ 36718.59	volatile
-comma	currency	1 BTC + £1	£ 36718,59	volatile
+point	currency	1 BTC + £1	£ 36421.64	volatile
+comma	currency	1 BTC + £1	£ 36421,64	volatile
 point	currency	1234.5 RUB in £	£ 11.58	volatile
 comma	currency	1234,5 RUB in £	£ 11,58	volatile
-point	currency	£12 + 12 RUB	1290.86 ₽	volatile
-comma	currency	£12 + 12 RUB	1290,86 ₽	volatile
-point	currency	3 BTC in CAD	$203200.08 CAD	volatile
-comma	currency	3 BTC in CAD	$203200,08 CAD	volatile
-point	currency	1234.5 USD + 1234.5 CAD	$3017.63 CAD	volatile
-comma	currency	1234,5 USD + 1234,5 CAD	$3017,63 CAD	volatile
+point	currency	£12 + 12 RUB	1290.73 ₽	volatile
+comma	currency	£12 + 12 RUB	1290,73 ₽	volatile
+point	currency	3 BTC in CAD	$201554.27 CAD	volatile
+comma	currency	3 BTC in CAD	$201554,27 CAD	volatile
+point	currency	1234.5 USD + 1234.5 CAD	$3017.79 CAD	volatile
+comma	currency	1234,5 USD + 1234,5 CAD	$3017,79 CAD	volatile
 point	currency	0.25 CAD + 0.25 CHF	0.40 SFr.	volatile
 comma	currency	0,25 CAD + 0,25 CHF	0,40 SFr.	volatile
-point	currency	1234.5 dollars in GBP	£ 966.62	volatile
-comma	currency	1234,5 dollars in GBP	£ 966,62	volatile
+point	currency	1234.5 dollars in GBP	£ 966.72	volatile
+comma	currency	1234,5 dollars in GBP	£ 966,72	volatile
 point	currency	$0.25 in RUB	20.86 ₽	volatile
 comma	currency	$0,25 in RUB	20,86 ₽	volatile
 point	currency	60 RSD + 60 GBP	£ 60.43	volatile
 comma	currency	60 RSD + 60 GBP	£ 60,43	volatile
 point	currency	60 CHF in CAD	$99.67 CAD	volatile
 comma	currency	60 CHF in CAD	$99,67 CAD	volatile
-point	currency	1234.5 dollars in €	€ 1155.33	volatile
-comma	currency	1234,5 dollars in €	€ 1155,33	volatile
+point	currency	1234.5 dollars in €	€ 1155.47	volatile
+comma	currency	1234,5 dollars in €	€ 1155,47	volatile
 point	currency	0.5 RUB in €	€ 0.01	volatile
 comma	currency	0,5 RUB in €	€ 0,01	volatile
-point	currency	1234.5 BTC + 1234.5 USD	$57891035.20	volatile
-comma	currency	1234,5 BTC + 1234,5 USD	$57891035,20	volatile
+point	currency	1234.5 BTC + 1234.5 USD	$57416901.61	volatile
+comma	currency	1234,5 BTC + 1234,5 USD	$57416901,61	volatile
 point	currency	£0.25 in euro	€ 0.30	volatile
 comma	currency	£0,25 in euro	€ 0,30	volatile
 point	currency	3 RUB in £	£ 0.03	volatile
 comma	currency	3 RUB in £	£ 0,03	volatile
-point	currency	60 BTC in CAD	$4064001.57 CAD	volatile
-comma	currency	60 BTC in CAD	$4064001,57 CAD	volatile
+point	currency	60 BTC in CAD	$4031085.33 CAD	volatile
+comma	currency	60 BTC in CAD	$4031085,33 CAD	volatile
 point	currency	£7 in AUD	$13.84 AUD	volatile
 comma	currency	£7 in AUD	$13,84 AUD	volatile
 point	currency	3 JPY in $	$0.02	volatile
 comma	currency	3 JPY in $	$0,02	volatile
-point	currency	100 BTC in €	€ 4388592.50	volatile
-comma	currency	100 BTC in €	€ 4388592,50	volatile
+point	currency	100 BTC in €	€ 4353188.51	volatile
+comma	currency	100 BTC in €	€ 4353188,51	volatile
 point	currency	12 RSD in CAD	$0.16 CAD	volatile
 comma	currency	12 RSD in CAD	$0,16 CAD	volatile
 point	currency	12 RUB in CNY	0.97 ¥	volatile
 comma	currency	12 RUB in CNY	0,97 ¥	volatile
-point	currency	10 USD in CHF	8.69 SFr.	volatile
-comma	currency	10 USD in CHF	8,69 SFr.	volatile
-point	currency	42 CAD in RSD	3198.38 RSD	volatile
-comma	currency	42 CAD in RSD	3198,38 RSD	volatile
-point	currency	1 CAD in JPY	¥ 111.88	volatile
-comma	currency	1 CAD in JPY	¥ 111,88	volatile
+point	currency	10 USD in CHF	8.70 SFr.	volatile
+comma	currency	10 USD in CHF	8,70 SFr.	volatile
+point	currency	42 CAD in RSD	3198.09 RSD	volatile
+comma	currency	42 CAD in RSD	3198,09 RSD	volatile
+point	currency	1 CAD in JPY	¥ 111.90	volatile
+comma	currency	1 CAD in JPY	¥ 111,90	volatile
 point	currency	42 dollars in £	£ 32.89	volatile
 comma	currency	42 dollars in £	£ 32,89	volatile
-point	currency	42 EUR + 42 JPY	¥ 7294.66	volatile
-comma	currency	42 EUR + 42 JPY	¥ 7294,66	volatile
+point	currency	42 EUR + 42 JPY	¥ 7295.70	volatile
+comma	currency	42 EUR + 42 JPY	¥ 7295,70	volatile
 point	currency	£42 in GBP	£ 42	volatile
 comma	currency	£42 in GBP	£ 42	volatile
 point	currency	60 CHF in BTC	0.00 B⃦	volatile
@@ -5791,16 +5806,16 @@ point	currency	1 RSD in €	€ 0.01	volatile
 comma	currency	1 RSD in €	€ 0,01	volatile
 point	currency	12 CHF in AUD	$21.36 AUD	volatile
 comma	currency	12 CHF in AUD	$21,36 AUD	volatile
-point	currency	£60 in AUD	$118.61 AUD	volatile
-comma	currency	£60 in AUD	$118,61 AUD	volatile
+point	currency	£60 in AUD	$118.59 AUD	volatile
+comma	currency	£60 in AUD	$118,59 AUD	volatile
 point	currency	0.25 RSD in CHF	0.00 SFr.	volatile
 comma	currency	0,25 RSD in CHF	0,00 SFr.	volatile
 point	currency	0.25 EUR in €	€ 0.25	volatile
 comma	currency	0,25 EUR in €	€ 0,25	volatile
-point	currency	1234.5 AUD in euro	€ 746.42	volatile
-comma	currency	1234,5 AUD in euro	€ 746,42	volatile
-point	currency	100 CHF in JPY	¥ 18586.45	volatile
-comma	currency	100 CHF in JPY	¥ 18586,45	volatile
+point	currency	1234.5 AUD in euro	€ 746.52	volatile
+comma	currency	1234,5 AUD in euro	€ 746,52	volatile
+point	currency	100 CHF in JPY	¥ 18589.08	volatile
+comma	currency	100 CHF in JPY	¥ 18589,08	volatile
 point	currency	0.5 RUB + 0.5 CNY	0.54 ¥	volatile
 comma	currency	0,5 RUB + 0,5 CNY	0,54 ¥	volatile
 point	currency	$7 in CNY	47.01 ¥	volatile
@@ -5811,28 +5826,28 @@ point	currency	0.25 JPY in RSD	0.17 RSD	volatile
 comma	currency	0,25 JPY in RSD	0,17 RSD	volatile
 point	currency	€0.25 in RUB	22.29 ₽	volatile
 comma	currency	€0,25 in RUB	22,29 ₽	volatile
-point	currency	12 BTC in CNY	3778946.78 ¥	volatile
-comma	currency	12 BTC in CNY	3778946,78 ¥	volatile
+point	currency	12 BTC in CNY	3748460.97 ¥	volatile
+comma	currency	12 BTC in CNY	3748460,97 ¥	volatile
 point	currency	42 GBP in CHF	46.64 SFr.	volatile
 comma	currency	42 GBP in CHF	46,64 SFr.	volatile
 point	currency	0.5 euro in CAD	$0.77 CAD	volatile
 comma	currency	0,5 euro in CAD	$0,77 CAD	volatile
 point	currency	12 euro in USD	$12.82	volatile
 comma	currency	12 euro in USD	$12,82	volatile
-point	currency	12 GBP in $	$15.33	volatile
-comma	currency	12 GBP in $	$15,33	volatile
-point	currency	7 EUR in JPY	¥ 1208.78	volatile
-comma	currency	7 EUR in JPY	¥ 1208,78	volatile
-point	currency	3 EUR in JPY	¥ 518.05	volatile
-comma	currency	3 EUR in JPY	¥ 518,05	volatile
+point	currency	12 GBP in $	$15.32	volatile
+comma	currency	12 GBP in $	$15,32	volatile
+point	currency	7 EUR in JPY	¥ 1208.95	volatile
+comma	currency	7 EUR in JPY	¥ 1208,95	volatile
+point	currency	3 EUR in JPY	¥ 518.12	volatile
+comma	currency	3 EUR in JPY	¥ 518,12	volatile
 point	currency	42 CHF in €	€ 45.21	volatile
 comma	currency	42 CHF in €	€ 45,21	volatile
 point	currency	€12 in CAD	$18.52 CAD	volatile
 comma	currency	€12 in CAD	$18,52 CAD	volatile
 point	currency	42 EUR in £	£ 35.14	volatile
 comma	currency	42 EUR in £	£ 35,14	volatile
-point	currency	2.5 BTC in USD	$117233.29	volatile
-comma	currency	2,5 BTC in USD	$117233,29	volatile
+point	currency	2.5 BTC in USD	$116273.12	volatile
+comma	currency	2,5 BTC in USD	$116273,12	volatile
 point	currency	10 CHF in BTC	0.00 B⃦	volatile
 comma	currency	10 CHF in BTC	0,00 B⃦	volatile
 point	currency	1 JPY + $1	$1.01	volatile
@@ -5845,8 +5860,8 @@ point	currency	0.25 dollars in €	€ 0.23	volatile
 comma	currency	0,25 dollars in €	€ 0,23	volatile
 point	currency	3 RSD in AUD	$0.04 AUD	volatile
 comma	currency	3 RSD in AUD	$0,04 AUD	volatile
-point	currency	1234.5 CAD in £	£ 669.21	volatile
-comma	currency	1234,5 CAD in £	£ 669,21	volatile
+point	currency	1234.5 CAD in £	£ 669.22	volatile
+comma	currency	1234,5 CAD in £	£ 669,22	volatile
 point	currency	3 EUR in GBP	£ 2.51	volatile
 comma	currency	3 EUR in GBP	£ 2,51	volatile
 point	currency	1234.5 RSD in USD	$11.22	volatile
@@ -5859,36 +5874,36 @@ point	currency	7 RUB in EUR	€ 0.08	volatile
 comma	currency	7 RUB in EUR	€ 0,08	volatile
 point	currency	€7 in EUR	€ 7	volatile
 comma	currency	€7 in EUR	€ 7	volatile
-point	currency	1234.5 USD in CHF	1073.39 SFr.	volatile
-comma	currency	1234,5 USD in CHF	1073,39 SFr.	volatile
-point	currency	100 CHF in dollars	$115.01	volatile
-comma	currency	100 CHF in dollars	$115,01	volatile
+point	currency	1234.5 USD in CHF	1073.52 SFr.	volatile
+comma	currency	1234,5 USD in CHF	1073,52 SFr.	volatile
+point	currency	100 CHF in dollars	$115.00	volatile
+comma	currency	100 CHF in dollars	$115,00	volatile
 point	currency	2.5 JPY in GBP	£ 0.01	volatile
 comma	currency	2,5 JPY in GBP	£ 0,01	volatile
 point	currency	€12 in £	£ 10.04	volatile
 comma	currency	€12 in £	£ 10,04	volatile
-point	currency	£100 + 100 dollars	$227.71	volatile
-comma	currency	£100 + 100 dollars	$227,71	volatile
+point	currency	£100 + 100 dollars	$227.70	volatile
+comma	currency	£100 + 100 dollars	$227,70	volatile
 point	currency	0.25 USD + 0.25 EUR	€ 0.48	volatile
 comma	currency	0,25 USD + 0,25 EUR	€ 0,48	volatile
 point	currency	12 JPY in €	€ 0.07	volatile
 comma	currency	12 JPY in €	€ 0,07	volatile
 point	currency	€0.5 in AUD	$0.83 AUD	volatile
 comma	currency	€0,5 in AUD	$0,83 AUD	volatile
-point	currency	1234.5 EUR in CAD	$1905.32 CAD	volatile
-comma	currency	1234,5 EUR in CAD	$1905,32 CAD	volatile
+point	currency	1234.5 EUR in CAD	$1905.26 CAD	volatile
+comma	currency	1234,5 EUR in CAD	$1905,26 CAD	volatile
 point	currency	2.5 dollars in $	$2.5	volatile
 comma	currency	2,5 dollars in $	$2,5	volatile
 point	currency	3 euro in EUR	€ 3	volatile
 comma	currency	3 euro in EUR	€ 3	volatile
 point	currency	$1 + 1 CHF	1.87 SFr.	volatile
 comma	currency	$1 + 1 CHF	1,87 SFr.	volatile
-point	currency	£1 in RSD	140.48 RSD	volatile
-comma	currency	£1 in RSD	140,48 RSD	volatile
-point	currency	1234.5 CHF in CAD	$2050.77 CAD	volatile
-comma	currency	1234,5 CHF in CAD	$2050,77 CAD	volatile
-point	currency	€100 + £100	£ 183.67	volatile
-comma	currency	€100 + £100	£ 183,67	volatile
+point	currency	£1 in RSD	140.46 RSD	volatile
+comma	currency	£1 in RSD	140,46 RSD	volatile
+point	currency	1234.5 CHF in CAD	$2050.70 CAD	volatile
+comma	currency	1234,5 CHF in CAD	$2050,70 CAD	volatile
+point	currency	€100 + £100	£ 183.66	volatile
+comma	currency	€100 + £100	£ 183,66	volatile
 point	currency	7 EUR in £	£ 5.86	volatile
 comma	currency	7 EUR in £	£ 5,86	volatile
 point	currency	2.5 dollars + 2.5 USD	$5.0	volatile
@@ -5899,8 +5914,8 @@ point	currency	0.5 AUD in euro	€ 0.30	volatile
 comma	currency	0,5 AUD in euro	€ 0,30	volatile
 point	currency	12 CAD in CHF	7.22 SFr.	volatile
 comma	currency	12 CAD in CHF	7,22 SFr.	volatile
-point	currency	42 BTC in CAD	$2844801.10 CAD	volatile
-comma	currency	42 BTC in CAD	$2844801,10 CAD	volatile
+point	currency	42 BTC in CAD	$2821759.73 CAD	volatile
+comma	currency	42 BTC in CAD	$2821759,73 CAD	volatile
 point	currency	0.5 RSD in €	€ 0.00	volatile
 comma	currency	0,5 RSD in €	€ 0,00	volatile
 point	currency	1234.5 JPY in USD	$7.64	volatile
@@ -5911,152 +5926,152 @@ point	currency	12 USD + 12 euro	€ 23.23	volatile
 comma	currency	12 USD + 12 euro	€ 23,23	volatile
 point	currency	1 euro + $1	$2.07	volatile
 comma	currency	1 euro + $1	$2,07	volatile
-point	currency	1234.5 BTC + $1234.5	$57891035.20	volatile
-comma	currency	1234,5 BTC + $1234,5	$57891035,20	volatile
-point	currency	42 BTC in €	€ 1843208.85	volatile
-comma	currency	42 BTC in €	€ 1843208,85	volatile
+point	currency	1234.5 BTC + $1234.5	$57416901.61	volatile
+comma	currency	1234,5 BTC + $1234,5	$57416901,61	volatile
+point	currency	42 BTC in €	€ 1828339.17	volatile
+comma	currency	42 BTC in €	€ 1828339,17	volatile
 point	currency	£42 + 42 CNY	402.22 ¥	volatile
 comma	currency	£42 + 42 CNY	402,22 ¥	volatile
 point	currency	1234.5 JPY in CAD	$11.03 CAD	volatile
 comma	currency	1234,5 JPY in CAD	$11,03 CAD	volatile
 point	currency	12 CAD in euro	€ 7.78	volatile
 comma	currency	12 CAD in euro	€ 7,78	volatile
-point	currency	60 EUR in RSD	7051.96 RSD	volatile
-comma	currency	60 EUR in RSD	7051,96 RSD	volatile
+point	currency	60 EUR in RSD	7051.09 RSD	volatile
+comma	currency	60 EUR in RSD	7051,09 RSD	volatile
 point	currency	1 EUR in dollars	$1.07	volatile
 comma	currency	1 EUR in dollars	$1,07	volatile
-point	currency	42 GBP in USD	$53.64	volatile
-comma	currency	42 GBP in USD	$53,64	volatile
+point	currency	42 GBP in USD	$53.63	volatile
+comma	currency	42 GBP in USD	$53,63	volatile
 point	currency	£1 in GBP	£ 1	volatile
 comma	currency	£1 in GBP	£ 1	volatile
 point	currency	100 CAD in £	£ 54.21	volatile
 comma	currency	100 CAD in £	£ 54,21	volatile
-point	currency	£42 + 42 RUB	4518.01 ₽	volatile
-comma	currency	£42 + 42 RUB	4518,01 ₽	volatile
+point	currency	£42 + 42 RUB	4517.54 ₽	volatile
+comma	currency	£42 + 42 RUB	4517,54 ₽	volatile
 point	currency	€1 + 1 BTC	1.00 B⃦	volatile
 comma	currency	€1 + 1 BTC	1,00 B⃦	volatile
-point	datetime	yesterday + 124 days	2027-04-21	volatile
-comma	datetime	yesterday + 124 days	2027-04-21	volatile
-point	datetime	tomorrow - 322 days	2026-02-01	volatile
-comma	datetime	tomorrow - 322 days	2026-02-01	volatile
-point	datetime	today - 81 week	2025-05-31	volatile
-comma	datetime	today - 81 week	2025-05-31	volatile
-point	datetime	today - 342 weeks	2020-05-30	volatile
-comma	datetime	today - 342 weeks	2020-05-30	volatile
-point	datetime	tomorrow + 259 day	2027-09-05	volatile
-comma	datetime	tomorrow + 259 day	2027-09-05	volatile
-point	datetime	yesterday - 240 days	2026-04-22	volatile
-comma	datetime	yesterday - 240 days	2026-04-22	volatile
-point	datetime	today + 74 days	2027-03-03	volatile
-comma	datetime	today + 74 days	2027-03-03	volatile
-point	datetime	today + 26 week	2027-06-19	volatile
-comma	datetime	today + 26 week	2027-06-19	volatile
-point	datetime	tomorrow - 13 week	2026-09-20	volatile
-comma	datetime	tomorrow - 13 week	2026-09-20	volatile
-point	datetime	tomorrow - 196 days	2026-06-07	volatile
-comma	datetime	tomorrow - 196 days	2026-06-07	volatile
-point	datetime	yesterday - 223 week	2022-09-09	volatile
-comma	datetime	yesterday - 223 week	2022-09-09	volatile
-point	datetime	tomorrow + 152 day	2027-05-21	volatile
-comma	datetime	tomorrow + 152 day	2027-05-21	volatile
-point	datetime	yesterday - 305 days	2026-02-16	volatile
-comma	datetime	yesterday - 305 days	2026-02-16	volatile
-point	datetime	today - 148 weeks	2024-02-17	volatile
-comma	datetime	today - 148 weeks	2024-02-17	volatile
-point	datetime	yesterday + 285 week	2032-06-04	volatile
-comma	datetime	yesterday + 285 week	2032-06-04	volatile
-point	datetime	yesterday + 213 weeks	2031-01-17	volatile
-comma	datetime	yesterday + 213 weeks	2031-01-17	volatile
-point	datetime	yesterday + 311 days	2027-10-25	volatile
-comma	datetime	yesterday + 311 days	2027-10-25	volatile
-point	datetime	tomorrow + 136 weeks	2029-07-29	volatile
-comma	datetime	tomorrow + 136 weeks	2029-07-29	volatile
-point	datetime	yesterday - 181 week	2023-06-30	volatile
-comma	datetime	yesterday - 181 week	2023-06-30	volatile
-point	datetime	yesterday - 235 weeks	2022-06-17	volatile
-comma	datetime	yesterday - 235 weeks	2022-06-17	volatile
-point	datetime	today + 28 week	2027-07-03	volatile
-comma	datetime	today + 28 week	2027-07-03	volatile
-point	datetime	yesterday - 275 weeks	2021-09-10	volatile
-comma	datetime	yesterday - 275 weeks	2021-09-10	volatile
-point	datetime	tomorrow - 108 weeks	2024-11-24	volatile
-comma	datetime	tomorrow - 108 weeks	2024-11-24	volatile
-point	datetime	today + 371 day	2027-12-25	volatile
-comma	datetime	today + 371 day	2027-12-25	volatile
-point	datetime	tomorrow - 301 week	2021-03-14	volatile
-comma	datetime	tomorrow - 301 week	2021-03-14	volatile
-point	datetime	yesterday - 357 days	2025-12-26	volatile
-comma	datetime	yesterday - 357 days	2025-12-26	volatile
-point	datetime	today + 353 week	2033-09-24	volatile
-comma	datetime	today + 353 week	2033-09-24	volatile
-point	datetime	today + 220 week	2031-03-08	volatile
-comma	datetime	today + 220 week	2031-03-08	volatile
-point	datetime	tomorrow - 371 day	2025-12-14	volatile
-comma	datetime	tomorrow - 371 day	2025-12-14	volatile
-point	datetime	today - 183 day	2026-06-19	volatile
-comma	datetime	today - 183 day	2026-06-19	volatile
-point	datetime	yesterday - 227 days	2026-05-05	volatile
-comma	datetime	yesterday - 227 days	2026-05-05	volatile
-point	datetime	tomorrow + 123 days	2027-04-22	volatile
-comma	datetime	tomorrow + 123 days	2027-04-22	volatile
-point	datetime	tomorrow + 168 days	2027-06-06	volatile
-comma	datetime	tomorrow + 168 days	2027-06-06	volatile
-point	datetime	yesterday + 353 week	2033-09-23	volatile
-comma	datetime	yesterday + 353 week	2033-09-23	volatile
-point	datetime	yesterday + 270 days	2027-09-14	volatile
-comma	datetime	yesterday + 270 days	2027-09-14	volatile
-point	datetime	tomorrow - 114 day	2026-08-28	volatile
-comma	datetime	tomorrow - 114 day	2026-08-28	volatile
-point	datetime	tomorrow - 273 weeks	2021-09-26	volatile
-comma	datetime	tomorrow - 273 weeks	2021-09-26	volatile
-point	datetime	tomorrow + 321 weeks	2033-02-13	volatile
-comma	datetime	tomorrow + 321 weeks	2033-02-13	volatile
-point	datetime	today - 76 week	2025-07-05	volatile
-comma	datetime	today - 76 week	2025-07-05	volatile
-point	datetime	tomorrow + 350 week	2033-09-04	volatile
-comma	datetime	tomorrow + 350 week	2033-09-04	volatile
-point	datetime	yesterday + 383 day	2028-01-05	volatile
-comma	datetime	yesterday + 383 day	2028-01-05	volatile
-point	datetime	tomorrow - 172 days	2026-07-01	volatile
-comma	datetime	tomorrow - 172 days	2026-07-01	volatile
-point	datetime	yesterday + 290 day	2027-10-04	volatile
-comma	datetime	yesterday + 290 day	2027-10-04	volatile
-point	datetime	today - 288 weeks	2021-06-12	volatile
-comma	datetime	today - 288 weeks	2021-06-12	volatile
-point	datetime	today + 204 week	2030-11-16	volatile
-comma	datetime	today + 204 week	2030-11-16	volatile
-point	datetime	yesterday + 113 days	2027-04-10	volatile
-comma	datetime	yesterday + 113 days	2027-04-10	volatile
-point	datetime	tomorrow + 195 day	2027-07-03	volatile
-comma	datetime	tomorrow + 195 day	2027-07-03	volatile
-point	datetime	tomorrow - 48 day	2026-11-02	volatile
-comma	datetime	tomorrow - 48 day	2026-11-02	volatile
-point	datetime	yesterday + 132 week	2029-06-29	volatile
-comma	datetime	yesterday + 132 week	2029-06-29	volatile
-point	datetime	yesterday + 233 week	2031-06-06	volatile
-comma	datetime	yesterday + 233 week	2031-06-06	volatile
-point	datetime	time in PST	2026-12-19 20:35:19	volatile
-comma	datetime	time in PST	2026-12-19 20:35:19	volatile
-point	datetime	time in New York	2026-12-19 20:35:19	volatile
-comma	datetime	time in New York	2026-12-19 20:35:19	volatile
-point	datetime	London time	2026-12-19 20:35:18	volatile
-comma	datetime	London time	2026-12-19 20:35:18	volatile
-point	datetime	time in London	2026-12-19 20:35:19	volatile
-comma	datetime	time in London	2026-12-19 20:35:19	volatile
-point	datetime	Tokyo time	2026-12-19 20:35:18	volatile
-comma	datetime	Tokyo time	2026-12-19 20:35:18	volatile
-point	datetime	time in Tokyo	2026-12-19 20:35:19	volatile
-comma	datetime	time in Tokyo	2026-12-19 20:35:19	volatile
-point	datetime	Belgrade time	2026-12-19 20:35:18	volatile
-comma	datetime	Belgrade time	2026-12-19 20:35:18	volatile
-point	datetime	time in Belgrade	2026-12-19 20:35:19	volatile
-comma	datetime	time in Belgrade	2026-12-19 20:35:19	volatile
-point	datetime	UTC time	2026-12-19 20:35:18	volatile
-comma	datetime	UTC time	2026-12-19 20:35:18	volatile
-point	datetime	time in UTC	2026-12-19 20:35:19	volatile
-comma	datetime	time in UTC	2026-12-19 20:35:19	volatile
-point	format	274 * 6 // note	1644	
-comma	format	274 * 6 // note	1644	
+point	datetime	yesterday + 124 days	2027-04-22	volatile
+comma	datetime	yesterday + 124 days	2027-04-22	volatile
+point	datetime	tomorrow - 322 days	2026-02-02	volatile
+comma	datetime	tomorrow - 322 days	2026-02-02	volatile
+point	datetime	today - 81 week	2025-06-01	volatile
+comma	datetime	today - 81 week	2025-06-01	volatile
+point	datetime	today - 342 weeks	2020-05-31	volatile
+comma	datetime	today - 342 weeks	2020-05-31	volatile
+point	datetime	tomorrow + 259 day	2027-09-06	volatile
+comma	datetime	tomorrow + 259 day	2027-09-06	volatile
+point	datetime	yesterday - 240 days	2026-04-23	volatile
+comma	datetime	yesterday - 240 days	2026-04-23	volatile
+point	datetime	today + 74 days	2027-03-04	volatile
+comma	datetime	today + 74 days	2027-03-04	volatile
+point	datetime	today + 26 week	2027-06-20	volatile
+comma	datetime	today + 26 week	2027-06-20	volatile
+point	datetime	tomorrow - 13 week	2026-09-21	volatile
+comma	datetime	tomorrow - 13 week	2026-09-21	volatile
+point	datetime	tomorrow - 196 days	2026-06-08	volatile
+comma	datetime	tomorrow - 196 days	2026-06-08	volatile
+point	datetime	yesterday - 223 week	2022-09-10	volatile
+comma	datetime	yesterday - 223 week	2022-09-10	volatile
+point	datetime	tomorrow + 152 day	2027-05-22	volatile
+comma	datetime	tomorrow + 152 day	2027-05-22	volatile
+point	datetime	yesterday - 305 days	2026-02-17	volatile
+comma	datetime	yesterday - 305 days	2026-02-17	volatile
+point	datetime	today - 148 weeks	2024-02-18	volatile
+comma	datetime	today - 148 weeks	2024-02-18	volatile
+point	datetime	yesterday + 285 week	2032-06-05	volatile
+comma	datetime	yesterday + 285 week	2032-06-05	volatile
+point	datetime	yesterday + 213 weeks	2031-01-18	volatile
+comma	datetime	yesterday + 213 weeks	2031-01-18	volatile
+point	datetime	yesterday + 311 days	2027-10-26	volatile
+comma	datetime	yesterday + 311 days	2027-10-26	volatile
+point	datetime	tomorrow + 136 weeks	2029-07-30	volatile
+comma	datetime	tomorrow + 136 weeks	2029-07-30	volatile
+point	datetime	yesterday - 181 week	2023-07-01	volatile
+comma	datetime	yesterday - 181 week	2023-07-01	volatile
+point	datetime	yesterday - 235 weeks	2022-06-18	volatile
+comma	datetime	yesterday - 235 weeks	2022-06-18	volatile
+point	datetime	today + 28 week	2027-07-04	volatile
+comma	datetime	today + 28 week	2027-07-04	volatile
+point	datetime	yesterday - 275 weeks	2021-09-11	volatile
+comma	datetime	yesterday - 275 weeks	2021-09-11	volatile
+point	datetime	tomorrow - 108 weeks	2024-11-25	volatile
+comma	datetime	tomorrow - 108 weeks	2024-11-25	volatile
+point	datetime	today + 371 day	2027-12-26	volatile
+comma	datetime	today + 371 day	2027-12-26	volatile
+point	datetime	tomorrow - 301 week	2021-03-15	volatile
+comma	datetime	tomorrow - 301 week	2021-03-15	volatile
+point	datetime	yesterday - 357 days	2025-12-27	volatile
+comma	datetime	yesterday - 357 days	2025-12-27	volatile
+point	datetime	today + 353 week	2033-09-25	volatile
+comma	datetime	today + 353 week	2033-09-25	volatile
+point	datetime	today + 220 week	2031-03-09	volatile
+comma	datetime	today + 220 week	2031-03-09	volatile
+point	datetime	tomorrow - 371 day	2025-12-15	volatile
+comma	datetime	tomorrow - 371 day	2025-12-15	volatile
+point	datetime	today - 183 day	2026-06-20	volatile
+comma	datetime	today - 183 day	2026-06-20	volatile
+point	datetime	yesterday - 227 days	2026-05-06	volatile
+comma	datetime	yesterday - 227 days	2026-05-06	volatile
+point	datetime	tomorrow + 123 days	2027-04-23	volatile
+comma	datetime	tomorrow + 123 days	2027-04-23	volatile
+point	datetime	tomorrow + 168 days	2027-06-07	volatile
+comma	datetime	tomorrow + 168 days	2027-06-07	volatile
+point	datetime	yesterday + 353 week	2033-09-24	volatile
+comma	datetime	yesterday + 353 week	2033-09-24	volatile
+point	datetime	yesterday + 270 days	2027-09-15	volatile
+comma	datetime	yesterday + 270 days	2027-09-15	volatile
+point	datetime	tomorrow - 114 day	2026-08-29	volatile
+comma	datetime	tomorrow - 114 day	2026-08-29	volatile
+point	datetime	tomorrow - 273 weeks	2021-09-27	volatile
+comma	datetime	tomorrow - 273 weeks	2021-09-27	volatile
+point	datetime	tomorrow + 321 weeks	2033-02-14	volatile
+comma	datetime	tomorrow + 321 weeks	2033-02-14	volatile
+point	datetime	today - 76 week	2025-07-06	volatile
+comma	datetime	today - 76 week	2025-07-06	volatile
+point	datetime	tomorrow + 350 week	2033-09-05	volatile
+comma	datetime	tomorrow + 350 week	2033-09-05	volatile
+point	datetime	yesterday + 383 day	2028-01-06	volatile
+comma	datetime	yesterday + 383 day	2028-01-06	volatile
+point	datetime	tomorrow - 172 days	2026-07-02	volatile
+comma	datetime	tomorrow - 172 days	2026-07-02	volatile
+point	datetime	yesterday + 290 day	2027-10-05	volatile
+comma	datetime	yesterday + 290 day	2027-10-05	volatile
+point	datetime	today - 288 weeks	2021-06-13	volatile
+comma	datetime	today - 288 weeks	2021-06-13	volatile
+point	datetime	today + 204 week	2030-11-17	volatile
+comma	datetime	today + 204 week	2030-11-17	volatile
+point	datetime	yesterday + 113 days	2027-04-11	volatile
+comma	datetime	yesterday + 113 days	2027-04-11	volatile
+point	datetime	tomorrow + 195 day	2027-07-04	volatile
+comma	datetime	tomorrow + 195 day	2027-07-04	volatile
+point	datetime	tomorrow - 48 day	2026-11-03	volatile
+comma	datetime	tomorrow - 48 day	2026-11-03	volatile
+point	datetime	yesterday + 132 week	2029-06-30	volatile
+comma	datetime	yesterday + 132 week	2029-06-30	volatile
+point	datetime	yesterday + 233 week	2031-06-07	volatile
+comma	datetime	yesterday + 233 week	2031-06-07	volatile
+point	datetime	time in PST	2026-12-20 15:43:12	volatile
+comma	datetime	time in PST	2026-12-20 15:43:12	volatile
+point	datetime	time in New York	2026-12-20 15:43:12	volatile
+comma	datetime	time in New York	2026-12-20 15:43:12	volatile
+point	datetime	London time	2026-12-20 15:43:11	volatile
+comma	datetime	London time	2026-12-20 15:43:11	volatile
+point	datetime	time in London	2026-12-20 15:43:12	volatile
+comma	datetime	time in London	2026-12-20 15:43:12	volatile
+point	datetime	Tokyo time	2026-12-20 15:43:11	volatile
+comma	datetime	Tokyo time	2026-12-20 15:43:11	volatile
+point	datetime	time in Tokyo	2026-12-20 15:43:12	volatile
+comma	datetime	time in Tokyo	2026-12-20 15:43:12	volatile
+point	datetime	Belgrade time	2026-12-20 15:43:11	volatile
+comma	datetime	Belgrade time	2026-12-20 15:43:11	volatile
+point	datetime	time in Belgrade	2026-12-20 15:43:12	volatile
+comma	datetime	time in Belgrade	2026-12-20 15:43:12	volatile
+point	datetime	UTC time	2026-12-20 15:43:11	volatile
+comma	datetime	UTC time	2026-12-20 15:43:11	volatile
+point	datetime	time in UTC	2026-12-20 15:43:12	volatile
+comma	datetime	time in UTC	2026-12-20 15:43:12	volatile
+point	format	274 * 6 # note	1644	
+comma	format	274 * 6 # note	1644	
 point	format	Total cost: $83 + $229	$312	
 comma	format	Total cost: $83 + $229	$312	
 point	format	Item 8: 200 + 203	403	cli-bug
@@ -6071,14 +6086,14 @@ point	format	167 + 85 "for the rent"	252	cli-bug
 comma	format	167 + 85 "for the rent"	252	cli-bug
 point	format	Total cost: $123 + $270	$393	
 comma	format	Total cost: $123 + $270	$393	
-point	format	13 * 271 // note	3523	
-comma	format	13 * 271 // note	3523	
+point	format	13 * 271 # note	3523	
+comma	format	13 * 271 # note	3523	
 point	format	Total cost: $139 + $102	$241	
 comma	format	Total cost: $139 + $102	$241	
-point	format	157 * 287 // note	45059	
-comma	format	157 * 287 // note	45059	
-point	format	261 * 194 // note	50634	
-comma	format	261 * 194 // note	50634	
+point	format	157 * 287 # note	45059	
+comma	format	157 * 287 # note	45059	
+point	format	261 * 194 # note	50634	
+comma	format	261 * 194 # note	50634	
 point	format	Total cost: $228 + $299	$527	
 comma	format	Total cost: $228 + $299	$527	
 point	format	Item 7: 205 + 170	375	cli-bug
@@ -6097,12 +6112,12 @@ point	format	Total cost: $79 + $275	$354
 comma	format	Total cost: $79 + $275	$354	
 point	format	Total cost: $267 + $46	$313	
 comma	format	Total cost: $267 + $46	$313	
-point	format	188 * 47 // note	8836	
-comma	format	188 * 47 // note	8836	
+point	format	188 * 47 # note	8836	
+comma	format	188 * 47 # note	8836	
 point	format	Total cost: $88 + $83	$171	
 comma	format	Total cost: $88 + $83	$171	
-point	format	171 * 241 // note	41211	
-comma	format	171 * 241 // note	41211	
+point	format	171 * 241 # note	41211	
+comma	format	171 * 241 # note	41211	
 point	format	292 + 65 "for the rent"	357	cli-bug
 comma	format	292 + 65 "for the rent"	357	cli-bug
 point	format	Total cost: $107 + $60	$167	
@@ -6111,16 +6126,16 @@ point	format	277 + 261 "for the rent"	538	cli-bug
 comma	format	277 + 261 "for the rent"	538	cli-bug
 point	format	Total cost: $203 + $66	$269	
 comma	format	Total cost: $203 + $66	$269	
-point	format	143 * 195 // note	27885	
-comma	format	143 * 195 // note	27885	
-point	format	199 * 199 // note	39601	
-comma	format	199 * 199 // note	39601	
+point	format	143 * 195 # note	27885	
+comma	format	143 * 195 # note	27885	
+point	format	199 * 199 # note	39601	
+comma	format	199 * 199 # note	39601	
 point	format	Total cost: $139 + $207	$346	
 comma	format	Total cost: $139 + $207	$346	
 point	format	Total cost: $23 + $25	$48	
 comma	format	Total cost: $23 + $25	$48	
-point	format	75 * 189 // note	14175	
-comma	format	75 * 189 // note	14175	
+point	format	75 * 189 # note	14175	
+comma	format	75 * 189 # note	14175	
 point	format	263 + 27 "for the rent"	290	cli-bug
 comma	format	263 + 27 "for the rent"	290	cli-bug
 point	format	Item 5: 23 + 275	298	cli-bug
@@ -6133,8 +6148,8 @@ point	format	Total cost: $144 + $78	$222
 comma	format	Total cost: $144 + $78	$222	
 point	format	Total cost: $298 + $5	$303	
 comma	format	Total cost: $298 + $5	$303	
-point	format	27 * 238 // note	6426	
-comma	format	27 * 238 // note	6426	
+point	format	27 * 238 # note	6426	
+comma	format	27 * 238 # note	6426	
 point	format	300 + 92 "for the rent"	392	cli-bug
 comma	format	300 + 92 "for the rent"	392	cli-bug
 point	format	Item 2: 220 + 215	435	cli-bug
@@ -6153,14 +6168,14 @@ point	format	Item 9: 43 + 290	333	cli-bug
 comma	format	Item 9: 43 + 290	333	cli-bug
 point	format	Total cost: $75 + $73	$148	
 comma	format	Total cost: $75 + $73	$148	
-point	format	143 * 220 // note	31460	
-comma	format	143 * 220 // note	31460	
+point	format	143 * 220 # note	31460	
+comma	format	143 * 220 # note	31460	
 point	format	Total cost: $71 + $57	$128	
 comma	format	Total cost: $71 + $57	$128	
 point	format	259 + 278 "for the rent"	537	cli-bug
 comma	format	259 + 278 "for the rent"	537	cli-bug
-point	format	147 * 155 // note	22785	
-comma	format	147 * 155 // note	22785	
+point	format	147 * 155 # note	22785	
+comma	format	147 * 155 # note	22785	
 point	format	Total cost: $275 + $60	$335	
 comma	format	Total cost: $275 + $60	$335	
 point	format	Total cost: $292 + $259	$551	
@@ -6183,16 +6198,16 @@ point	format	Total cost: $122 + $257	$379
 comma	format	Total cost: $122 + $257	$379	
 point	format	Item 4: 168 + 199	367	cli-bug
 comma	format	Item 4: 168 + 199	367	cli-bug
-point	format	269 * 257 // note	69133	
-comma	format	269 * 257 // note	69133	
+point	format	269 * 257 # note	69133	
+comma	format	269 * 257 # note	69133	
 point	format	Total cost: $24 + $1	$25	
 comma	format	Total cost: $24 + $1	$25	
 point	format	Total cost: $203 + $42	$245	
 comma	format	Total cost: $203 + $42	$245	
-point	format	243 * 37 // note	8991	
-comma	format	243 * 37 // note	8991	
-point	format	92 * 38 // note	3496	
-comma	format	92 * 38 // note	3496	
+point	format	243 * 37 # note	8991	
+comma	format	243 * 37 # note	8991	
+point	format	92 * 38 # note	3496	
+comma	format	92 * 38 # note	3496	
 point	format	276 + 129 "for the rent"	405	cli-bug
 comma	format	276 + 129 "for the rent"	405	cli-bug
 point	variables	total_cost = 4	4	
@@ -6317,8 +6332,8 @@ point	errors	* 3	error
 comma	errors	* 3	error	
 point	errors	5 / 0	error	cli-bug
 comma	errors	5 / 0	error	cli-bug
-point	errors	abc + 1	error	
-comma	errors	abc + 1	error	
+point	errors	abc + 1	1	
+comma	errors	abc + 1	1	
 point	errors	))	error	
 comma	errors	))	error	
 point	errors	in	error	

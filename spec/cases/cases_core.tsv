@@ -1,6 +1,6 @@
 # Numi differential test cases. Columns: category, input, spec_expected (blank = match numi-cli), tags
 # spec_expected is set where numi-cli 0.18 disagrees with Numi's docs or plain math (see spec, 'Known CLI deviations').
-# Inputs that start with # or // are header/comment lines and are left out here (the file format uses # for comments).
+# Inputs that start with # are header lines and are left out here (the file format uses # for comments).
 
 # --- arithmetic ---
 arithmetic	2+2
@@ -272,7 +272,7 @@ format	$275 for the "Model 227"	$275	cli-bug
 format	Price: $11 + $34.45
 format	Cost: $20 + 56 EUR
 format	Line 1: $10
-format	2 + 2 // comment
+format	2 + 2 # comment
 
 # --- prev-sum ---
 prev-sum	prev
@@ -307,3 +307,13 @@ arithmetic	2 × 10³ + 1	2001	addition
 variables	K = 256	256	addition
 variables	C = 16 × 32	512	addition
 variables	GB = 3	3	addition
+
+# --- // is floor division, # is the comment mark (Marko, 2026-12-20; our addition) ---
+arithmetic	7 // 2	3	addition
+arithmetic	-7 // 2	-4	addition
+arithmetic	7.5 // 2	3	addition
+arithmetic	7 m // 2	3 m	addition
+arithmetic	1 + 7 // 2 * 2	7	addition
+arithmetic	7 // 0	error	addition
+format	7 // 2 # half, rounded down	3	addition
+format	10 # 20	10	addition

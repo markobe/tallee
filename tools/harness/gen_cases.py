@@ -260,7 +260,7 @@ for _ in range(70):
     if k == 0: add("format", f"Item {R.randint(1,9)}: {a} + {b}", a + b)
     elif k == 1: add("format", f"{a} + {b} \"for the rent\"", a + b)
     elif k == 2: add("format", f"Total cost: ${a} + ${b}", a + b, "$")
-    else: add("format", f"{a} * {b} // note", a * b)
+    else: add("format", f"{a} * {b} # note", a * b)
 
 # ---------------- variables and constants (single-line)
 for _ in range(40):
