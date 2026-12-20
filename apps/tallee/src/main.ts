@@ -8,6 +8,7 @@ import { watchRates } from './app/rates';
 import { Autosave } from './app/autosave';
 import { createShell } from './app/shell';
 import { showTitle } from './app/title';
+import { readClipboard } from './app/clipboard';
 import { toast } from './app/toast';
 import { SheetEditor, type UndoState } from './editor';
 import { createEngineBridge, type LineResult } from './engine-bridge';
@@ -235,8 +236,18 @@ async function start() {
     copyLines.disabled = n === 0;
   };
   showPicks(editor.pickedLines().length);
+  const paste = document.createElement('button');
+  paste.className = 'icon-button';
+  paste.type = 'button';
+  paste.textContent = 'Paste';
+  paste.addEventListener('mousedown', (e) => e.preventDefault()); // keep the sheet's cursor
+  paste.addEventListener('click', () =>
+    void readClipboard()
+      .then((text) => (text ? editor.paste(text) : toast('Nothing to paste')))
+      .catch(() => toast('Could not paste')),
+  );
   const actions = document.createElement('span');
-  actions.append(copyLines, cancelPicks, copyAll, gear);
+  actions.append(copyLines, cancelPicks, copyAll, paste, gear);
   shell.status.append(label, actions);
 }
 
