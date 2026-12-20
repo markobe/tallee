@@ -312,6 +312,32 @@ describe('mountKeyboard', () => {
     expect(host.querySelector('.kb')!.classList.contains('kb-left')).toBe(true);
   });
 
+  describe('height scale per keyboard', () => {
+    const scale = () => host.querySelector<HTMLElement>('.kb')!.style.getPropertyValue('--kb-scale');
+
+    it('defaults to 1 on both layers', () => {
+      expect(scale()).toBe('1');
+      press('Letters');
+      expect(scale()).toBe('1');
+    });
+
+    it('uses numbersHeight on the number layer and lettersHeight on ABC', () => {
+      kb.setOptions({ hand: 'right', decimalSeparator: 'point', numbersHeight: 1.2, lettersHeight: 0.9 });
+      expect(scale()).toBe('1.2');
+      press('Letters');
+      expect(scale()).toBe('0.9');
+      press('Numbers');
+      expect(scale()).toBe('1.2');
+    });
+
+    it('clamps to 0.7 to 1.5', () => {
+      kb.setOptions({ hand: 'right', decimalSeparator: 'point', numbersHeight: 3, lettersHeight: 0.1 });
+      expect(scale()).toBe('1.5');
+      press('Letters');
+      expect(scale()).toBe('0.7');
+    });
+  });
+
   it('keeps the layer when options change', () => {
     press('Letters');
     kb.setOptions({ hand: 'left', decimalSeparator: 'point' });
