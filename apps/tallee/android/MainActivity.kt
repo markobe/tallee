@@ -11,6 +11,7 @@ package app.tallee
 import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Bundle
+import android.view.ActionMode
 import android.view.WindowManager
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -51,5 +52,12 @@ class MainActivity : TauriActivity() {
       view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
       WindowInsetsCompat.CONSUMED
     }
+  }
+
+  // Android's copy/paste pop-up appeared unreliably, so it's off; the
+  // bottom bar's Copy all, Copy N lines and Paste replace it (spec).
+  override fun onActionModeStarted(mode: ActionMode) {
+    super.onActionModeStarted(mode)
+    mode.finish()
   }
 }

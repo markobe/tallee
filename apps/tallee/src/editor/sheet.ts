@@ -100,6 +100,11 @@ export class SheetEditor implements EditorCommands {
       this.historySlot.of(history()),
       keymap.of([...defaultKeymap, ...historyKeymap]),
       EditorView.lineWrapping,
+      // On the phone, Android's long-press selection (its pop-up and the
+      // magnifier bubble) is off; the 400 ms hold picks lines instead.
+      ...(config.systemKeyboard === false
+        ? [EditorView.domEventHandlers({ contextmenu: (e) => (e.preventDefault(), true) })]
+        : []),
       resultsField,
       lineKeysField,
       linePicks(config.systemKeyboard === false),
@@ -280,6 +285,16 @@ export class SheetEditor implements EditorCommands {
 
   private replaceSelection(text: string): void {
     this.view.dispatch(this.view.state.replaceSelection(text), { scrollIntoView: true, userEvent: 'input' });
+  }
+
+  /** Paste: text at the cursor, replacing a selection; ends picking; one Undo step. */
+  paste(text: string): void {
+    if (!text) return;
+    this.view.dispatch(this.view.state.replaceSelection(text), {
+      scrollIntoView: true,
+      userEvent: 'input.paste',
+      annotations: isolateHistory.of('full'),
+    });
   }
 
   insertText(text: string): void {
