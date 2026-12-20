@@ -173,6 +173,16 @@ describe('letter layer', () => {
     expect(act('%')).toEqual({ kind: 'text', text: '%' });
   });
 
+  it('puts the decimal on a hold of 0, following the setting', () => {
+    const zero = (d: 'point' | 'comma') =>
+      buildLayout({ ...base, layer: 'letters', decimalSeparator: d }).keyRows[0].find((k) => k.label === '0')!;
+    expect(zero('point').action).toEqual({ kind: 'text', text: '0' });
+    expect(zero('point').hold).toEqual({ label: '.', action: { kind: 'text', text: '.' } });
+    expect(zero('point').aria).toBe('0, hold for decimal point');
+    expect(zero('comma').hold).toEqual({ label: ',', action: { kind: 'text', text: ',' } });
+    expect(zero('comma').aria).toBe('0, hold for decimal comma');
+  });
+
   it('gives each row the same total width', () => {
     const widths = buildLayout({ ...base, layer: 'letters' }).keyRows.map((r) =>
       r.reduce((sum, k) => sum + k.flex, 0),

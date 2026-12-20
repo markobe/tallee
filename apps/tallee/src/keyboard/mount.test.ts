@@ -127,6 +127,46 @@ describe('mountKeyboard', () => {
     expect(ed.getText()).toBe('Qq 1');
   });
 
+  describe('0 on the letter layer: tap for 0, hold for the decimal', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+      press('Letters');
+    });
+    afterEach(() => vi.useRealTimers());
+    const zero = () => key('0, hold for decimal point');
+    const ptr = (type: string) =>
+      zero().dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 3 }));
+
+    it('types 0 on a tap, when the finger lifts', () => {
+      ptr('pointerdown');
+      expect(ed.getText()).toBe('');
+      vi.advanceTimersByTime(100);
+      ptr('pointerup');
+      expect(ed.getText()).toBe('0');
+    });
+
+    it('types the decimal after a 400 ms hold, and nothing on lift', () => {
+      press('1');
+      ptr('pointerdown');
+      vi.advanceTimersByTime(400);
+      expect(ed.getText()).toBe('1.');
+      ptr('pointerup');
+      press('5');
+      expect(ed.getText()).toBe('1.5');
+    });
+
+    it('types nothing when the touch is cancelled', () => {
+      ptr('pointerdown');
+      ptr('pointercancel');
+      vi.advanceTimersByTime(1000);
+      expect(ed.getText()).toBe('');
+    });
+
+    it('shows the decimal in the corner', () => {
+      expect(zero().querySelector('.kb-hint')!.textContent).toBe('.');
+    });
+  });
+
   it('types a whole line without leaving the letter layer', () => {
     press('Letters', 'r', 'Assign', '1', '2', 'Multiply', 'Open bracket', 'r', 'Plus', '3', 'Close bracket');
     expect(ed.getText()).toBe('r = 12 × (r + 3)');
