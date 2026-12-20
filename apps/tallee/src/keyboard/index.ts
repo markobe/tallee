@@ -18,6 +18,8 @@ export type MountKeyboard = (
 
 export interface KeyboardHandle {
   setOptions(options: KeyboardOptions): void;
+  /** Re-reads the sheet for the variable chips. Call when the sheet changes other than by a key (another sheet opened, typing elsewhere). */
+  refresh(): void;
   destroy(): void;
 }
 

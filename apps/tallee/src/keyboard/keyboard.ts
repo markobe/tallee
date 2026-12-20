@@ -4,6 +4,7 @@ import type { KeyboardHandle, KeyboardOptions } from './index';
 import { buildLayout, type Chip, type Key, type KeyAction, type KeyboardState } from './layout';
 import { repeatDelay } from './repeat';
 import { HOLD_MS, SpacePad } from './space';
+import { recentVariables } from './variables';
 import './keyboard.css';
 
 /** Best effort: the browser throws if the pointer is already gone. */
@@ -36,7 +37,12 @@ export function mountKeyboard(
   commands: EditorCommands,
   options: KeyboardOptions,
 ): KeyboardHandle {
-  const state: KeyboardState = { layer: 'numbers', shift: false, ...options };
+  const state: KeyboardState = {
+    layer: 'numbers',
+    shift: false,
+    ...options,
+    variables: recentVariables(commands.getText()),
+  };
   const root = document.createElement('div');
   root.setAttribute('role', 'group');
   root.setAttribute('aria-label', 'Keyboard');
@@ -56,6 +62,7 @@ export function mountKeyboard(
 
   function run(action: KeyAction): void {
     applyAction(action, commands);
+    refreshVariables();
     if (action.kind === 'layer') {
       state.layer = action.layer;
       state.shift = false;
@@ -123,6 +130,18 @@ export function mountKeyboard(
         return div;
       }),
     );
+  }
+
+  /** Rebuilds only the chip rows when the sheet's variables change, so a held key keeps working. */
+  function refreshVariables(): void {
+    const next = recentVariables(commands.getText());
+    const now = state.variables ?? [];
+    if (next.length === now.length && next.every((v, i) => v === now[i])) return;
+    state.variables = next;
+    const rows = root.querySelectorAll<HTMLElement>('.kb-chips');
+    buildLayout(state).chipRows.forEach((row, i) => {
+      if (rows[i]) rows[i].replaceChildren(...row.map(chipButton));
+    });
   }
 
   const target = (e: Event) => (e.target as Element | null)?.closest<HTMLElement>('button') ?? null;
@@ -234,6 +253,9 @@ export function mountKeyboard(
   render();
 
   return {
+    refresh(): void {
+      refreshVariables();
+    },
     setOptions(next: KeyboardOptions): void {
       Object.assign(state, next);
       render();

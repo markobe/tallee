@@ -10,6 +10,8 @@ export interface KeyboardState {
   decimalSeparator: DecimalSeparator;
   /** Next letter is a capital (one-shot). */
   shift: boolean;
+  /** The sheet's recently defined variables, newest first: the start of chip row 2. */
+  variables?: string[];
 }
 
 export type KeyAction =
@@ -38,7 +40,7 @@ export interface Key {
   repeat?: boolean;
 }
 
-export type ChipTone = 'keyword' | 'unit' | 'money';
+export type ChipTone = 'keyword' | 'unit' | 'money' | 'variable';
 
 export interface Chip {
   label: string;
@@ -79,10 +81,8 @@ function chip([label, kind]: ChipDef, tone: ChipTone): Chip {
   return { label, tone, action };
 }
 
-const CHIP_ROWS: Chip[][] = [
-  FUNCTIONS_AND_WORDS.map((c) => chip(c, 'keyword')),
-  [...MONEY.map((c) => chip(c, 'money')), ...UNITS.map((c) => chip(c, 'unit'))],
-];
+const KEYWORD_CHIPS = FUNCTIONS_AND_WORDS.map((c) => chip(c, 'keyword'));
+const UNIT_AND_MONEY_CHIPS = [...UNITS.map((c) => chip(c, 'unit')), ...MONEY.map((c) => chip(c, 'money'))];
 
 function key(label: string, action: KeyAction, style: KeyStyle, flex = 1, aria = label): Key {
   return { label, aria, action, style, flex };
@@ -158,7 +158,10 @@ function letterRows(s: KeyboardState): Key[][] {
 
 export function buildLayout(s: KeyboardState): Layout {
   return {
-    chipRows: CHIP_ROWS,
+    chipRows: [
+      KEYWORD_CHIPS,
+      [...(s.variables ?? []).map((v) => chip([v, 'w'], 'variable')), ...UNIT_AND_MONEY_CHIPS],
+    ],
     keyRows: s.layer === 'numbers' ? numberRows(s) : letterRows(s),
     round: s.layer === 'numbers',
   };
