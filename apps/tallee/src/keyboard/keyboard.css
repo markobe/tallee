@@ -2,8 +2,8 @@
 .kb {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  gap: 4px;
+  padding: 5px 8px calc(6px + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
   border-top: 1px solid var(--line);
   user-select: none;
@@ -43,9 +43,9 @@
 
 .kb-chip {
   flex-shrink: 0;
-  height: 38px;
-  padding: 0 14px;
-  border-radius: 19px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
   background: #20232c;
   font-family: var(--font-sheet);
   font-size: 15px;
@@ -59,11 +59,14 @@
 .kb-money {
   color: var(--result);
 }
+.kb-variable {
+  color: var(--accent);
+}
 
 .kb-key {
   min-width: 0;
-  height: 54px;
-  border-radius: 9px;
+  height: 40px;
+  border-radius: 8px;
   font-size: 22px;
   font-weight: 500;
   display: flex;
@@ -75,16 +78,16 @@
   gap: 8px;
 }
 .kb-round .kb-key {
-  height: 60px;
-  border-radius: 30px;
-  font-size: 26px;
+  height: 44px;
+  border-radius: 22px;
+  font-size: 22px;
 }
 .kb-letters .kb-key {
-  height: 46px;
-  font-size: 18px;
+  height: 34px;
+  font-size: 17px;
 }
 .kb-letters .kb-row:last-child .kb-key {
-  height: 44px;
+  height: 34px;
   font-size: 14px;
 }
 
