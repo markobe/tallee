@@ -69,7 +69,7 @@ async function start() {
   let results: LineResult[] = [];
   const recorder = new HistoryRecorder(history);
 
-  // Set once the bottom bar exists: shows Copy N lines while lines are ticked.
+  // Set once the bottom bar exists: shows Copy N lines while lines are picked.
   let showPicks: (count: number) => void = () => {};
   // Set once the top bar exists: greys out Undo and Clear all when they can't act.
   let showUndoState: (state: UndoState) => void = () => {};
@@ -169,9 +169,9 @@ async function start() {
   );
 
   const keyboardOptions = (s: Settings): KeyboardOptions => {
-    const { abcLayout, numbersHeight, lettersHeight } = keyboardSetup(s, touch);
-    // F = 'hold', H = 'column'; heights come from the Settings sliders.
-    return { hand: s.keyboardHand, decimalSeparator: s.decimalSeparator, abcLayout, numbersHeight, lettersHeight };
+    // Heights come from the Settings sliders.
+    const { numbersHeight, lettersHeight } = keyboardSetup(s, touch);
+    return { hand: s.keyboardHand, decimalSeparator: s.decimalSeparator, numbersHeight, lettersHeight };
   };
   if (ours) keyboard = mountKeyboard(shell.keyboard, editor, keyboardOptions(settings));
   editor.focus();
@@ -208,7 +208,7 @@ async function start() {
   copyAll.type = 'button';
   copyAll.textContent = 'Copy all';
   copyAll.addEventListener('click', () => copyText(editor.copyAllText()));
-  // Copy lines (spec: "Results column"): shown instead of Copy all while lines are ticked.
+  // Copy lines (spec: "Results column"): shown instead of Copy all while lines are picked.
   const copyLines = document.createElement('button');
   copyLines.className = 'icon-button accent';
   copyLines.type = 'button';
