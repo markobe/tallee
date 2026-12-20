@@ -131,6 +131,7 @@ function numberRows(s: KeyboardState): Key[][] {
   return grid.map((g, i) => (flip ? [ops[i], ...g, extra[i]] : [extra[i], ...g, ops[i]]));
 }
 
+/** ABC layer: digits and operators too, so a whole line can be typed without leaving it. */
 function letterRows(s: KeyboardState): Key[][] {
   const letter = (c: string) => {
     const ch = s.shift ? c.toUpperCase() : c;
@@ -138,30 +139,39 @@ function letterRows(s: KeyboardState): Key[][] {
   };
   const bottom = [
     key('123', { kind: 'layer', layer: 'numbers' }, 'utility', 1.5, 'Numbers'),
-    key(':', text(': '), 'operator', 1, 'Label colon'),
-    { ...key('space', text(' '), 'digit', 3.5, 'Space'), cursorPad: true },
+    key('(', text('('), 'advanced', 1, 'Open bracket'),
+    { ...key('space', text(' '), 'digit', 5, 'Space'), cursorPad: true },
+    key(')', text(')'), 'advanced', 1, 'Close bracket'),
     key('=', { kind: 'chip', word: '=' }, 'advanced', 1, 'Assign'),
-    key('"', text('"'), 'operator', 1, 'Quote, for inline comments'),
     enterKey(1.5),
   ];
-  return [
-    [...'qwertyuiop'].map(letter),
-    [...'asdfghjkl'].map(letter),
+  // [keys, operator column keys]; the operators go to the hand's side, mirrored on the left.
+  const rows: [Key[], Key[]][] = [
+    [[...'1234567890'].map(digit), [key('%', text('%'), 'advanced', 1, 'Percent')]],
+    [[...'qwertyuiop'].map(letter), [binary('/', 'Divide')]],
+    [[...'asdfghjkl'].map(letter), [binary('+', 'Plus'), binary('×', 'Multiply')]],
     [
-      key('⇧', { kind: 'shift' }, s.shift ? 'active' : 'utility', 1.5, 'Shift'),
-      ...[...'zxcvbnm'].map(letter),
-      backKey(1.5),
+      [
+        key('⇧', { kind: 'shift' }, s.shift ? 'active' : 'utility', 1.5, 'Shift'),
+        ...[...'zxcvbnm'].map(letter),
+        backKey(1.5),
+      ],
+      [binary('−', 'Minus')],
     ],
-    s.hand === 'left' ? bottom.reverse() : bottom,
+  ];
+  const left = s.hand === 'left';
+  return [
+    ...rows.map(([keys, ops]) => (left ? [...ops.reverse(), ...keys] : [...keys, ...ops])),
+    left ? bottom.reverse() : bottom,
   ];
 }
 
 export function buildLayout(s: KeyboardState): Layout {
   return {
-    chipRows: [
-      KEYWORD_CHIPS,
-      [...(s.variables ?? []).map((v) => chip([v, 'w'], 'variable')), ...UNIT_AND_MONEY_CHIPS],
-    ],
+    chipRows:
+      s.layer === 'letters'
+        ? []
+        : [KEYWORD_CHIPS, [...(s.variables ?? []).map((v) => chip([v, 'w'], 'variable')), ...UNIT_AND_MONEY_CHIPS]],
     keyRows: s.layer === 'numbers' ? numberRows(s) : letterRows(s),
     round: s.layer === 'numbers',
   };
