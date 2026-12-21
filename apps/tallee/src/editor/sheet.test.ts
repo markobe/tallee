@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { resultColumnChars, setResultChars } from './results';
 import { EditorSelection } from '@codemirror/state';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { type EngineBridge, type EngineOptions, MockEngineBridge } from '../engine-bridge';
@@ -164,6 +165,29 @@ describe('SheetEditor results', () => {
     expect((editor.view.constructor as unknown as { EDIT_CONTEXT?: boolean }).EDIT_CONTEXT).toBe(false);
     const other = sheet('');
     expect((other.editor.view.constructor as unknown as { EDIT_CONTEXT?: boolean }).EDIT_CONTEXT).not.toBe(false);
+  });
+});
+
+describe('SheetEditor results too wide for the column (spec: "Results column")', () => {
+  it('counts how many result characters fit in the column', () => {
+    expect(resultColumnChars(120, 9.6)).toBe(8); // (120 - 36 padding) / 9.6
+    expect(resultColumnChars(260, 9.6)).toBe(23);
+    expect(resultColumnChars(0, 0)).toBe(Infinity); // not laid out yet: keep results in the column
+  });
+
+  it('drops a result that does not fit under its line, still copyable', async () => {
+    const copy = vi.fn();
+    const { editor, host } = sheet('1+1\n12345 * 10', { copy });
+    await editor.idle();
+    editor.view.dispatch({ effects: setResultChars.of(4) });
+    const below = host.querySelectorAll('.cm-tl-result-below');
+    expect(below.length).toBe(1);
+    expect(below[0].textContent).toBe('123,450');
+    expect(shownResults(host)).toEqual(['2', '123,450']);
+    below[0].querySelector('.cm-tl-result')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(copy).toHaveBeenCalledWith('123,450');
+    editor.view.dispatch({ effects: setResultChars.of(20) });
+    expect(host.querySelectorAll('.cm-tl-result-below').length).toBe(0);
   });
 });
 
