@@ -72,6 +72,7 @@ A line that can’t be parsed shows no result rather than an error message (numi
 ### Results column
 
 - Right-aligned, one per line, formatted by the engine with the precision setting (default 2 decimals).
+- A result too wide for the column (Marko, 2026-12-21, option B) is never cut off: it drops to its own row under its line, right-aligned to the column's edge and as wide as the sheet, so that line takes two rows. It copies on tap and hold like any result. Results that fit stay in the column.
 - Clicking (tapping) a result copies it, and a short “Copied” note confirms it. Pressing and holding a result (half a second) copies the whole line with its result, as `line = result` (for example `Groceries: 85 * 52 = 4,420`).
 - **Copy all** (in the bottom bar) copies the whole sheet, each line that has a result written as `line = result`.
 - **Paste** (in the bottom bar, Marko 2026-12-20) puts the clipboard's text at the cursor, replacing any selection, and ends picking. It is one step for Undo. Android's own copy/paste pop-up is turned off everywhere in the app, because it appeared unreliably, and so is its long-press text selection with the magnifier bubble on the sheet when Tallee's keyboard is in use (Tallee's 400 ms hold picks lines instead); Copy all, Copy N lines and Paste replace it. With Settings → Phone keyboard → System, the system keyboard's own clipboard key still works.
