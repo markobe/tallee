@@ -48,6 +48,19 @@ export const sheetTheme = EditorView.theme(
       WebkitUserSelect: 'none',
     },
     '.cm-tl-result:hover': { color: 'var(--accent)' },
+    // A result too wide for the column: its own row under the line, right-aligned
+    // to the column's edge, as wide as the sheet (spec: "Results column").
+    '.cm-tl-result-below': {
+      marginRight: 'calc(-1 * var(--results-width))',
+      textAlign: 'right',
+    },
+    '.cm-tl-result-below .cm-tl-result': {
+      float: 'none',
+      width: 'auto',
+      maxWidth: '100%',
+      margin: '0',
+      overflow: 'visible',
+    },
 
     // While picking, picked lines are highlighted whole (into the results
     // column, via the shadow) and the partial text highlight is hidden.
