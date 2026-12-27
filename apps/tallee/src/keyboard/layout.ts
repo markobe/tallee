@@ -174,9 +174,10 @@ function letterRows(s: KeyboardState): Key[][] {
     enterKey(1.5),
   ];
   const shiftRow = [
-    key('⇧', { kind: 'shift' }, s.shift ? 'active' : 'utility', 1.5, 'Shift'),
+    key('⇧', { kind: 'shift' }, s.shift ? 'active' : 'utility', 1, 'Shift'),
     ...[...'zxcvbnm'].map(letter),
-    backKey(1.5),
+    key('_', text('_'), 'digit', 1, 'Underscore'),
+    backKey(1),
   ];
   const left = s.hand === 'left';
   return [
