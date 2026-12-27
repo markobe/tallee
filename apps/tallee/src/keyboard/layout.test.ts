@@ -187,10 +187,19 @@ describe('letter layer F (digits with operators on hold)', () => {
       '1234567890'.split(''),
       'qwertyuiop'.split(''),
       'asdfghjkl'.split(''),
-      ['⇧', ...'zxcvbnm'.split(''), '⌫'],
+      ['⇧', ...'zxcvbnm'.split(''), '_', '⌫'],
       ['123', '(', 'space', ')', '=', '⏎'],
     ]);
     expect(f().chipRows).toEqual([]);
+  });
+
+  it('has an underscore key between m and ⌫, keeping the row ten keys wide', () => {
+    const row = f().keyRows[3];
+    const underscore = row.find((k) => k.label === '_')!;
+    expect(underscore.action).toEqual({ kind: 'text', text: '_' });
+    expect(underscore.aria).toBe('Underscore');
+    expect(row.reduce((sum, k) => sum + k.flex, 0)).toBe(10);
+    expect(f({ shift: true }).keyRows[3].find((k) => k.label === '_')!.action).toEqual({ kind: 'text', text: '_' });
   });
 
   it('puts an operator on a hold of each digit', () => {
