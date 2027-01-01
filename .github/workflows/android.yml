@@ -98,7 +98,7 @@ jobs:
       # to the PR and would only use up the cache quota).
       - name: Restore Gradle cache
         id: gradle-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.gradle/caches/modules-2
@@ -138,7 +138,7 @@ jobs:
 
       - name: Save Gradle cache
         if: github.event_name != 'pull_request' && steps.gradle-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             ~/.gradle/caches/modules-2
